@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+
+/* Design tokens (docs/ESPECIFICACAO.md, seção 4) */
+@theme {
+  --color-fundo: #f3f2ee;
+  --color-superficie: #ffffff;
+  --color-tinta: #14213d;
+  --color-tinta-forte: #0b1428;
+  --color-sec: #5a6175;
+  --color-borda: #dddad2;
+  --color-borda-suave: #eceae4;
+  --color-trilho: #e4e2dc;
+  --color-navy-suave: #e6e9f2;
+  --color-navy-medio: #2b3a5e;
+  --color-acento: #c8102e;
+  --color-acento-escuro: #a10d25;
+  --color-acento-suave: #fbe7ea;
+  --color-sobre-navy: #c9cfdd;
+  --color-tracejado: #b9b5aa;
+  --color-ok: #1e7a4c;
+  --color-ok-suave: #e3f3ea;
+
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --font-titulo: "Space Grotesk", system-ui, sans-serif;
+
+  --radius-cartao: 20px;
+}
+
+html,
+body {
+  background: var(--color-fundo);
+  color: var(--color-tinta);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.rotulo-caps {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@keyframes pulso {
+  0% { box-shadow: 0 0 0 0 rgb(200 16 46 / 0.45); }
+  100% { box-shadow: 0 0 0 22px rgb(200 16 46 / 0); }
+}
+
+.mic-ouvindo {
+  animation: pulso 1.2s ease-out infinite;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.aparecer {
+  animation: aparecer 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mic-ouvindo, .aparecer { animation: none; }
+}

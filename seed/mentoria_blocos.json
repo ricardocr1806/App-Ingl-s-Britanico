@@ -1,0 +1,2655 @@
+{
+ "fonte": "Mentoria Inglês ÉUKnal (Diogo) — Método CIC",
+ "blocos": [
+  {
+   "id": 1,
+   "titulo": "Dia a dia",
+   "construir": [
+    {
+     "pt": "Estou bem.",
+     "en": "I’m all right."
+    },
+    {
+     "pt": "As coisas estão indo bem.",
+     "en": "Things are going well."
+    },
+    {
+     "pt": "Estou um pouco ocupado hoje.",
+     "en": "I’m a bit busy today."
+    },
+    {
+     "pt": "Tenho muitas coisas para fazer.",
+     "en": "I’ve got a lot to do."
+    },
+    {
+     "pt": "Não tenho muito tempo hoje.",
+     "en": "I haven’t got much time today."
+    },
+    {
+     "pt": "Estou em casa agora.",
+     "en": "I’m at home now."
+    },
+    {
+     "pt": "Meu dia foi bom.",
+     "en": "I had a good day."
+    },
+    {
+     "pt": "O dia tem sido corrido.",
+     "en": "It’s been a busy day."
+    },
+    {
+     "pt": "Preciso resolver algumas coisas.",
+     "en": "I need to sort a few things out."
+    }
+   ],
+   "interagir": [
+    {
+     "pergunta_pt": "Como você está?",
+     "pergunta_en": "How are you?",
+     "resposta_pt": "Estou bem, obrigado.",
+     "resposta_en": "I’m all right, thanks."
+    },
+    {
+     "pergunta_pt": "Como estão as coisas?",
+     "pergunta_en": "How are things?",
+     "resposta_pt": "As coisas estão indo bem.",
+     "resposta_en": "Things are going well."
+    },
+    {
+     "pergunta_pt": "Como está o seu dia?",
+     "pergunta_en": "How’s your day going?",
+     "resposta_pt": "Está indo bem.",
+     "resposta_en": "It’s going well."
+    },
+    {
+     "pergunta_pt": "O que você está fazendo?",
+     "pergunta_en": "What are you up to?",
+     "resposta_pt": "Estou trabalhando.",
+     "resposta_en": "I’m working."
+    },
+    {
+     "pergunta_pt": "Onde você está agora?",
+     "pergunta_en": "Where are you now?",
+     "resposta_pt": "Estou em casa.",
+     "resposta_en": "I’m at home."
+    },
+    {
+     "pergunta_pt": "Você está ocupado hoje?",
+     "pergunta_en": "Are you busy today?",
+     "resposta_pt": "Sim, tenho muitas coisas para fazer.",
+     "resposta_en": "Yeah, I’ve got a lot to do."
+    },
+    {
+     "pergunta_pt": "Como foi o seu dia?",
+     "pergunta_en": "How was your day?",
+     "resposta_pt": "Foi bom, mas um pouco corrido.",
+     "resposta_en": "It was good, but a bit busy."
+    },
+    {
+     "pergunta_pt": "O que está acontecendo?",
+     "pergunta_en": "What’s going on?",
+     "resposta_pt": "Nada de mais.",
+     "resposta_en": "Not much."
+    },
+    {
+     "pergunta_pt": "O que você precisa fazer hoje?",
+     "pergunta_en": "What do you need to do today?",
+     "resposta_pt": "Preciso resolver algumas coisas.",
+     "resposta_en": "I need to sort a few things out."
+    }
+   ],
+   "conversar": [
+    {
+     "titulo": "Conversando com Beto",
+     "falas": [
+      {
+       "quem": "Beto",
+       "en": "Hi, Ricardo. How are you?",
+       "pt": "Oi, Ricardo. Como você está?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I’m all right, thanks. And you?",
+       "pt": "Estou bem, obrigado. E você?"
+      },
+      {
+       "quem": "Beto",
+       "en": "I’m good. How are things?",
+       "pt": "Estou bem. Como estão as coisas?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Things are going well.",
+       "pt": "As coisas estão indo bem."
+      },
+      {
+       "quem": "Beto",
+       "en": "Are you busy today?",
+       "pt": "Você está ocupado hoje?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yeah, I’ve got a lot to do.",
+       "pt": "Sim, tenho muitas coisas para fazer."
+      },
+      {
+       "quem": "Beto",
+       "en": "Are you working now?",
+       "pt": "Está trabalhando agora?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, I am.",
+       "pt": "Sim, estou."
+      },
+      {
+       "quem": "Beto",
+       "en": "Can I ring you later?",
+       "pt": "Posso te ligar mais tarde?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Of course. Speak to you later.",
+       "pt": "Claro. Falamos mais tarde."
+      }
+     ]
+    },
+    {
+     "titulo": "Conversando com Carol no final do dia",
+     "falas": [
+      {
+       "quem": "Carol",
+       "en": "How was your day?",
+       "pt": "Como foi o seu dia?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "It was good, but a bit busy.",
+       "pt": "Foi bom, mas um pouco corrido."
+      },
+      {
+       "quem": "Carol",
+       "en": "Are you tired?",
+       "pt": "Está cansado?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yeah, a bit.",
+       "pt": "Sim, um pouco."
+      },
+      {
+       "quem": "Carol",
+       "en": "Did you have a lot to do?",
+       "pt": "Tinha muita coisa para fazer?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, I did.",
+       "pt": "Sim, tinha."
+      },
+      {
+       "quem": "Carol",
+       "en": "Is everything OK?",
+       "pt": "Está tudo bem?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yeah, everything’s fine.",
+       "pt": "Sim, está tudo bem."
+      },
+      {
+       "quem": "Carol",
+       "en": "Do you want to relax now?",
+       "pt": "Quer relaxar agora?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yeah, that’d be nice.",
+       "pt": "Sim, seria bom."
+      }
+     ]
+    },
+    {
+     "titulo": "Conversando com Carlos",
+     "falas": [
+      {
+       "quem": "Carlos",
+       "en": "Hi, Ricardo. Where are you now?",
+       "pt": "Oi, Ricardo. Onde você está agora?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I’m at home.",
+       "pt": "Estou em casa."
+      },
+      {
+       "quem": "Carlos",
+       "en": "Have you got a minute?",
+       "pt": "Você tem um minuto?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yeah, of course.",
+       "pt": "Sim, claro."
+      },
+      {
+       "quem": "Carlos",
+       "en": "How are things going?",
+       "pt": "Como estão indo as coisas?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Things are going well.",
+       "pt": "As coisas estão indo bem."
+      },
+      {
+       "quem": "Carlos",
+       "en": "Have you got much to do today?",
+       "pt": "Tem muita coisa para fazer hoje?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yeah, I need to sort a few things out.",
+       "pt": "Sim, preciso resolver algumas coisas."
+      },
+      {
+       "quem": "Carlos",
+       "en": "Shall we speak this afternoon?",
+       "pt": "Vamos conversar hoje à tarde?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yeah, that works for me.",
+       "pt": "Sim, para mim está ótimo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "titulo": "Reações e respostas espontâneas",
+   "construir": [
+    {
+     "pt": "Sério?",
+     "en": "Really?"
+    },
+    {
+     "pt": "Que ótimo!",
+     "en": "That’s brilliant!"
+    },
+    {
+     "pt": "Entendi.",
+     "en": "I see."
+    },
+    {
+     "pt": "Faz sentido.",
+     "en": "That makes sense."
+    },
+    {
+     "pt": "Não tem problema.",
+     "en": "No problem."
+    },
+    {
+     "pt": "Não se preocupe.",
+     "en": "Don’t worry."
+    },
+    {
+     "pt": "Parece uma boa ideia.",
+     "en": "That sounds like a good idea."
+    },
+    {
+     "pt": "Não tenho certeza.",
+     "en": "I’m not sure."
+    },
+    {
+     "pt": "Para mim, está ótimo.",
+     "en": "That works for me."
+    }
+   ],
+   "interagir": [
+    {
+     "pergunta_pt": "Tenho boas notícias.",
+     "pergunta_en": "I’ve got some good news.",
+     "resposta_pt": "Sério? Que ótimo!",
+     "resposta_en": "Really? That’s brilliant!"
+    },
+    {
+     "pergunta_pt": "Preciso trabalhar amanhã.",
+     "pergunta_en": "I need to work tomorrow.",
+     "resposta_pt": "Entendi.",
+     "resposta_en": "I see."
+    },
+    {
+     "pergunta_pt": "Acho que precisamos esperar.",
+     "pergunta_en": "I think we need to wait.",
+     "resposta_pt": "Faz sentido.",
+     "resposta_en": "That makes sense."
+    },
+    {
+     "pergunta_pt": "Desculpe, estou atrasado.",
+     "pergunta_en": "Sorry, I’m late.",
+     "resposta_pt": "Não tem problema.",
+     "resposta_en": "No problem."
+    },
+    {
+     "pergunta_pt": "Não consigo terminar isso hoje.",
+     "pergunta_en": "I can’t finish this today.",
+     "resposta_pt": "Não se preocupe.",
+     "resposta_en": "Don’t worry."
+    },
+    {
+     "pergunta_pt": "Está a fim de sair para jantar?",
+     "pergunta_en": "Do you fancy going out for dinner?",
+     "resposta_pt": "Parece uma boa ideia.",
+     "resposta_en": "That sounds like a good idea."
+    },
+    {
+     "pergunta_pt": "Você está livre amanhã?",
+     "pergunta_en": "Are you free tomorrow?",
+     "resposta_pt": "Não tenho certeza.",
+     "resposta_en": "I’m not sure."
+    },
+    {
+     "pergunta_pt": "Podemos conversar às três?",
+     "pergunta_en": "Can we speak at three?",
+     "resposta_pt": "Para mim, está ótimo.",
+     "resposta_en": "That works for me."
+    },
+    {
+     "pergunta_pt": "Finalmente terminei tudo.",
+     "pergunta_en": "I’ve finally finished everything.",
+     "resposta_pt": "Que ótimo!",
+     "resposta_en": "That’s brilliant!"
+    }
+   ],
+   "conversar": [
+    {
+     "titulo": "Uma boa notícia de Vanusa",
+     "falas": [
+      {
+       "quem": "Vanusa",
+       "en": "Hi, Ricardo. I’ve got some good news.",
+       "pt": "Oi, Ricardo. Tenho boas notícias."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Really? What is it?",
+       "pt": "Sério? O que é?"
+      },
+      {
+       "quem": "Vanusa",
+       "en": "We’ve got a new client.",
+       "pt": "Temos um novo cliente."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "That’s brilliant!",
+       "pt": "Que ótimo!"
+      },
+      {
+       "quem": "Vanusa",
+       "en": "We need to speak to him tomorrow.",
+       "pt": "Precisamos falar com ele amanhã."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I see. What time?",
+       "pt": "Entendi. Que horas?"
+      },
+      {
+       "quem": "Vanusa",
+       "en": "Can we speak to him at ten?",
+       "pt": "Podemos falar com ele às dez?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yeah, that works for me.",
+       "pt": "Sim, para mim está ótimo."
+      },
+      {
+       "quem": "Vanusa",
+       "en": "Perfect. Speak to you tomorrow.",
+       "pt": "Perfeito. Falamos amanhã."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "See you tomorrow.",
+       "pt": "Até amanhã."
+      }
+     ]
+    },
+    {
+     "titulo": "Fazendo planos com Carol",
+     "falas": [
+      {
+       "quem": "Carol",
+       "en": "Are you busy this evening?",
+       "pt": "Está ocupado hoje à noite?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I’m not sure. Why?",
+       "pt": "Não tenho certeza. Por quê?"
+      },
+      {
+       "quem": "Carol",
+       "en": "I fancy going out for dinner.",
+       "pt": "Estou a fim de sair para jantar."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "That sounds like a good idea.",
+       "pt": "Parece uma boa ideia."
+      },
+      {
+       "quem": "Carol",
+       "en": "What about seven?",
+       "pt": "Que tal às sete?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I think eight is better.",
+       "pt": "Acho que às oito é melhor."
+      },
+      {
+       "quem": "Carol",
+       "en": "Have you got work to finish?",
+       "pt": "Tem trabalho para terminar?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, I have.",
+       "pt": "Sim, tenho."
+      },
+      {
+       "quem": "Carol",
+       "en": "That makes sense. Eight’s fine.",
+       "pt": "Faz sentido. Às oito está bom."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Perfect.",
+       "pt": "Perfeito."
+      }
+     ]
+    },
+    {
+     "titulo": "Conversando com Laura",
+     "falas": [
+      {
+       "quem": "Laura",
+       "en": "Sorry, Ricardo. I can’t talk right now.",
+       "pt": "Desculpe, Ricardo. Não posso falar agora."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "No problem.",
+       "pt": "Não tem problema."
+      },
+      {
+       "quem": "Laura",
+       "en": "I’ve got a lot to do today.",
+       "pt": "Tenho muitas coisas para fazer hoje."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I see.",
+       "pt": "Entendi."
+      },
+      {
+       "quem": "Laura",
+       "en": "Can I ring you later?",
+       "pt": "Posso te ligar mais tarde?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Of course. Don’t worry.",
+       "pt": "Claro. Não se preocupe."
+      },
+      {
+       "quem": "Laura",
+       "en": "Are you free at four?",
+       "pt": "Está livre às quatro?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I’m not sure.",
+       "pt": "Não tenho certeza."
+      },
+      {
+       "quem": "Laura",
+       "en": "What about five?",
+       "pt": "Que tal às cinco?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "That works for me.",
+       "pt": "Para mim, está ótimo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "titulo": "Rotina",
+   "construir": [
+    {
+     "pt": "Normalmente, acordo cedo.",
+     "en": "I usually wake up early."
+    },
+    {
+     "pt": "Gosto de ir à academia pela manhã.",
+     "en": "I like going to the gym in the morning."
+    },
+    {
+     "pt": "Prefiro treinar pela manhã.",
+     "en": "I prefer working out in the morning."
+    },
+    {
+     "pt": "Começo a trabalhar depois da academia.",
+     "en": "I start work after the gym."
+    },
+    {
+     "pt": "Gosto de organizar o meu dia.",
+     "en": "I like planning my day."
+    },
+    {
+     "pt": "Normalmente, tenho muito o que fazer.",
+     "en": "I usually have a lot to do."
+    },
+    {
+     "pt": "Minha rotina depende do meu trabalho.",
+     "en": "My routine depends on my work."
+    },
+    {
+     "pt": "Tento manter uma rotina.",
+     "en": "I try to stick to a routine."
+    },
+    {
+     "pt": "Gosto de relaxar aos fins de semana.",
+     "en": "I like relaxing at weekends."
+    }
+   ],
+   "interagir": [
+    {
+     "pergunta_pt": "A que horas você costuma acordar?",
+     "pergunta_en": "What time do you usually wake up?",
+     "resposta_pt": "Normalmente, acordo cedo.",
+     "resposta_en": "I usually wake up early."
+    },
+    {
+     "pergunta_pt": "O que costuma fazer pela manhã?",
+     "pergunta_en": "What do you usually do in the morning?",
+     "resposta_pt": "Normalmente, vou à academia.",
+     "resposta_en": "I usually go to the gym."
+    },
+    {
+     "pergunta_pt": "Quando prefere treinar?",
+     "pergunta_en": "When do you prefer working out?",
+     "resposta_pt": "Prefiro treinar pela manhã.",
+     "resposta_en": "I prefer working out in the morning."
+    },
+    {
+     "pergunta_pt": "O que faz depois da academia?",
+     "pergunta_en": "What do you do after the gym?",
+     "resposta_pt": "Normalmente, começo a trabalhar.",
+     "resposta_en": "I usually start work."
+    },
+    {
+     "pergunta_pt": "Gosta de planejar seu dia?",
+     "pergunta_en": "Do you like planning your day?",
+     "resposta_pt": "Sim, gosto de organizar meu dia.",
+     "resposta_en": "Yeah, I like planning my day."
+    },
+    {
+     "pergunta_pt": "Tem muito o que fazer durante a semana?",
+     "pergunta_en": "Do you have a lot to do during the week?",
+     "resposta_pt": "Sim, normalmente tenho.",
+     "resposta_en": "Yes, I usually do."
+    },
+    {
+     "pergunta_pt": "Sua rotina é sempre a mesma?",
+     "pergunta_en": "Is your routine always the same?",
+     "resposta_pt": "Não, depende do meu trabalho.",
+     "resposta_en": "No, it depends on my work."
+    },
+    {
+     "pergunta_pt": "Você tenta manter uma rotina?",
+     "pergunta_en": "Do you try to stick to a routine?",
+     "resposta_pt": "Sim, tento.",
+     "resposta_en": "Yes, I do."
+    },
+    {
+     "pergunta_pt": "O que gosta de fazer aos fins de semana?",
+     "pergunta_en": "What do you like doing at weekends?",
+     "resposta_pt": "Gosto de relaxar e passar tempo com minha esposa.",
+     "resposta_en": "I like relaxing and spending time with my wife."
+    }
+   ],
+   "conversar": [
+    {
+     "titulo": "Conversando com Beto sobre a academia",
+     "falas": [
+      {
+       "quem": "Beto",
+       "en": "Do you usually wake up early?",
+       "pt": "Você costuma acordar cedo?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, I do.",
+       "pt": "Sim."
+      },
+      {
+       "quem": "Beto",
+       "en": "What do you do in the morning?",
+       "pt": "O que faz pela manhã?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I usually go to the gym.",
+       "pt": "Normalmente, vou à academia."
+      },
+      {
+       "quem": "Beto",
+       "en": "Do you prefer working out in the morning?",
+       "pt": "Prefere treinar pela manhã?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, I do.",
+       "pt": "Sim."
+      },
+      {
+       "quem": "Beto",
+       "en": "Why?",
+       "pt": "Por quê?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I feel better for the rest of the day.",
+       "pt": "Me sinto melhor o resto do dia."
+      },
+      {
+       "quem": "Beto",
+       "en": "What do you do after the gym?",
+       "pt": "O que faz depois da academia?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I usually start work.",
+       "pt": "Normalmente, começo a trabalhar."
+      }
+     ]
+    },
+    {
+     "titulo": "Conversando com Carlos sobre a rotina de trabalho",
+     "falas": [
+      {
+       "quem": "Carlos",
+       "en": "What time do you usually start work?",
+       "pt": "A que horas costuma começar a trabalhar?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "It depends on the day.",
+       "pt": "Depende do dia."
+      },
+      {
+       "quem": "Carlos",
+       "en": "Do you go to the gym before work?",
+       "pt": "Vai à academia antes do trabalho?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, I usually do.",
+       "pt": "Sim, normalmente vou."
+      },
+      {
+       "quem": "Carlos",
+       "en": "Do you plan your day in advance?",
+       "pt": "Planeja seu dia com antecedência?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yeah, I like planning my day.",
+       "pt": "Sim, gosto de organizar meu dia."
+      },
+      {
+       "quem": "Carlos",
+       "en": "Is your routine always the same?",
+       "pt": "Sua rotina é sempre a mesma?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "No, it depends on my work.",
+       "pt": "Não, depende do meu trabalho."
+      },
+      {
+       "quem": "Carlos",
+       "en": "I see. Are you busy this week?",
+       "pt": "Entendi. Está ocupado esta semana?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yeah, I’ve got a lot to do.",
+       "pt": "Sim, tenho muita coisa para fazer."
+      }
+     ]
+    },
+    {
+     "titulo": "Conversando com Carol sobre o fim de semana",
+     "falas": [
+      {
+       "quem": "Carol",
+       "en": "Are you going to the gym tomorrow?",
+       "pt": "Vai à academia amanhã?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, I am.",
+       "pt": "Sim, vou."
+      },
+      {
+       "quem": "Carol",
+       "en": "Are you going in the morning?",
+       "pt": "Vai pela manhã?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yeah, I prefer working out in the morning.",
+       "pt": "Sim, prefiro treinar pela manhã."
+      },
+      {
+       "quem": "Carol",
+       "en": "Are you working tomorrow?",
+       "pt": "Vai trabalhar amanhã?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "No, I want to relax.",
+       "pt": "Não, quero relaxar."
+      },
+      {
+       "quem": "Carol",
+       "en": "Shall we go out for lunch?",
+       "pt": "Vamos sair para almoçar?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "That sounds like a good idea.",
+       "pt": "Parece uma boa ideia."
+      },
+      {
+       "quem": "Carol",
+       "en": "What about one o’clock?",
+       "pt": "Que tal à uma hora?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Perfect. That works for me.",
+       "pt": "Perfeito. Para mim está ótimo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "titulo": "Costumes e hábitos",
+   "construir": [
+    {
+     "pt": "Costumo fazer isso todos os dias.",
+     "en": "I usually do that every day."
+    },
+    {
+     "pt": "Sempre tento manter uma rotina.",
+     "en": "I always try to stick to a routine."
+    },
+    {
+     "pt": "Raramente faço isso.",
+     "en": "I rarely do that."
+    },
+    {
+     "pt": "Às vezes, trabalho até tarde.",
+     "en": "Sometimes I work late."
+    },
+    {
+     "pt": "Não costumo fazer isso.",
+     "en": "I don’t usually do that."
+    },
+    {
+     "pt": "Estou acostumado a acordar cedo.",
+     "en": "I’m used to waking up early."
+    },
+    {
+     "pt": "Tento me alimentar bem.",
+     "en": "I try to eat well."
+    },
+    {
+     "pt": "Preciso mudar alguns hábitos.",
+     "en": "I need to change a few habits."
+    },
+    {
+     "pt": "Quero passar menos tempo no telefone.",
+     "en": "I want to spend less time on my phone."
+    }
+   ],
+   "interagir": [
+    {
+     "pergunta_pt": "Você faz isso todos os dias?",
+     "pergunta_en": "Do you do that every day?",
+     "resposta_pt": "Sim, costumo fazer isso todos os dias.",
+     "resposta_en": "Yes, I usually do that every day."
+    },
+    {
+     "pergunta_pt": "Você sempre segue a mesma rotina?",
+     "pergunta_en": "Do you always follow the same routine?",
+     "resposta_pt": "Tento manter uma rotina.",
+     "resposta_en": "I try to stick to a routine."
+    },
+    {
+     "pergunta_pt": "Você costuma sair durante a semana?",
+     "pergunta_en": "Do you usually go out during the week?",
+     "resposta_pt": "Não, raramente faço isso.",
+     "resposta_en": "No, I rarely do that."
+    },
+    {
+     "pergunta_pt": "Você costuma trabalhar até tarde?",
+     "pergunta_en": "Do you usually work late?",
+     "resposta_pt": "Às vezes. Depende do dia.",
+     "resposta_en": "Sometimes. It depends on the day."
+    },
+    {
+     "pergunta_pt": "Você costuma trabalhar aos domingos?",
+     "pergunta_en": "Do you usually work on Sundays?",
+     "resposta_pt": "Não, não costumo.",
+     "resposta_en": "No, I don’t usually work on Sundays."
+    },
+    {
+     "pergunta_pt": "Você está acostumado a acordar cedo?",
+     "pergunta_en": "Are you used to waking up early?",
+     "resposta_pt": "Sim, estou.",
+     "resposta_en": "Yes, I am."
+    },
+    {
+     "pergunta_pt": "Você tenta se alimentar bem?",
+     "pergunta_en": "Do you try to eat well?",
+     "resposta_pt": "Sim, tento.",
+     "resposta_en": "Yes, I do."
+    },
+    {
+     "pergunta_pt": "Você quer mudar algum hábito?",
+     "pergunta_en": "Do you want to change any of your habits?",
+     "resposta_pt": "Sim, preciso mudar alguns hábitos.",
+     "resposta_en": "Yes, I need to change a few habits."
+    },
+    {
+     "pergunta_pt": "Você passa muito tempo no telefone?",
+     "pergunta_en": "Do you spend a lot of time on your phone?",
+     "resposta_pt": "Sim, quero passar menos tempo no telefone.",
+     "resposta_en": "Yes, I want to spend less time on my phone."
+    }
+   ],
+   "conversar": [
+    {
+     "titulo": "Conversando com Beto sobre hábitos",
+     "falas": [
+      {
+       "quem": "Beto",
+       "en": "Do you still go to the gym every morning?",
+       "pt": "Você ainda vai à academia todas as manhãs?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Most mornings, yes.",
+       "pt": "Na maioria das manhãs, sim."
+      },
+      {
+       "quem": "Beto",
+       "en": "Are you used to waking up early now?",
+       "pt": "Você já está acostumado a acordar cedo?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, I am.",
+       "pt": "Sim, estou."
+      },
+      {
+       "quem": "Beto",
+       "en": "Do you always follow the same routine?",
+       "pt": "Você sempre segue a mesma rotina?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Not always, but I try to stick to a routine.",
+       "pt": "Nem sempre, mas tento manter uma rotina."
+      },
+      {
+       "quem": "Beto",
+       "en": "Do you try to eat well too?",
+       "pt": "Você também tenta se alimentar bem?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, I do. It’s important to me.",
+       "pt": "Sim. É importante para mim."
+      },
+      {
+       "quem": "Beto",
+       "en": "That’s good. I need to change a few habits.",
+       "pt": "Que bom. Preciso mudar alguns hábitos."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "You can start with small changes.",
+       "pt": "Você pode começar com pequenas mudanças."
+      }
+     ]
+    },
+    {
+     "titulo": "Conversando com Carol sobre mudanças de hábitos",
+     "falas": [
+      {
+       "quem": "Carol",
+       "en": "You’re always on your phone.",
+       "pt": "Você está sempre no telefone."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I know. I need to change that.",
+       "pt": "Eu sei. Preciso mudar isso."
+      },
+      {
+       "quem": "Carol",
+       "en": "Do you use it a lot for work?",
+       "pt": "Você usa muito o telefone para trabalhar?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, but not just for work.",
+       "pt": "Sim, mas não apenas para trabalhar."
+      },
+      {
+       "quem": "Carol",
+       "en": "Maybe we can put our phones away at dinner.",
+       "pt": "Talvez possamos guardar nossos telefones durante o jantar."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "That’s a good idea.",
+       "pt": "É uma boa ideia."
+      },
+      {
+       "quem": "Carol",
+       "en": "We can spend more time together.",
+       "pt": "Podemos passar mais tempo juntos."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I agree. I want to spend less time on my phone.",
+       "pt": "Concordo. Quero passar menos tempo no telefone."
+      },
+      {
+       "quem": "Carol",
+       "en": "Shall we start today?",
+       "pt": "Vamos começar hoje?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Of course. That works for me.",
+       "pt": "Claro. Por mim, tudo bem."
+      }
+     ]
+    },
+    {
+     "titulo": "Conversando com Vanusa sobre costumes",
+     "falas": [
+      {
+       "quem": "Vanusa",
+       "en": "Do you usually work late?",
+       "pt": "Você costuma trabalhar até tarde?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Sometimes. It depends on the day.",
+       "pt": "Às vezes. Depende do dia."
+      },
+      {
+       "quem": "Vanusa",
+       "en": "What about at weekends?",
+       "pt": "E nos fins de semana?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I don’t usually work on Sundays.",
+       "pt": "Não costumo trabalhar aos domingos."
+      },
+      {
+       "quem": "Vanusa",
+       "en": "That’s good. You need some time for yourself.",
+       "pt": "Que bom. Você precisa de um tempo para si mesmo."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I know. I try to relax at weekends.",
+       "pt": "Eu sei. Tento relaxar nos fins de semana."
+      },
+      {
+       "quem": "Vanusa",
+       "en": "Do you usually go out on Saturdays?",
+       "pt": "Você costuma sair aos sábados?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Sometimes I go out with Carol.",
+       "pt": "Às vezes, saio com a Carol."
+      },
+      {
+       "quem": "Vanusa",
+       "en": "That’s nice. It’s important to have a break.",
+       "pt": "Que legal. É importante fazer uma pausa."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I agree with you.",
+       "pt": "Concordo com você."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "titulo": "Relacionamento",
+   "construir": [
+    {
+     "pt": "As coisas estão bem em casa.",
+     "en": "Things are going well at home."
+    },
+    {
+     "pt": "Nós nos damos muito bem.",
+     "en": "We get on really well."
+    },
+    {
+     "pt": "Gostamos de passar tempo juntos.",
+     "en": "We like spending time together."
+    },
+    {
+     "pt": "Costumamos conversar sobre o nosso dia.",
+     "en": "We usually talk about our day."
+    },
+    {
+     "pt": "Nem sempre temos tempo para sair.",
+     "en": "We don’t always have time to go out."
+    },
+    {
+     "pt": "Tentamos fazer as coisas juntos.",
+     "en": "We try to do things together."
+    },
+    {
+     "pt": "Preciso conversar com você sobre uma coisa.",
+     "en": "I need to talk to you about something."
+    },
+    {
+     "pt": "O que você gostaria de fazer hoje?",
+     "en": "What would you like to do today?"
+    },
+    {
+     "pt": "Ainda não temos nenhum plano.",
+     "en": "We haven’t got any plans yet."
+    }
+   ],
+   "interagir": [
+    {
+     "pergunta_pt": "Como estão as coisas em casa?",
+     "pergunta_en": "How are things at home?",
+     "resposta_pt": "As coisas estão indo bem.",
+     "resposta_en": "Things are going well."
+    },
+    {
+     "pergunta_pt": "Como está a Carol?",
+     "pergunta_en": "How’s Carol?",
+     "resposta_pt": "Ela está bem, obrigado.",
+     "resposta_en": "She’s good, thanks."
+    },
+    {
+     "pergunta_pt": "Vocês se dão bem?",
+     "pergunta_en": "Do you get on well?",
+     "resposta_pt": "Sim, nós nos damos muito bem.",
+     "resposta_en": "Yes, we get on really well."
+    },
+    {
+     "pergunta_pt": "O que vocês gostam de fazer juntos?",
+     "pergunta_en": "What do you like doing together?",
+     "resposta_pt": "Gostamos de sair para jantar.",
+     "resposta_en": "We like going out for dinner."
+    },
+    {
+     "pergunta_pt": "Vocês costumam conversar sobre o dia de vocês?",
+     "pergunta_en": "Do you usually talk about your day?",
+     "resposta_pt": "Sim, geralmente à noite.",
+     "resposta_en": "Yes, usually in the evening."
+    },
+    {
+     "pergunta_pt": "Vocês costumam sair durante a semana?",
+     "pergunta_en": "Do you usually go out during the week?",
+     "resposta_pt": "Não, nem sempre temos tempo.",
+     "resposta_en": "No, we don’t always have time."
+    },
+    {
+     "pergunta_pt": "Você precisa conversar comigo?",
+     "pergunta_en": "Do you need to talk to me?",
+     "resposta_pt": "Sim, preciso conversar com você sobre uma coisa.",
+     "resposta_en": "Yes, I need to talk to you about something."
+    },
+    {
+     "pergunta_pt": "O que você gostaria de fazer hoje?",
+     "pergunta_en": "What would you like to do today?",
+     "resposta_pt": "Gostaria de ficar em casa e relaxar.",
+     "resposta_en": "I’d like to stay at home and relax."
+    },
+    {
+     "pergunta_pt": "Vocês têm algum plano para o fim de semana?",
+     "pergunta_en": "Have you got any plans for the weekend?",
+     "resposta_pt": "Ainda não temos nenhum plano.",
+     "resposta_en": "We haven’t got any plans yet."
+    }
+   ],
+   "conversar": [
+    {
+     "titulo": "Conversando com Carol no final do dia",
+     "falas": [
+      {
+       "quem": "Carol",
+       "en": "How was your day?",
+       "pt": "Como foi o seu dia?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Good, but I’m a bit tired.",
+       "pt": "Foi bom, mas estou um pouco cansado."
+      },
+      {
+       "quem": "Carol",
+       "en": "Did you have a lot to do?",
+       "pt": "Você tinha muita coisa para fazer?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, I did. How was your day?",
+       "pt": "Sim. Como foi o seu dia?"
+      },
+      {
+       "quem": "Carol",
+       "en": "Not bad. What would you like to do this evening?",
+       "pt": "Foi bom. O que você gostaria de fazer hoje à noite?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I’d like to stay at home and relax.",
+       "pt": "Gostaria de ficar em casa e relaxar."
+      },
+      {
+       "quem": "Carol",
+       "en": "Shall we watch something together?",
+       "pt": "Vamos assistir a alguma coisa juntos?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "That sounds like a good idea.",
+       "pt": "Parece uma boa ideia."
+      },
+      {
+       "quem": "Carol",
+       "en": "I’ll make us something to eat.",
+       "pt": "Vou preparar alguma coisa para comermos."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Lovely. I’ll help you.",
+       "pt": "Ótimo. Vou te ajudar."
+      }
+     ]
+    },
+    {
+     "titulo": "Conversando com Beto sobre a vida em casal",
+     "falas": [
+      {
+       "quem": "Beto",
+       "en": "How are things at home?",
+       "pt": "Como estão as coisas em casa?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Everything’s fine, thanks.",
+       "pt": "Está tudo bem, obrigado."
+      },
+      {
+       "quem": "Beto",
+       "en": "And how’s Carol?",
+       "pt": "E como está a Carol?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "She’s good. We’ve both been quite busy.",
+       "pt": "Ela está bem. Nós dois estamos bem ocupados ultimamente."
+      },
+      {
+       "quem": "Beto",
+       "en": "Do you still go out together?",
+       "pt": "Vocês ainda saem juntos?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, but we don’t always have time.",
+       "pt": "Sim, mas nem sempre temos tempo."
+      },
+      {
+       "quem": "Beto",
+       "en": "Have you got any plans for the weekend?",
+       "pt": "Vocês têm algum plano para o fim de semana?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Not yet. Maybe we’ll go out for dinner.",
+       "pt": "Ainda não. Talvez saiamos para jantar."
+      },
+      {
+       "quem": "Beto",
+       "en": "That sounds nice.",
+       "pt": "Parece legal."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yeah, we like spending time together.",
+       "pt": "Sim, gostamos de passar tempo juntos."
+      }
+     ]
+    },
+    {
+     "titulo": "Organizando o fim de semana com Carol",
+     "falas": [
+      {
+       "quem": "Ricardo",
+       "en": "Have you got any plans for Saturday?",
+       "pt": "Você tem algum plano para sábado?"
+      },
+      {
+       "quem": "Carol",
+       "en": "Not yet. Why?",
+       "pt": "Ainda não. Por quê?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I thought we could do something together.",
+       "pt": "Pensei que poderíamos fazer alguma coisa juntos."
+      },
+      {
+       "quem": "Carol",
+       "en": "That sounds nice. What have you got in mind?",
+       "pt": "Parece legal. O que você tem em mente?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "We could go out for lunch.",
+       "pt": "Poderíamos sair para almoçar."
+      },
+      {
+       "quem": "Carol",
+       "en": "Good idea. What about afterwards?",
+       "pt": "Boa ideia. E depois?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "We could go for a walk.",
+       "pt": "Poderíamos dar uma caminhada."
+      },
+      {
+       "quem": "Carol",
+       "en": "What about your work?",
+       "pt": "E o seu trabalho?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I haven’t got much to do on Saturday.",
+       "pt": "Não tenho muita coisa para fazer no sábado."
+      },
+      {
+       "quem": "Carol",
+       "en": "Great! Let’s do that, then.",
+       "pt": "Ótimo! Então vamos fazer isso."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "titulo": "Trabalho",
+   "construir": [
+    {
+     "pt": "As coisas estão indo bem no trabalho.",
+     "en": "Things are going well at work."
+    },
+    {
+     "pt": "Estou trabalhando muito ultimamente.",
+     "en": "I’ve been working a lot lately."
+    },
+    {
+     "pt": "As vendas estão indo bem.",
+     "en": "Sales are going well."
+    },
+    {
+     "pt": "Temos alguns clientes novos.",
+     "en": "We’ve got a few new clients."
+    },
+    {
+     "pt": "Tenho uma reunião esta tarde.",
+     "en": "I’ve got a meeting this afternoon."
+    },
+    {
+     "pt": "Preciso conversar com meus sócios.",
+     "en": "I need to speak to my business partners."
+    },
+    {
+     "pt": "Ainda estou trabalhando nisso.",
+     "en": "I’m still working on it."
+    },
+    {
+     "pt": "Precisamos organizar algumas coisas.",
+     "en": "We need to sort a few things out."
+    },
+    {
+     "pt": "Aviso você mais tarde.",
+     "en": "I’ll let you know later."
+    }
+   ],
+   "interagir": [
+    {
+     "pergunta_pt": "Como estão as coisas no trabalho?",
+     "pergunta_en": "How are things at work?",
+     "resposta_pt": "As coisas estão indo bem.",
+     "resposta_en": "Things are going well."
+    },
+    {
+     "pergunta_pt": "Você tem trabalhado muito ultimamente?",
+     "pergunta_en": "Have you been working a lot lately?",
+     "resposta_pt": "Sim, tenho muita coisa para fazer.",
+     "resposta_en": "Yes, I’ve got a lot to do."
+    },
+    {
+     "pergunta_pt": "Como estão indo as vendas?",
+     "pergunta_en": "How are sales going?",
+     "resposta_pt": "As vendas estão indo bem.",
+     "resposta_en": "Sales are going well."
+    },
+    {
+     "pergunta_pt": "Vocês têm algum cliente novo?",
+     "pergunta_en": "Have you got any new clients?",
+     "resposta_pt": "Sim, temos alguns clientes novos.",
+     "resposta_en": "Yes, we’ve got a few new clients."
+    },
+    {
+     "pergunta_pt": "Você tem alguma reunião hoje?",
+     "pergunta_en": "Have you got any meetings today?",
+     "resposta_pt": "Sim, tenho uma reunião esta tarde.",
+     "resposta_en": "Yes, I’ve got a meeting this afternoon."
+    },
+    {
+     "pergunta_pt": "Com quem você precisa falar?",
+     "pergunta_en": "Who do you need to speak to?",
+     "resposta_pt": "Preciso conversar com meus sócios.",
+     "resposta_en": "I need to speak to my business partners."
+    },
+    {
+     "pergunta_pt": "Você ainda está trabalhando nisso?",
+     "pergunta_en": "Are you still working on it?",
+     "resposta_pt": "Sim, ainda estou trabalhando nisso.",
+     "resposta_en": "Yes, I’m still working on it."
+    },
+    {
+     "pergunta_pt": "O que precisamos fazer agora?",
+     "pergunta_en": "What do we need to do now?",
+     "resposta_pt": "Precisamos organizar algumas coisas.",
+     "resposta_en": "We need to sort a few things out."
+    },
+    {
+     "pergunta_pt": "Você pode me avisar mais tarde?",
+     "pergunta_en": "Can you let me know later?",
+     "resposta_pt": "Claro. Aviso você mais tarde.",
+     "resposta_en": "Of course. I’ll let you know later."
+    }
+   ],
+   "conversar": [
+    {
+     "titulo": "Conversando com Carlos sobre as vendas",
+     "falas": [
+      {
+       "quem": "Carlos",
+       "en": "Hi, Ricardo. How’s it going?",
+       "pt": "Oi, Ricardo. Como vão as coisas?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Things are going well, thanks.",
+       "pt": "As coisas estão indo bem, obrigado."
+      },
+      {
+       "quem": "Carlos",
+       "en": "And how are sales going?",
+       "pt": "E como estão indo as vendas?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Pretty well. We’ve got a few new clients.",
+       "pt": "Muito bem. Temos alguns clientes novos."
+      },
+      {
+       "quem": "Carlos",
+       "en": "That’s great. Have you spoken to Laura today?",
+       "pt": "Que bom. Você já falou com a Laura hoje?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Not yet. I’ll call her later.",
+       "pt": "Ainda não. Vou ligar para ela mais tarde."
+      },
+      {
+       "quem": "Carlos",
+       "en": "Have you got any meetings today?",
+       "pt": "Você tem alguma reunião hoje?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, I’ve got one this afternoon.",
+       "pt": "Sim, tenho uma esta tarde."
+      },
+      {
+       "quem": "Carlos",
+       "en": "OK. Can you call me after the meeting?",
+       "pt": "Certo. Você pode me ligar depois da reunião?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Of course. Speak to you later.",
+       "pt": "Claro. Falamos mais tarde."
+      }
+     ]
+    },
+    {
+     "titulo": "Organizando algumas coisas com Laura",
+     "falas": [
+      {
+       "quem": "Laura",
+       "en": "Hi, Ricardo. Have you got a minute?",
+       "pt": "Oi, Ricardo. Você tem um minuto?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Of course. What’s up?",
+       "pt": "Claro. O que aconteceu?"
+      },
+      {
+       "quem": "Laura",
+       "en": "We need to sort a few things out.",
+       "pt": "Precisamos organizar algumas coisas."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "OK. Is there a problem?",
+       "pt": "Certo. Tem algum problema?"
+      },
+      {
+       "quem": "Laura",
+       "en": "Nothing serious. We need to speak to a client.",
+       "pt": "Nada sério. Precisamos falar com um cliente."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I see. When do we need to call him?",
+       "pt": "Entendi. Quando precisamos ligar para ele?"
+      },
+      {
+       "quem": "Laura",
+       "en": "This afternoon, if you’re free.",
+       "pt": "Hoje à tarde, se você estiver livre."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I’ve got a meeting at two.",
+       "pt": "Tenho uma reunião às duas."
+      },
+      {
+       "quem": "Laura",
+       "en": "What about four, then?",
+       "pt": "Que tal às quatro, então?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "That’s fine. I’ll give you a call.",
+       "pt": "Tudo bem. Vou te ligar."
+      }
+     ]
+    },
+    {
+     "titulo": "Conversando com Vanusa e Beto sobre os negócios",
+     "falas": [
+      {
+       "quem": "Vanusa",
+       "en": "Ricardo, how are things going?",
+       "pt": "Ricardo, como estão indo as coisas?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Pretty well. I’ve been quite busy lately.",
+       "pt": "Muito bem. Tenho estado bem ocupado ultimamente."
+      },
+      {
+       "quem": "Beto",
+       "en": "Have you got any new clients?",
+       "pt": "Você tem algum cliente novo?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, we’ve got a few.",
+       "pt": "Sim, temos alguns."
+      },
+      {
+       "quem": "Vanusa",
+       "en": "That’s great. Are you still working on that project?",
+       "pt": "Que bom. Você ainda está trabalhando naquele projeto?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, I’m still working on it.",
+       "pt": "Sim, ainda estou trabalhando nele."
+      },
+      {
+       "quem": "Beto",
+       "en": "Do you need any help?",
+       "pt": "Você precisa de alguma ajuda?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Not at the moment, thanks.",
+       "pt": "No momento, não. Obrigado."
+      },
+      {
+       "quem": "Vanusa",
+       "en": "Can we all have a chat tomorrow?",
+       "pt": "Podemos todos conversar amanhã?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Of course. I’ll let you know what time I’m free.",
+       "pt": "Claro. Aviso vocês em qual horário estarei livre."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "titulo": "Sentimentos e estados",
+   "construir": [
+    {
+     "pt": "Estou me sentindo bem hoje.",
+     "en": "I’m feeling good today."
+    },
+    {
+     "pt": "Estou um pouco cansado.",
+     "en": "I’m a bit tired."
+    },
+    {
+     "pt": "Estou me sentindo muito melhor.",
+     "en": "I’m feeling much better."
+    },
+    {
+     "pt": "Não estou me sentindo muito bem.",
+     "en": "I’m not feeling very well."
+    },
+    {
+     "pt": "Estou um pouco preocupado com isso.",
+     "en": "I’m a bit worried about it."
+    },
+    {
+     "pt": "Estou feliz com os resultados.",
+     "en": "I’m happy with the results."
+    },
+    {
+     "pt": "Não estou satisfeito com isso.",
+     "en": "I’m not happy with that."
+    },
+    {
+     "pt": "Estou um pouco estressado ultimamente.",
+     "en": "I’ve been a bit stressed lately."
+    },
+    {
+     "pt": "Preciso de um tempo para mim.",
+     "en": "I need some time to myself."
+    }
+   ],
+   "interagir": [
+    {
+     "pergunta_pt": "Como você está se sentindo hoje?",
+     "pergunta_en": "How are you feeling today?",
+     "resposta_pt": "Estou me sentindo bem.",
+     "resposta_en": "I’m feeling good."
+    },
+    {
+     "pergunta_pt": "Você está cansado?",
+     "pergunta_en": "Are you tired?",
+     "resposta_pt": "Sim, estou um pouco cansado.",
+     "resposta_en": "Yes, I’m a bit tired."
+    },
+    {
+     "pergunta_pt": "Você está se sentindo melhor?",
+     "pergunta_en": "Are you feeling better?",
+     "resposta_pt": "Sim, estou me sentindo muito melhor.",
+     "resposta_en": "Yes, I’m feeling much better."
+    },
+    {
+     "pergunta_pt": "Está tudo bem?",
+     "pergunta_en": "Is everything OK?",
+     "resposta_pt": "Não estou me sentindo muito bem hoje.",
+     "resposta_en": "I’m not feeling very well today."
+    },
+    {
+     "pergunta_pt": "Você está preocupado com alguma coisa?",
+     "pergunta_en": "Are you worried about anything?",
+     "resposta_pt": "Sim, estou um pouco preocupado com o trabalho.",
+     "resposta_en": "Yes, I’m a bit worried about work."
+    },
+    {
+     "pergunta_pt": "Você está feliz com os resultados?",
+     "pergunta_en": "Are you happy with the results?",
+     "resposta_pt": "Sim, estou muito feliz com os resultados.",
+     "resposta_en": "Yes, I’m really happy with the results."
+    },
+    {
+     "pergunta_pt": "O que você acha disso?",
+     "pergunta_en": "What do you think about it?",
+     "resposta_pt": "Não estou muito satisfeito com isso.",
+     "resposta_en": "I’m not very happy with it."
+    },
+    {
+     "pergunta_pt": "Como você tem se sentido ultimamente?",
+     "pergunta_en": "How have you been feeling lately?",
+     "resposta_pt": "Tenho estado um pouco estressado.",
+     "resposta_en": "I’ve been a bit stressed."
+    },
+    {
+     "pergunta_pt": "Você precisa de uma pausa?",
+     "pergunta_en": "Do you need a break?",
+     "resposta_pt": "Sim, preciso de um tempo para mim.",
+     "resposta_en": "Yes, I need some time to myself."
+    }
+   ],
+   "conversar": [
+    {
+     "titulo": "Conversando com Carol sobre como está se sentindo",
+     "falas": [
+      {
+       "quem": "Carol",
+       "en": "You look a bit tired. Are you OK?",
+       "pt": "Você parece um pouco cansado. Está tudo bem?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yeah, I’m just a bit tired.",
+       "pt": "Sim, só estou um pouco cansado."
+      },
+      {
+       "quem": "Carol",
+       "en": "Did you sleep well last night?",
+       "pt": "Você dormiu bem ontem à noite?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Not really. I’ve been a bit stressed lately.",
+       "pt": "Não muito. Tenho estado um pouco estressado ultimamente."
+      },
+      {
+       "quem": "Carol",
+       "en": "Are you worried about work?",
+       "pt": "Você está preocupado com o trabalho?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "A bit. I’ve got a lot to do.",
+       "pt": "Um pouco. Tenho muita coisa para fazer."
+      },
+      {
+       "quem": "Carol",
+       "en": "Maybe you need a break.",
+       "pt": "Talvez você precise de uma pausa."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yeah, I need some time to myself.",
+       "pt": "Sim, preciso de um tempo para mim."
+      },
+      {
+       "quem": "Carol",
+       "en": "Why don’t you relax this evening?",
+       "pt": "Por que você não relaxa hoje à noite?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "That’s a good idea. Thanks.",
+       "pt": "É uma boa ideia. Obrigado."
+      }
+     ]
+    },
+    {
+     "titulo": "Conversando com Beto depois da academia",
+     "falas": [
+      {
+       "quem": "Beto",
+       "en": "How are you feeling today?",
+       "pt": "Como você está se sentindo hoje?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I’m feeling much better, thanks.",
+       "pt": "Estou me sentindo muito melhor, obrigado."
+      },
+      {
+       "quem": "Beto",
+       "en": "Did you go to the gym this morning?",
+       "pt": "Você foi à academia hoje de manhã?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yeah, I did.",
+       "pt": "Sim, fui."
+      },
+      {
+       "quem": "Beto",
+       "en": "Were you feeling tired before that?",
+       "pt": "Você estava se sentindo cansado antes disso?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "A bit, but I’m feeling good now.",
+       "pt": "Um pouco, mas estou me sentindo bem agora."
+      },
+      {
+       "quem": "Beto",
+       "en": "Does going to the gym help?",
+       "pt": "Ir à academia ajuda?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, it helps me relax.",
+       "pt": "Sim, me ajuda a relaxar."
+      },
+      {
+       "quem": "Beto",
+       "en": "That’s good. I need to start going again.",
+       "pt": "Que bom. Preciso voltar a ir."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "You should. It makes a difference.",
+       "pt": "Você deveria. Faz diferença."
+      }
+     ]
+    },
+    {
+     "titulo": "Conversando com Carlos e Laura sobre os resultados",
+     "falas": [
+      {
+       "quem": "Carlos",
+       "en": "Ricardo, are you happy with the results?",
+       "pt": "Ricardo, você está feliz com os resultados?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Not really. I think we can do better.",
+       "pt": "Não muito. Acho que podemos melhorar."
+      },
+      {
+       "quem": "Laura",
+       "en": "Are you worried about the sales?",
+       "pt": "Você está preocupado com as vendas?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "A bit. I’m not happy with this month’s results.",
+       "pt": "Um pouco. Não estou satisfeito com os resultados deste mês."
+      },
+      {
+       "quem": "Carlos",
+       "en": "I see what you mean.",
+       "pt": "Entendo o que você quer dizer."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "We’ve got a lot to do this week.",
+       "pt": "Temos muita coisa para fazer esta semana."
+      },
+      {
+       "quem": "Laura",
+       "en": "Is there anything we can do to help?",
+       "pt": "Tem alguma coisa que podemos fazer para ajudar?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, we need to speak to a few clients.",
+       "pt": "Sim, precisamos conversar com alguns clientes."
+      },
+      {
+       "quem": "Carlos",
+       "en": "No problem. We can do that today.",
+       "pt": "Sem problema. Podemos fazer isso hoje."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Great. I’m feeling better already.",
+       "pt": "Ótimo. Já estou me sentindo melhor."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "titulo": "Necessidades e opiniões",
+   "construir": [
+    {
+     "pt": "Preciso de mais tempo.",
+     "en": "I need more time."
+    },
+    {
+     "pt": "Preciso pensar sobre isso.",
+     "en": "I need to think about it."
+    },
+    {
+     "pt": "Não preciso disso agora.",
+     "en": "I don’t need that right now."
+    },
+    {
+     "pt": "Acho que é uma boa ideia.",
+     "en": "I think it’s a good idea."
+    },
+    {
+     "pt": "Não acho que seja necessário.",
+     "en": "I don’t think it’s necessary."
+    },
+    {
+     "pt": "Prefiro fazer isso amanhã.",
+     "en": "I’d rather do it tomorrow."
+    },
+    {
+     "pt": "Acho que isso é importante.",
+     "en": "I think that’s important."
+    },
+    {
+     "pt": "Concordo com você.",
+     "en": "I agree with you."
+    },
+    {
+     "pt": "Não tenho certeza se concordo.",
+     "en": "I’m not sure I agree."
+    }
+   ],
+   "interagir": [
+    {
+     "pergunta_pt": "Do que você precisa?",
+     "pergunta_en": "What do you need?",
+     "resposta_pt": "Preciso de mais tempo.",
+     "resposta_en": "I need more time."
+    },
+    {
+     "pergunta_pt": "Você consegue decidir agora?",
+     "pergunta_en": "Can you decide now?",
+     "resposta_pt": "Não, preciso pensar sobre isso.",
+     "resposta_en": "No, I need to think about it."
+    },
+    {
+     "pergunta_pt": "Você precisa disso agora?",
+     "pergunta_en": "Do you need that right now?",
+     "resposta_pt": "Não, não preciso disso agora.",
+     "resposta_en": "No, I don’t need that right now."
+    },
+    {
+     "pergunta_pt": "O que você acha dessa ideia?",
+     "pergunta_en": "What do you think of this idea?",
+     "resposta_pt": "Acho que é uma boa ideia.",
+     "resposta_en": "I think it’s a good idea."
+    },
+    {
+     "pergunta_pt": "Você acha que isso é necessário?",
+     "pergunta_en": "Do you think it’s necessary?",
+     "resposta_pt": "Não, não acho que seja necessário.",
+     "resposta_en": "No, I don’t think it’s necessary."
+    },
+    {
+     "pergunta_pt": "Você prefere fazer isso hoje ou amanhã?",
+     "pergunta_en": "Would you rather do it today or tomorrow?",
+     "resposta_pt": "Prefiro fazer isso amanhã.",
+     "resposta_en": "I’d rather do it tomorrow."
+    },
+    {
+     "pergunta_pt": "O que é importante para você?",
+     "pergunta_en": "What’s important to you?",
+     "resposta_pt": "Acho importante ter mais tempo para minha família.",
+     "resposta_en": "I think it’s important to have more time for my family."
+    },
+    {
+     "pergunta_pt": "Você concorda comigo?",
+     "pergunta_en": "Do you agree with me?",
+     "resposta_pt": "Sim, concordo com você.",
+     "resposta_en": "Yes, I agree with you."
+    },
+    {
+     "pergunta_pt": "Acho que precisamos mudar algumas coisas. O que você acha?",
+     "pergunta_en": "I think we need to change a few things. What do you think?",
+     "resposta_pt": "Não tenho certeza se concordo.",
+     "resposta_en": "I’m not sure I agree."
+    }
+   ],
+   "conversar": [
+    {
+     "titulo": "Conversando com Vanusa sobre uma decisão",
+     "falas": [
+      {
+       "quem": "Vanusa",
+       "en": "Ricardo, what do you think of this idea?",
+       "pt": "Ricardo, o que você acha dessa ideia?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I think it’s a good idea.",
+       "pt": "Acho que é uma boa ideia."
+      },
+      {
+       "quem": "Vanusa",
+       "en": "Can we start today?",
+       "pt": "Podemos começar hoje?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I’d rather start tomorrow.",
+       "pt": "Prefiro começar amanhã."
+      },
+      {
+       "quem": "Vanusa",
+       "en": "Is there a problem?",
+       "pt": "Tem algum problema?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "No, I just need more time.",
+       "pt": "Não, só preciso de mais tempo."
+      },
+      {
+       "quem": "Vanusa",
+       "en": "Do we need to speak to Carlos first?",
+       "pt": "Precisamos conversar com o Carlos primeiro?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I think that’s important.",
+       "pt": "Acho que isso é importante."
+      },
+      {
+       "quem": "Vanusa",
+       "en": "Yeah, I agree with you.",
+       "pt": "Sim, concordo com você."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Great. Let’s speak to him tomorrow.",
+       "pt": "Ótimo. Vamos conversar com ele amanhã."
+      }
+     ]
+    },
+    {
+     "titulo": "Conversando com Carol sobre prioridades",
+     "falas": [
+      {
+       "quem": "Carol",
+       "en": "You’ve been working a lot lately.",
+       "pt": "Você tem trabalhado muito ultimamente."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I know. I’ve got a lot to do.",
+       "pt": "Eu sei. Tenho muita coisa para fazer."
+      },
+      {
+       "quem": "Carol",
+       "en": "I think we need to spend more time together.",
+       "pt": "Acho que precisamos passar mais tempo juntos."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I agree with you.",
+       "pt": "Concordo com você."
+      },
+      {
+       "quem": "Carol",
+       "en": "Are you working this Saturday?",
+       "pt": "Você vai trabalhar neste sábado?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "No, I’d rather spend the day with you.",
+       "pt": "Não, prefiro passar o dia com você."
+      },
+      {
+       "quem": "Carol",
+       "en": "Shall we go somewhere for lunch?",
+       "pt": "Vamos sair para almoçar em algum lugar?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "That’s a good idea.",
+       "pt": "É uma boa ideia."
+      },
+      {
+       "quem": "Carol",
+       "en": "Lovely. Where would you like to go?",
+       "pt": "Ótimo. Onde você gostaria de ir?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Somewhere quiet. I need to relax.",
+       "pt": "Algum lugar tranquilo. Preciso relaxar."
+      }
+     ]
+    },
+    {
+     "titulo": "Expressando opiniões com Carlos e Laura",
+     "falas": [
+      {
+       "quem": "Carlos",
+       "en": "I think we need another meeting this week.",
+       "pt": "Acho que precisamos de outra reunião esta semana."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I’m not sure I agree.",
+       "pt": "Não tenho certeza se concordo."
+      },
+      {
+       "quem": "Laura",
+       "en": "Why not?",
+       "pt": "Por que não?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I don’t think it’s necessary right now.",
+       "pt": "Não acho que seja necessário neste momento."
+      },
+      {
+       "quem": "Carlos",
+       "en": "What do you think we should do, then?",
+       "pt": "Então, o que você acha que devemos fazer?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I think we need to focus on sales.",
+       "pt": "Acho que precisamos focar nas vendas."
+      },
+      {
+       "quem": "Laura",
+       "en": "That makes sense. We’ve got a lot to do.",
+       "pt": "Faz sentido. Temos muita coisa para fazer."
+      },
+      {
+       "quem": "Carlos",
+       "en": "OK. Shall we meet next week instead?",
+       "pt": "Certo. Então vamos nos reunir na próxima semana?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yeah, I think that’s better.",
+       "pt": "Sim, acho que é melhor."
+      },
+      {
+       "quem": "Laura",
+       "en": "Great. That works for me too.",
+       "pt": "Ótimo. Para mim também está bom."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "titulo": "Atividades que costumava fazer",
+   "construir": [
+    {
+     "pt": "Eu costumava jogar futebol.",
+     "en": "I used to play football."
+    },
+    {
+     "pt": "Eu costumava sair mais.",
+     "en": "I used to go out more."
+    },
+    {
+     "pt": "Eu costumava ter mais tempo livre.",
+     "en": "I used to have more free time."
+    },
+    {
+     "pt": "Eu não costumava acordar cedo.",
+     "en": "I didn’t use to wake up early."
+    },
+    {
+     "pt": "Eu fazia isso com frequência.",
+     "en": "I used to do that quite often."
+    },
+    {
+     "pt": "Não faço mais isso.",
+     "en": "I don’t do that any more."
+    },
+    {
+     "pt": "Minha rotina era diferente.",
+     "en": "My routine was different."
+    },
+    {
+     "pt": "Sinto falta de fazer isso.",
+     "en": "I miss doing that."
+    },
+    {
+     "pt": "Gostaria de voltar a fazer isso.",
+     "en": "I’d like to start doing that again."
+    }
+   ],
+   "interagir": [
+    {
+     "pergunta_pt": "O que você costumava fazer no seu tempo livre?",
+     "pergunta_en": "What did you use to do in your free time?",
+     "resposta_pt": "Eu costumava jogar futebol.",
+     "resposta_en": "I used to play football."
+    },
+    {
+     "pergunta_pt": "Você costumava sair mais?",
+     "pergunta_en": "Did you use to go out more?",
+     "resposta_pt": "Sim, eu costumava sair mais.",
+     "resposta_en": "Yes, I used to go out more."
+    },
+    {
+     "pergunta_pt": "Você costumava ter mais tempo livre?",
+     "pergunta_en": "Did you use to have more free time?",
+     "resposta_pt": "Sim, tinha mais tempo livre.",
+     "resposta_en": "Yes, I had more free time."
+    },
+    {
+     "pergunta_pt": "Você sempre acordou cedo?",
+     "pergunta_en": "Did you always wake up early?",
+     "resposta_pt": "Não, eu não costumava acordar cedo.",
+     "resposta_en": "No, I didn’t use to wake up early."
+    },
+    {
+     "pergunta_pt": "Você costumava fazer isso com frequência?",
+     "pergunta_en": "Did you use to do that often?",
+     "resposta_pt": "Sim, com bastante frequência.",
+     "resposta_en": "Yes, quite often."
+    },
+    {
+     "pergunta_pt": "Você ainda faz isso?",
+     "pergunta_en": "Do you still do that?",
+     "resposta_pt": "Não, não faço mais isso.",
+     "resposta_en": "No, I don’t do that any more."
+    },
+    {
+     "pergunta_pt": "Como era a sua rotina antigamente?",
+     "pergunta_en": "What was your routine like before?",
+     "resposta_pt": "Era muito diferente.",
+     "resposta_en": "It was very different."
+    },
+    {
+     "pergunta_pt": "Você sente falta de jogar futebol?",
+     "pergunta_en": "Do you miss playing football?",
+     "resposta_pt": "Sim, sinto um pouco de falta.",
+     "resposta_en": "Yes, a bit."
+    },
+    {
+     "pergunta_pt": "Você gostaria de voltar a jogar?",
+     "pergunta_en": "Would you like to start playing again?",
+     "resposta_pt": "Sim, mas preciso encontrar tempo.",
+     "resposta_en": "Yes, but I need to find the time."
+    }
+   ],
+   "conversar": [
+    {
+     "titulo": "Conversando com Beto sobre antigos hobbies",
+     "falas": [
+      {
+       "quem": "Beto",
+       "en": "What did you use to do in your free time?",
+       "pt": "O que você costumava fazer no seu tempo livre?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I used to play football.",
+       "pt": "Eu costumava jogar futebol."
+      },
+      {
+       "quem": "Beto",
+       "en": "Really? How often did you play?",
+       "pt": "Sério? Com que frequência você jogava?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Usually once a week.",
+       "pt": "Normalmente, uma vez por semana."
+      },
+      {
+       "quem": "Beto",
+       "en": "Do you still play?",
+       "pt": "Você ainda joga?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "No, I don’t play any more.",
+       "pt": "Não, não jogo mais."
+      },
+      {
+       "quem": "Beto",
+       "en": "Why did you stop?",
+       "pt": "Por que você parou?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I didn’t have much free time.",
+       "pt": "Eu não tinha muito tempo livre."
+      },
+      {
+       "quem": "Beto",
+       "en": "Would you like to start playing again?",
+       "pt": "Você gostaria de voltar a jogar?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, I miss playing football.",
+       "pt": "Sim, sinto falta de jogar futebol."
+      }
+     ]
+    },
+    {
+     "titulo": "Conversando com Carol sobre antigos costumes",
+     "falas": [
+      {
+       "quem": "Carol",
+       "en": "We used to go out more, didn’t we?",
+       "pt": "Nós costumávamos sair mais, não é?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yeah, we had more free time.",
+       "pt": "Sim, tínhamos mais tempo livre."
+      },
+      {
+       "quem": "Carol",
+       "en": "Do you miss going out together?",
+       "pt": "Você sente falta de sairmos juntos?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Of course. I always enjoyed it.",
+       "pt": "Claro. Sempre gostei disso."
+      },
+      {
+       "quem": "Carol",
+       "en": "Maybe we could start doing that again.",
+       "pt": "Talvez possamos voltar a fazer isso."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "That sounds like a good idea.",
+       "pt": "Parece uma boa ideia."
+      },
+      {
+       "quem": "Carol",
+       "en": "Are you busy this weekend?",
+       "pt": "Você está ocupado neste fim de semana?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "No, I’ve got some free time.",
+       "pt": "Não, tenho um pouco de tempo livre."
+      },
+      {
+       "quem": "Carol",
+       "en": "Shall we go out for dinner on Saturday?",
+       "pt": "Vamos sair para jantar no sábado?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Lovely. That works for me.",
+       "pt": "Ótimo. Para mim está perfeito."
+      }
+     ]
+    },
+    {
+     "titulo": "Conversando com Carlos sobre mudanças na rotina",
+     "falas": [
+      {
+       "quem": "Carlos",
+       "en": "Was your routine different before?",
+       "pt": "Sua rotina era diferente antigamente?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, very different.",
+       "pt": "Sim, muito diferente."
+      },
+      {
+       "quem": "Carlos",
+       "en": "Did you use to wake up early?",
+       "pt": "Você costumava acordar cedo?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "No, I used to get up quite late.",
+       "pt": "Não, eu costumava levantar bem tarde."
+      },
+      {
+       "quem": "Carlos",
+       "en": "And what about the gym?",
+       "pt": "E quanto à academia?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I didn’t use to go very often.",
+       "pt": "Eu não costumava ir com muita frequência."
+      },
+      {
+       "quem": "Carlos",
+       "en": "What changed?",
+       "pt": "O que mudou?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I wanted to get into better habits.",
+       "pt": "Eu queria desenvolver hábitos melhores."
+      },
+      {
+       "quem": "Carlos",
+       "en": "Are you happy with your routine now?",
+       "pt": "Você está satisfeito com sua rotina agora?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, I’m feeling much better.",
+       "pt": "Sim, estou me sentindo muito melhor."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "titulo": "Planos, desejos e objetivos",
+   "construir": [
+    {
+     "pt": "Quero melhorar meu inglês.",
+     "en": "I want to improve my English."
+    },
+    {
+     "pt": "Quero ter mais liberdade.",
+     "en": "I want to have more freedom."
+    },
+    {
+     "pt": "Gostaria de poder trabalhar de qualquer lugar.",
+     "en": "I’d like to be able to work from anywhere."
+    },
+    {
+     "pt": "Estou planejando viajar mais.",
+     "en": "I’m planning to travel more."
+    },
+    {
+     "pt": "Pretendo expandir meu negócio.",
+     "en": "I’m planning to grow my business."
+    },
+    {
+     "pt": "Quero ajudar outras pessoas a aprender.",
+     "en": "I want to help other people learn."
+    },
+    {
+     "pt": "Vou dedicar mais tempo ao meu inglês.",
+     "en": "I’m going to spend more time on my English."
+    },
+    {
+     "pt": "Espero alcançar meus objetivos.",
+     "en": "I hope to achieve my goals."
+    },
+    {
+     "pt": "Ainda não decidi o que vou fazer.",
+     "en": "I haven’t decided what I’m going to do yet."
+    }
+   ],
+   "interagir": [
+    {
+     "pergunta_pt": "O que você quer melhorar?",
+     "pergunta_en": "What do you want to improve?",
+     "resposta_pt": "Quero melhorar meu inglês.",
+     "resposta_en": "I want to improve my English."
+    },
+    {
+     "pergunta_pt": "O que você quer para o seu futuro?",
+     "pergunta_en": "What do you want for your future?",
+     "resposta_pt": "Quero ter mais liberdade.",
+     "resposta_en": "I want to have more freedom."
+    },
+    {
+     "pergunta_pt": "Onde você gostaria de trabalhar?",
+     "pergunta_en": "Where would you like to work?",
+     "resposta_pt": "Gostaria de poder trabalhar de qualquer lugar.",
+     "resposta_en": "I’d like to be able to work from anywhere."
+    },
+    {
+     "pergunta_pt": "Você está planejando viajar mais?",
+     "pergunta_en": "Are you planning to travel more?",
+     "resposta_pt": "Sim, gostaria de conhecer novos lugares.",
+     "resposta_en": "Yes, I’d like to visit new places."
+    },
+    {
+     "pergunta_pt": "Quais são seus planos para o negócio?",
+     "pergunta_en": "What are your plans for the business?",
+     "resposta_pt": "Pretendo expandir meu negócio.",
+     "resposta_en": "I’m planning to grow my business."
+    },
+    {
+     "pergunta_pt": "Por que você gosta de ensinar?",
+     "pergunta_en": "Why do you like teaching?",
+     "resposta_pt": "Porque gosto de ajudar as pessoas a aprender.",
+     "resposta_en": "Because I like helping people learn."
+    },
+    {
+     "pergunta_pt": "Como você vai melhorar seu inglês?",
+     "pergunta_en": "How are you going to improve your English?",
+     "resposta_pt": "Vou praticar todos os dias.",
+     "resposta_en": "I’m going to practise every day."
+    },
+    {
+     "pergunta_pt": "O que você espera alcançar?",
+     "pergunta_en": "What do you hope to achieve?",
+     "resposta_pt": "Espero ter mais liberdade na minha vida.",
+     "resposta_en": "I hope to have more freedom in my life."
+    },
+    {
+     "pergunta_pt": "Você já decidiu o que vai fazer?",
+     "pergunta_en": "Have you decided what you’re going to do?",
+     "resposta_pt": "Não, ainda não decidi.",
+     "resposta_en": "No, I haven’t decided yet."
+    }
+   ],
+   "conversar": [
+    {
+     "titulo": "Conversando com Carol sobre o futuro",
+     "falas": [
+      {
+       "quem": "Carol",
+       "en": "What do you want for our future?",
+       "pt": "O que você quer para o nosso futuro?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I want us to have more freedom.",
+       "pt": "Quero que tenhamos mais liberdade."
+      },
+      {
+       "quem": "Carol",
+       "en": "What do you mean?",
+       "pt": "O que você quer dizer?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I’d like to be able to work from anywhere.",
+       "pt": "Gostaria de poder trabalhar de qualquer lugar."
+      },
+      {
+       "quem": "Carol",
+       "en": "That would be nice. We could travel more.",
+       "pt": "Seria legal. Poderíamos viajar mais."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Exactly. I’d like to visit new places.",
+       "pt": "Exatamente. Gostaria de conhecer novos lugares."
+      },
+      {
+       "quem": "Carol",
+       "en": "Do you think it’s possible?",
+       "pt": "Você acha que é possível?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, but we need a good plan.",
+       "pt": "Sim, mas precisamos de um bom plano."
+      },
+      {
+       "quem": "Carol",
+       "en": "Where would you like to go first?",
+       "pt": "Para onde você gostaria de ir primeiro?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I haven’t decided yet.",
+       "pt": "Ainda não decidi."
+      }
+     ]
+    },
+    {
+     "titulo": "Conversando com Carlos e Laura sobre os negócios",
+     "falas": [
+      {
+       "quem": "Carlos",
+       "en": "What are your plans for next year?",
+       "pt": "Quais são seus planos para o próximo ano?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I’m planning to grow the business.",
+       "pt": "Pretendo expandir o negócio."
+      },
+      {
+       "quem": "Laura",
+       "en": "How are you going to do that?",
+       "pt": "Como você vai fazer isso?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I want to reach more people.",
+       "pt": "Quero alcançar mais pessoas."
+      },
+      {
+       "quem": "Carlos",
+       "en": "Do you want to work with more clients?",
+       "pt": "Você quer trabalhar com mais clientes?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Yes, and I want to help more people learn.",
+       "pt": "Sim, e quero ajudar mais pessoas a aprender."
+      },
+      {
+       "quem": "Laura",
+       "en": "I think that’s a good idea.",
+       "pt": "Acho que é uma boa ideia."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "We need to work on a few things first.",
+       "pt": "Precisamos trabalhar em algumas coisas primeiro."
+      },
+      {
+       "quem": "Carlos",
+       "en": "Shall we talk about it tomorrow?",
+       "pt": "Vamos conversar sobre isso amanhã?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Of course. That works for me.",
+       "pt": "Claro. Para mim está ótimo."
+      }
+     ]
+    },
+    {
+     "titulo": "Conversando com Vanusa e Beto sobre aprender inglês",
+     "falas": [
+      {
+       "quem": "Vanusa",
+       "en": "Ricardo, what’s your main goal at the moment?",
+       "pt": "Ricardo, qual é o seu principal objetivo no momento?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I want to improve my English.",
+       "pt": "Quero melhorar meu inglês."
+      },
+      {
+       "quem": "Beto",
+       "en": "Why is English important to you?",
+       "pt": "Por que o inglês é importante para você?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "Because I want to have more opportunities.",
+       "pt": "Porque quero ter mais oportunidades."
+      },
+      {
+       "quem": "Vanusa",
+       "en": "How are you going to improve it?",
+       "pt": "Como você vai melhorar seu inglês?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I’m going to practise every day.",
+       "pt": "Vou praticar todos os dias."
+      },
+      {
+       "quem": "Beto",
+       "en": "Have you got enough time?",
+       "pt": "Você tem tempo suficiente?"
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I need to make more time for it.",
+       "pt": "Preciso reservar mais tempo para isso."
+      },
+      {
+       "quem": "Vanusa",
+       "en": "That’s good. You need to be consistent.",
+       "pt": "Que bom. Você precisa ser consistente."
+      },
+      {
+       "quem": "Ricardo",
+       "en": "I agree. I really want to achieve my goals.",
+       "pt": "Concordo. Quero muito alcançar meus objetivos."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

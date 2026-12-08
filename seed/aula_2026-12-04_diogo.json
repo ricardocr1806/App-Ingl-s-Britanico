@@ -1,0 +1,135 @@
+{
+  "id": "diogo-2026-12-04",
+  "professor": "Diogo",
+  "data": "2026-12-04",
+  "titulo": "Sort out, have got e modais",
+  "temas": [
+    {
+      "n": 1,
+      "titulo": "Acordar e levantar",
+      "insight": "wake up = acordar; get up = levantar da cama. Passado: woke up / got up. AT + horário; IN + the morning/afternoon/evening.",
+      "vocab": [
+        {"en": "wake up", "pt": "acordar"},
+        {"en": "woke up", "pt": "acordei"},
+        {"en": "have woken up", "pt": "ter acordado"},
+        {"en": "awake", "pt": "acordado"},
+        {"en": "get up", "pt": "levantar"},
+        {"en": "got up", "pt": "levantei"},
+        {"en": "since", "pt": "desde"}
+      ],
+      "frases": [
+        {"en": "I've been waking up at six in the morning every day.", "pt": "Tenho acordado às 6 da manhã todos os dias.", "pron": "aiv bín uêikin áp ét siks in dhe mórnin évri dêi"},
+        {"en": "Today, I got up at six.", "pt": "Hoje eu levantei às 6.", "pron": "tudêi, ai gót áp ét siks"}
+      ]
+    },
+    {
+      "n": 2,
+      "titulo": "Have got (ter)",
+      "insight": "I have got = I've got = eu tenho. Muito usado no inglês britânico. have got + to + verbo = ter que.",
+      "frases": [
+        {"en": "I've got a meeting at seven in the morning.", "pt": "Tenho uma reunião às 7 da manhã.", "pron": "aiv gót a míting ét séven in dhe mórnin"},
+        {"en": "I've got to sort something out with Vanusa later.", "pt": "Tenho que resolver uma coisa com a Vanusa mais tarde.", "pron": "aiv gót tchu sórt sâmthin áut uidh Vanusa lêita"}
+      ]
+    },
+    {
+      "n": 3,
+      "titulo": "Sort out (phrasal verb separável)",
+      "insight": "to sort out = resolver / organizar. Separável: sort out my car ou sort my car out; com pronome: sort it out.",
+      "frases": [
+        {"en": "I need to sort out my car.", "pt": "Preciso resolver meu carro.", "pron": "ai níd tchu sórt áut mai cá"}
+      ],
+      "completar": {
+        "modelo": "I need to sort out ___.",
+        "opcoes": [
+          {"en": "my car", "pt": "meu carro"},
+          {"en": "my room", "pt": "meu quarto"},
+          {"en": "the system", "pt": "o sistema"},
+          {"en": "my visa", "pt": "meu visto"}
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "titulo": "Verbos modais (tropa da gentileza)",
+      "insight": "Estrutura: sujeito + modal + verbo. Expressam educação, capacidade, obrigação, conselho, permissão e probabilidade.",
+      "vocab": [
+        {"en": "can", "pt": "consigo / posso"},
+        {"en": "could", "pt": "poderia"},
+        {"en": "should", "pt": "deveria"},
+        {"en": "might", "pt": "talvez (probabilidade)", "pron": "máit"},
+        {"en": "must", "pt": "devo (obrigação)"},
+        {"en": "would", "pt": "-ria (condição)"},
+        {"en": "will", "pt": "futuro"}
+      ],
+      "frases": [
+        {"en": "I can sort it out.", "pt": "Eu consigo resolver isso."},
+        {"en": "I could sort it out.", "pt": "Eu poderia resolver isso."},
+        {"en": "I must sort out the system today.", "pt": "Devo resolver o sistema hoje."},
+        {"en": "I must go to the gym today.", "pt": "Devo ir à academia hoje."},
+        {"en": "I need to go to the gym today.", "pt": "Preciso ir à academia hoje."}
+      ],
+      "pratica": [
+        "Coisas que eu posso resolver (can)",
+        "Coisas que eu poderia resolver (could)",
+        "Coisas que eu deveria resolver (should)",
+        "Coisas que talvez eu resolva (might)",
+        "Coisas que eu devo resolver (must)"
+      ]
+    },
+    {
+      "n": 5,
+      "titulo": "Will (futuro)",
+      "insight": "sujeito + will + verbo. Pergunta: Will + sujeito + verbo? Não existe 'do you will'.",
+      "frases": [
+        {"en": "I will eat.", "pt": "Eu comerei."},
+        {"en": "Will you go to the shop?", "pt": "Você vai ao mercado?"},
+        {"en": "I'll go now.", "pt": "Vou agora (decidido na hora)."}
+      ]
+    },
+    {
+      "n": 6,
+      "titulo": "Going to × will",
+      "insight": "going to = plano já decidido (am/is/are + going to + verbo). will = decidido na hora.",
+      "frases": [
+        {"en": "I'm going to the shop.", "pt": "Estou indo ao mercado."},
+        {"en": "Are you going to the shop?", "pt": "Você vai ao mercado?"},
+        {"en": "I'm going now.", "pt": "Estou indo agora."}
+      ]
+    },
+    {
+      "n": 7,
+      "titulo": "Would (condição)",
+      "insight": "would = terminação -ria do português. would mind = se importaria.",
+      "frases": [
+        {"en": "I would like…", "pt": "Eu gostaria…"},
+        {"en": "I would work.", "pt": "Eu trabalharia."},
+        {"en": "I would go.", "pt": "Eu iria."},
+        {"en": "I would say.", "pt": "Eu diria."},
+        {"en": "I would tell.", "pt": "Eu contaria."},
+        {"en": "I would pay.", "pt": "Eu pagaria."},
+        {"en": "Would you mind?", "pt": "Você se importaria?"}
+      ]
+    },
+    {
+      "n": 8,
+      "titulo": "Say / tell / talk / speak / chat",
+      "insight": "say = dizer; tell/told = contar (I told you = eu te disse/contei, mais natural que 'I said to you'); talk/speak = falar; chat = bater papo; story = história contada; history = história do passado/matéria.",
+      "frases": [
+        {"en": "I told you.", "pt": "Eu te disse / te contei."},
+        {"en": "He's telling a story.", "pt": "Ele está contando uma história."}
+      ]
+    },
+    {
+      "n": 9,
+      "titulo": "Pronúncia",
+      "insight": "CH soa 'tch' (chicken). Final -er quase sempre soa 'a' no britânico: water, later, bother, teacher, doctor ('dókta'), daughter ('dóta').",
+      "vocab": [
+        {"en": "later", "pt": "mais tarde", "pron": "lêita"},
+        {"en": "late", "pt": "tarde / atrasado", "pron": "lêit"},
+        {"en": "afternoon", "pt": "a tarde (período)"},
+        {"en": "easy", "pt": "fácil", "pron": "ízi"},
+        {"en": "easier", "pt": "mais fácil", "pron": "ízia"}
+      ]
+    }
+  ]
+}

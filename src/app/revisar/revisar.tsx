@@ -1,0 +1,215 @@
+"use client";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { Avaliacao, Cartao as TCartao } from "@/lib/tipos";
+import { marcarPasso, registrarTentativa, responderCartao, somarTempo, useDB } from "@/lib/store";
+import { hoje } from "@/lib/datas";
+import { filaDoDia, proximoIntervalo, rotuloIntervalo, type Resposta } from "@/lib/srs";
+import { treinoDeHoje } from "@/lib/treino";
+import { avaliar } from "@/lib/ia-cliente";
+import { falar, useMicrofone, type ResultadoFala } from "@/lib/voz";
+import { partesDestacadas } from "@/lib/texto";
+import { Icone } from "@/components/Icone";
+import { BarraProgresso, BotaoPrimario, BotoesOuvir, NavInferior, tituloNota, useCronometro } from "@/components/ui";
+
+export function Revisar() {
+  const db = useDB();
+  const dia = hoje();
+  // A fila é montada uma vez ao abrir a tela.
+  const [fila] = useState<string[]>(() => filaDoDia(db.cartoes, dia).map((c) => c.id));
+  const [i, setI] = useState(0);
+  const [revelado, setRevelado] = useState(false);
+  const marcado = useRef(false);
+  useCronometro(somarTempo);
+
+  const cartao = db.cartoes.find((c) => c.id === fila[i]);
+  const total = fila.length;
+  const acabou = i >= total;
+
+  useEffect(() => {
+    if (acabou && total > 0 && !marcado.current) {
+      marcado.current = true;
+      marcarPasso("revisar");
+    }
+  }, [acabou, total]);
+
+  function responder(r: Resposta) {
+    if (!cartao) return;
+    responderCartao(cartao.id, r);
+    setRevelado(false);
+    setI(i + 1);
+  }
+
+  if (acabou || !cartao) {
+    const proximo = treinoDeHoje(db, dia).find((p) => !p.feito && p.chave !== "revisar");
+    const amanha = db.cartoes.filter((c) => c.estado !== "novo" && c.proxima_revisao <= dia).length;
+    return (
+      <div className="flex min-h-dvh flex-col">
+        <main className="flex flex-1 flex-col gap-3.5 px-5 pb-4 pt-6">
+          <div className="flex flex-col gap-0.5">
+            <span className="text-xs text-sec">Revisão espaçada</span>
+            <h1 className="font-titulo text-2xl font-bold">Revisar</h1>
+          </div>
+          <section className="flex flex-col gap-2 rounded-3xl bg-tinta p-6 text-white">
+            <Icone nome="check" tamanho={28} />
+            <span className="font-titulo text-2xl font-bold">{total ? "Revisão do dia feita" : "Nada para revisar agora"}</span>
+            <span className="text-sm text-sobre-navy">
+              {total
+                ? `Você revisou ${total} ${total === 1 ? "cartão" : "cartões"}. Os que você errou voltam amanhã.`
+                : "Todos os cartões estão em dia. Volte amanhã."}
+              {amanha > 0 && ` Ainda há ${amanha} vencidos: abra a revisão de novo para continuar.`}
+            </span>
+          </section>
+          {proximo && <BotaoPrimario href={proximo.href}>Próximo: {proximo.titulo}</BotaoPrimario>}
+        </main>
+        <NavInferior ativa="revisar" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <main className="flex flex-1 flex-col gap-3.5 px-5 pb-4 pt-5">
+        <div className="flex items-end justify-between">
+          <div className="flex flex-col gap-0.5">
+            <span className="text-xs text-sec">Revisão espaçada</span>
+            <h1 className="font-titulo text-2xl font-bold">Revisar</h1>
+          </div>
+          <span className="text-[13px] font-semibold">
+            {i + 1} de {total}
+          </span>
+        </div>
+        <BarraProgresso valor={i} total={total} />
+
+        <CartaoRevisao key={cartao.id} cartao={cartao} revelado={revelado} />
+
+        {!revelado ? (
+          <button type="button" onClick={() => setRevelado(true)} className="h-14 rounded-2xl bg-tinta text-base font-semibold text-white">
+            Mostrar resposta
+          </button>
+        ) : (
+          <div className="grid grid-cols-3 gap-2">
+            <BotaoResposta rotulo="Errei" sub={rotuloIntervalo(proximoIntervalo(cartao, "errei"))} onClick={() => responder("errei")} />
+            <BotaoResposta rotulo="Difícil" sub={rotuloIntervalo(proximoIntervalo(cartao, "dificil"))} onClick={() => responder("dificil")} />
+            <BotaoResposta rotulo="Lembrei" sub={rotuloIntervalo(proximoIntervalo(cartao, "lembrei"))} onClick={() => responder("lembrei")} forte />
+          </div>
+        )}
+      </main>
+      <NavInferior ativa="revisar" />
+    </div>
+  );
+}
+
+function BotaoResposta({ rotulo, sub, onClick, forte }: { rotulo: string; sub: string; onClick: () => void; forte?: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`flex h-16 flex-col items-center justify-center gap-0.5 rounded-2xl ${forte ? "bg-tinta text-white" : "border border-borda bg-superficie text-tinta"}`}
+    >
+      <span className="text-[15px] font-semibold">{rotulo}</span>
+      <span className={`text-xs ${forte ? "text-sobre-navy" : "text-sec"}`}>{sub}</span>
+    </button>
+  );
+}
+
+function CartaoRevisao({ cartao, revelado }: { cartao: TCartao; revelado: boolean }) {
+  const ehErro = cartao.origem === "erro";
+  const frente = cartao.frente_pt;
+  const grande = frente.length < 28;
+
+  useEffect(() => {
+    if (revelado) falar(cartao.verso_en);
+  }, [revelado, cartao.verso_en]);
+
+  return (
+    <section className="flex min-h-[360px] flex-col gap-3.5 rounded-3xl bg-superficie px-5 py-6">
+      <div className="flex justify-between gap-2 text-xs text-sec">
+        <span>{ehErro ? "Como se diz certo?" : "Como se diz em inglês?"}</span>
+        <span className="truncate">
+          {cartao.estado === "dificil" ? "Difícil · " : cartao.estado === "novo" ? "Novo · " : ""}
+          {cartao.rotulo}
+        </span>
+      </div>
+      <span className={`font-titulo font-bold leading-tight ${grande ? "text-[30px]" : "text-[22px]"}`}>{frente}</span>
+      {revelado && (
+        <div className="aparecer flex flex-col gap-3.5 border-t border-borda-suave pt-3.5">
+          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+            <span className={`font-titulo font-bold text-acento ${cartao.verso_en.length < 24 ? "text-[30px]" : "text-[22px]"} leading-tight`} lang="en-GB">
+              {cartao.verso_en}
+            </span>
+            {cartao.pron && <span className="text-sm text-sec">/{cartao.pron}/</span>}
+          </div>
+          {cartao.exemplo_en && (
+            <div className="flex flex-col gap-1 rounded-[14px] bg-fundo px-3.5 py-3">
+              <span className="text-base font-semibold" lang="en-GB">
+                {cartao.exemplo_en}
+              </span>
+              {cartao.exemplo_pt && <span className="text-[13px] text-sec">{cartao.exemplo_pt}</span>}
+            </div>
+          )}
+          {!cartao.exemplo_en && cartao.exemplo_pt && (
+            <div className="rounded-[14px] bg-fundo px-3.5 py-3 text-[13px] leading-relaxed">{ehErro ? `Por quê: ${cartao.exemplo_pt}` : cartao.exemplo_pt}</div>
+          )}
+          <BotoesOuvir texto={cartao.verso_en} compacto />
+          <FalarEmVozAlta cartao={cartao} />
+        </div>
+      )}
+    </section>
+  );
+}
+
+function FalarEmVozAlta({ cartao }: { cartao: TCartao }) {
+  const [av, setAv] = useState<Avaliacao | null>(null);
+  const [disse, setDisse] = useState("");
+  const [corrigindo, setCorrigindo] = useState(false);
+  const corrigir = useCallback(
+    async (r: ResultadoFala) => {
+      setDisse(r.texto);
+      setCorrigindo(true);
+      const res = await avaliar({ frase_pt: cartao.frente_pt, alvo_en: cartao.verso_en, transcricao: r.texto, alternativas: r.alternativas, tipo: "revisao" });
+      setCorrigindo(false);
+      setAv(res);
+      registrarTentativa("revisao", { id: cartao.id, en: cartao.verso_en, pt: cartao.frente_pt, rotulo: cartao.rotulo }, r.texto, res);
+    },
+    [cartao],
+  );
+  const mic = useMicrofone(corrigir);
+  const ouvindo = mic.estado === "ouvindo";
+
+  return (
+    <div className="flex flex-col gap-2">
+      <button
+        type="button"
+        onClick={mic.alternar}
+        disabled={corrigindo}
+        className={`flex h-11 items-center justify-center gap-2 rounded-xl border text-sm font-semibold ${
+          ouvindo ? "mic-ouvindo border-acento bg-acento text-white" : "border-borda bg-superficie text-tinta"
+        }`}
+      >
+        <Icone nome="mic" tamanho={18} />
+        {corrigindo ? "Corrigindo…" : ouvindo ? "Ouvindo… toque para terminar" : av ? "Falar de novo" : "Falar a frase em voz alta"}
+      </button>
+      {mic.erro && <span className="text-center text-xs text-acento">{mic.erro}</span>}
+      {av && (
+        <div className={`aparecer flex flex-col gap-1 rounded-xl px-3 py-2.5 text-[13px] ${av.correta ? "bg-ok-suave" : "bg-acento-suave"}`}>
+          <span className="font-semibold">
+            {tituloNota(av.nota, av.correta)} · {av.nota}/10
+          </span>
+          {!av.correta && (
+            <span>
+              Você disse: <span className="line-through" lang="en-GB">{disse}</span>
+            </span>
+          )}
+          {!av.correta && (
+            <span lang="en-GB">
+              {partesDestacadas(av.forma_certa, av.destaques).map((p, k) =>
+                p.destaque ? <b key={k} className="text-acento">{p.texto}</b> : <span key={k}>{p.texto}</span>,
+              )}
+            </span>
+          )}
+          <span className="text-sec">{av.porque}</span>
+        </div>
+      )}
+    </div>
+  );
+}

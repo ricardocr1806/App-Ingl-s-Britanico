@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Minhas aulas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#14213D;text-decoration:none}a:hover{color:#0B1428}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F2EE; font-family: Inter, system-ui, sans-serif; color: #14213D; display: flex; flex-direction: column">
+<div style="flex-grow: 1; padding: 24px 20px 12px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">Minhas aulas</h1>
+
+<button style="border: 2px dashed #B9B5AA; background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; align-items: center; gap: 14px; text-align: left; color: #14213D">
+<span style="width: 48px; height: 48px; border-radius: 14px; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 600">Adicionar aula</span><span style="font-size: 13px; color: #5A6175; line-height: 1.4">Foto, PDF ou print da aula. Vira frases, cartões de revisão e diálogo.</span></span>
+</button>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<a href="Aula.dc.html" style="background: #FFFFFF; border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; gap: 12px">
+<span style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1"><span style="font-size: 12px; color: #5A6175">Diogo · 04/12</span><span style="font-size: 15px; font-weight: 600">Sort out, have got e modais</span><span style="font-size: 12px; color: #5A6175">9 temas</span></span>
+<span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 999px; background: #FBE7EA; color: #A10D25">Nova</span>
+</a>
+<a href="Conversar.dc.html" style="background: #FFFFFF; border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; gap: 12px">
+<span style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1"><span style="font-size: 12px; color: #5A6175">Mentoria Diogo · Método CIC</span><span style="font-size: 15px; font-weight: 600">Blocos 01 a 10</span><span style="font-size: 12px; color: #5A6175">90 frases · 90 perguntas · 30 diálogos</span></span>
+<span style="font-size: 12px; color: #5A6175">Bloco 01</span>
+</a>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 12px; color: #5A6175">LLS · Aula 05</span><span style="font-size: 15px; font-weight: 600">Daily Routine — Morning</span><span style="font-size: 12px; color: #5A6175">wake up, get dressed, after that, finally</span>
+</div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 12px; color: #5A6175">LLS · Aula 08</span><span style="font-size: 15px; font-weight: 600">Days, Months &amp; Seasons</span><span style="font-size: 12px; color: #5A6175">ON · IN · AT e os 7 planos da semana</span>
+</div>
+</div>
+
+<div style="background: #14213D; color: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 12px; color: #C9CFDD; letter-spacing: 0.04em; text-transform: uppercase">Meu vocabulário</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #C9CFDD">Ainda difíceis</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 13px; padding: 5px 10px; border-radius: 999px; background: #C8102E">late</span><span style="font-size: 13px; padding: 5px 10px; border-radius: 999px; background: #C8102E">catch</span><span style="font-size: 13px; padding: 5px 10px; border-radius: 999px; background: #C8102E">often</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #C9CFDD">Já fixadas</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 13px; padding: 5px 10px; border-radius: 999px; background: #2B3A5E">busy</span><span style="font-size: 13px; padding: 5px 10px; border-radius: 999px; background: #2B3A5E">tired</span><span style="font-size: 13px; padding: 5px 10px; border-radius: 999px; background: #2B3A5E">weekend</span><span style="font-size: 13px; padding: 5px 10px; border-radius: 999px; background: #2B3A5E">breakfast</span></div>
+</div>
+</div>
+</div>
+
+<nav style="height: 72px; background: #FFFFFF; border-top: 1px solid #E4E2DC; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); flex-shrink: 0">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; color: #5A6175"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Hoje</a>
+<a href="Aulas.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; color: {{accent}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 21V5"></path></svg>Aulas</a>
+<a href="Revisao.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; color: #5A6175"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>Revisar</a>
+<a href="Construir.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; color: #5A6175"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>Falar</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C8102E","options":["#C8102E","#1D5FBF","#B4570B"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#C8102E' };
+}
+}
+</script>
+</body>
+</html>

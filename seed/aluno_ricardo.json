@@ -1,0 +1,57 @@
+{
+  "aluno": {
+    "nome": "Ricardo",
+    "idioma_nativo": "pt-BR",
+    "alvo": "en-GB (inglês britânico)",
+    "nivel": "básico",
+    "objetivos": ["falar com confiança", "entender nativos (listening)", "liberdade geográfica"],
+    "rotina": "academia na primeira parte do dia; pouco tempo — sessões curtas e diárias (~20 min)",
+    "personagens_da_mentoria": {"Carol": "esposa", "Carlos": "sócio", "Laura": "sócia", "Vanusa": "parceira", "Beto": "parceiro"}
+  },
+  "vocabulario": {
+    "dificeis": [
+      {"en": "late", "pt": "atrasado / tarde", "ex": "Sorry I'm late."},
+      {"en": "catch", "pt": "pegar, captar", "ex": "I didn't catch your name."},
+      {"en": "often", "pt": "frequentemente", "pron": "ó-fen", "ex": "I often work at the weekend."}
+    ],
+    "fixadas": [
+      {"en": "busy", "pt": "ocupado"},
+      {"en": "tired", "pt": "cansado"},
+      {"en": "weekend", "pt": "fim de semana"},
+      {"en": "breakfast", "pt": "café da manhã"},
+      {"en": "trip", "pt": "viagem"},
+      {"en": "flight", "pt": "voo"},
+      {"en": "delay", "pt": "atraso"}
+    ],
+    "aprendendo": ["always", "early", "usually", "sometimes", "never"]
+  },
+  "erros_frequentes": [
+    {"errado": "One Tuesday…", "certo": "On Tuesday…", "porque": "on (preposição) ≠ one (número)"},
+    {"errado": "I go to gym is six o'clock", "certo": "I go to the gym at six o'clock", "porque": "the gym + at antes de hora"},
+    {"errado": "What do you usually in the morning?", "certo": "What do you usually do in the morning?", "porque": "faltou o segundo do (verbo fazer)"},
+    {"errado": "I live São Paulo", "certo": "I live in São Paulo", "porque": "cidade leva in"},
+    {"errado": "I am business manager", "certo": "I am a business manager", "porque": "profissão leva a/an"},
+    {"errado": "I'm 33 old years old", "certo": "I'm thirty-three years old", "porque": "old só no final"},
+    {"errado": "I've got sort something with Vanusa", "certo": "I've got to sort something out with Vanusa", "porque": "have got + to + verbo; out fecha o sort out"}
+  ],
+  "outras_aulas": [
+    {"origem": "LLS English Academy", "aula": "05 — Daily Routine (Morning)", "frases": [
+      {"en": "I wake up early, at around 4.45 a.m.", "pt": "Acordo cedo, por volta das 4h45."},
+      {"en": "After that, I brush my teeth, then I get dressed.", "pt": "Depois disso, escovo os dentes, então me visto."},
+      {"en": "Next, I go to the gym by car.", "pt": "Em seguida, vou à academia de carro."},
+      {"en": "Later, I come back home and I have an English class.", "pt": "Mais tarde, volto para casa e tenho aula de inglês."},
+      {"en": "Finally, I start working.", "pt": "Finalmente, começo a trabalhar."},
+      {"en": "The first thing I do is have a shower.", "pt": "A primeira coisa que faço é tomar banho."},
+      {"en": "I read a book while I have a coffee.", "pt": "Leio um livro enquanto tomo um café."}
+    ]},
+    {"origem": "LLS English Academy", "aula": "08 — Days, Months & Seasons", "frases": [
+      {"en": "On Monday, I go to the gym.", "pt": "Na segunda, vou à academia."},
+      {"en": "On Tuesday, I ride my bike.", "pt": "Na terça, ando de bicicleta."},
+      {"en": "On Wednesday, I work in the morning.", "pt": "Na quarta, trabalho de manhã."},
+      {"en": "On Thursday, I study English.", "pt": "Na quinta, estudo inglês."},
+      {"en": "On Friday, I go running.", "pt": "Na sexta, vou correr."},
+      {"en": "On Saturday, I spend time with my wife.", "pt": "No sábado, passo tempo com minha esposa."},
+      {"en": "On Sunday, I go to church.", "pt": "No domingo, vou à igreja."}
+    ]}
+  ]
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Conversar — diálogo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#14213D;text-decoration:none}a:hover{color:#0B1428}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F2EE; font-family: Inter, system-ui, sans-serif; color: #14213D; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="Main.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+<div style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1">
+<span style="font-size: 12px; color: #5A6175">Conversar · Bloco 01 · Diálogo 1</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">Conversando com Beto</h1>
+</div>
+</div>
+
+<div style="display: flex; gap: 8px">
+<button onClick="{{toggleTr}}" style="height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 500; {{trStyle}}">Tradução</button>
+<button style="height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 500; background: #FFFFFF; color: #14213D; border: 1px solid #DDDAD2">Trocar papéis</button>
+<button style="height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 500; background: #FFFFFF; color: #14213D; border: 1px solid #DDDAD2">Ouvir tudo</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 3px; max-width: 80%; {{l.wrap}}">
+<span style="font-size: 11px; color: #5A6175; {{l.nameAlign}}">{{l.who}}</span>
+<div style="padding: 10px 14px; border-radius: 16px; display: flex; flex-direction: column; gap: 3px; {{l.bubble}}">
+<span style="font-size: 15px; line-height: 1.35">{{l.en}}</span>
+<sc-if value="{{showTr}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; {{l.ptColor}}">{{l.pt}}</span></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; border: 2px solid {{accent}}">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 12px; font-weight: 600; color: {{accent}}; letter-spacing: 0.04em; text-transform: uppercase">Sua vez, Ricardo</span>
+<span style="font-size: 12px; color: #5A6175">Beto: Are you busy today?</span>
+</div>
+<span style="font-size: 17px; font-weight: 600">Sim, tenho muitas coisas para fazer.</span>
+<div style="display: flex; gap: 10px; align-items: center">
+<button aria-label="Responder falando" style="width: 56px; height: 56px; border-radius: 50%; border: none; background: #14213D; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg></button>
+<span style="font-size: 13px; color: #5A6175; line-height: 1.4">Fale a resposta em inglês. Se travar, toque em Dica.</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C8102E","options":["#C8102E","#1D5FBF","#B4570B"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const showTr = this.state && this.state.showTr !== undefined ? this.state.showTr : true;
+const raw = [
+{ me: false, en: 'Hi, Ricardo. How are you?', pt: 'Oi, Ricardo. Como você está?' },
+{ me: true, en: 'I’m all right, thanks. And you?', pt: 'Estou bem, obrigado. E você?' },
+{ me: false, en: 'I’m good. How are things?', pt: 'Estou bem. Como estão as coisas?' },
+{ me: true, en: 'Things are going well.', pt: 'As coisas estão indo bem.' }
+];
+return {
+accent: this.props.accent ?? '#C8102E',
+showTr,
+toggleTr: () => this.setState({ showTr: !showTr }),
+trStyle: showTr ? 'background: #14213D; color: #FFFFFF; border: 1px solid #14213D' : 'background: #FFFFFF; color: #14213D; border: 1px solid #DDDAD2',
+lines: raw.map((x) => ({
+en: x.en,
+pt: x.pt,
+who: x.me ? 'Você' : 'Beto',
+wrap: x.me ? 'align-self: flex-end' : 'align-self: flex-start',
+nameAlign: x.me ? 'text-align: right' : 'text-align: left',
+bubble: x.me ? 'background: #14213D; color: #FFFFFF; border-bottom-right-radius: 4px' : 'background: #FFFFFF; color: #14213D; border-bottom-left-radius: 4px',
+ptColor: x.me ? 'color: #C9CFDD' : 'color: #5A6175'
+}))
+};
+}
+}
+</script>
+</body>
+</html>
