@@ -6,7 +6,7 @@ import { marcarAulaAberta, marcarAulaDoDia, marcarTemaEstudado, useDB } from "@/
 import { chaveTema, rotuloAula } from "@/lib/treino";
 import { falar } from "@/lib/voz";
 import { Icone } from "@/components/Icone";
-import { BotaoPrimario, BotoesOuvir, Cabecalho, Cartao, Chip, FraseAlvo } from "@/components/ui";
+import { BotaoPrimario, BotoesOuvir, Cabecalho, Cartao, Chip, FraseAlvo, VelocidadeVoz } from "@/components/ui";
 
 const TITULO_CURTO = (t: Tema) => t.titulo.replace(/\s*\(.*\)\s*$/, "").split(/\s+e\s+|\s*·\s*/)[0];
 
@@ -47,6 +47,9 @@ export function AulaTela() {
     <div className="flex min-h-dvh flex-col">
       <main className="flex flex-1 flex-col gap-2.5 px-5 pb-3 pt-5">
         <Cabecalho voltar={ehHoje ? "/" : "/aulas"} sobretitulo={aula.origem === "lls" ? rotuloAula(aula) : `Aula com ${aula.professor} · ${aula.data.slice(8, 10)}/${aula.data.slice(5, 7)}`} titulo={aula.titulo} />
+        <div className="-mt-1 flex justify-end">
+          <VelocidadeVoz />
+        </div>
 
         {aula.temas.length > 1 && (
           <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Temas da aula">

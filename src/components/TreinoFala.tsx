@@ -19,6 +19,7 @@ import {
   FeedbackFala,
   FraseAlvo,
   useCronometro,
+  VelocidadeVoz,
 } from "./ui";
 import { Icone } from "./Icone";
 
@@ -196,6 +197,9 @@ export function TreinoFala({
           <BarraProgresso valor={i + (av ? 1 : 0)} total={itens.length} />
         </div>
       </header>
+      <div className="-my-1 flex justify-end">
+        <VelocidadeVoz />
+      </div>
 
       {modo === "construir" ? (
         <Cartao className="gap-2.5 p-[18px]">

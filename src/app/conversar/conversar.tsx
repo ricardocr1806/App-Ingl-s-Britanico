@@ -10,7 +10,7 @@ import { avaliar } from "@/lib/ia-cliente";
 import { falar, pararFala, useMicrofone, type ResultadoFala } from "@/lib/voz";
 import { partesDestacadas } from "@/lib/texto";
 import { Icone } from "@/components/Icone";
-import { BotaoMicrofone, BotaoPrimario, BotaoSecundario, Cabecalho, DigitarFrase, tituloNota, useCronometro } from "@/components/ui";
+import { BotaoMicrofone, BotaoPrimario, BotaoSecundario, Cabecalho, DigitarFrase, tituloNota, useCronometro, VelocidadeVoz } from "@/components/ui";
 
 const EU = ALUNO.nome; // "Ricardo"
 
@@ -176,6 +176,7 @@ function SessaoDialogo({
         <Pilula ativa={ouvindoTudo} onClick={ouvirTudo}>
           <Icone nome={ouvindoTudo ? "pause" : "som"} tamanho={14} /> {ouvindoTudo ? "Parar" : "Ouvir tudo"}
         </Pilula>
+        <VelocidadeVoz />
       </div>
       <span className="-mt-1.5 text-xs text-sec">
         Você é {meuPapel === EU ? "você mesmo" : meuPapel}. {meuPapel === EU ? parceiro : EU} fala primeiro pelo app.

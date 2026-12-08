@@ -9,7 +9,7 @@ import { avaliar } from "@/lib/ia-cliente";
 import { falar, useMicrofone, type ResultadoFala } from "@/lib/voz";
 import { partesDestacadas } from "@/lib/texto";
 import { Icone } from "@/components/Icone";
-import { BarraProgresso, BotaoMicrofone, BotaoPrimario, BotoesOuvir, NavInferior, tituloNota, useCronometro } from "@/components/ui";
+import { BarraProgresso, BotaoMicrofone, BotaoPrimario, BotoesOuvir, NavInferior, tituloNota, useCronometro, VelocidadeVoz } from "@/components/ui";
 
 export function Revisar() {
   const db = useDB();
@@ -82,9 +82,12 @@ export function Revisar() {
             <span className="text-xs text-sec">Revisão espaçada</span>
             <h1 className="font-titulo text-2xl font-bold">Revisar</h1>
           </div>
-          <span className="text-[13px] font-semibold">
-            {i + 1} de {total}
-          </span>
+          <div className="flex items-center gap-2.5">
+            <VelocidadeVoz />
+            <span className="text-[13px] font-semibold">
+              {i + 1} de {total}
+            </span>
+          </div>
         </div>
         <BarraProgresso valor={i} total={total} />
 

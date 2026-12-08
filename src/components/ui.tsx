@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { Icone, type NomeIcone } from "./Icone";
-import { falar } from "@/lib/voz";
+import { definirVelocidade, falar, NOME_VELOCIDADE, useVelocidade, VELOCIDADES } from "@/lib/voz";
 import type { Avaliacao } from "@/lib/tipos";
 import { partesDestacadas } from "@/lib/texto";
 
@@ -131,6 +131,26 @@ export function BotaoSecundario({ children, onClick, href, disabled, className =
   return (
     <button type="button" onClick={onClick} disabled={disabled} className={cls}>
       {children}
+    </button>
+  );
+}
+
+/** Botão que troca a velocidade da voz do app: normal → devagar → bem devagar. */
+export function VelocidadeVoz() {
+  const v = useVelocidade();
+  const proxima = VELOCIDADES[(VELOCIDADES.indexOf(v) + 1) % VELOCIDADES.length];
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        definirVelocidade(proxima);
+        falar(proxima === "normal" ? "Normal speed." : "Slower.");
+      }}
+      aria-label={`Velocidade da voz: ${NOME_VELOCIDADE[v]}. Toque para mudar.`}
+      className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium ${v === "normal" ? "border border-borda bg-superficie text-tinta" : "border border-tinta bg-tinta text-white"}`}
+    >
+      <Icone nome={v === "normal" ? "som" : "somBaixo"} tamanho={14} />
+      Voz {NOME_VELOCIDADE[v]}
     </button>
   );
 }

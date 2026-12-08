@@ -1,6 +1,37 @@
 "use client";
 // Voz: leitura em inglês britânico (TTS) e reconhecimento de fala (Web Speech API, en-GB).
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+// --- Velocidade da voz (escolhida pelo aluno, salva no aparelho) --------------
+
+export type Velocidade = "normal" | "devagar" | "bem-devagar";
+export const VELOCIDADES: Velocidade[] = ["normal", "devagar", "bem-devagar"];
+export const NOME_VELOCIDADE: Record<Velocidade, string> = { normal: "normal", devagar: "devagar", "bem-devagar": "bem devagar" };
+const TAXA: Record<Velocidade, number> = { normal: 0.95, devagar: 0.75, "bem-devagar": 0.6 };
+const CHAVE_VELOCIDADE = "ingles-diogo:velocidade-voz";
+const ouvintesVelocidade = new Set<() => void>();
+
+export function velocidadeAtual(): Velocidade {
+  if (typeof window === "undefined") return "normal";
+  const v = localStorage.getItem(CHAVE_VELOCIDADE) as Velocidade | null;
+  return v && VELOCIDADES.includes(v) ? v : "normal";
+}
+
+export function definirVelocidade(v: Velocidade) {
+  localStorage.setItem(CHAVE_VELOCIDADE, v);
+  ouvintesVelocidade.forEach((o) => o());
+}
+
+export function useVelocidade(): Velocidade {
+  return useSyncExternalStore(
+    (fn) => {
+      ouvintesVelocidade.add(fn);
+      return () => ouvintesVelocidade.delete(fn);
+    },
+    velocidadeAtual,
+    () => "normal",
+  );
+}
 
 // --- TTS --------------------------------------------------------------------
 
@@ -30,6 +61,10 @@ export function ttsDisponivel(): boolean {
 }
 
 /** Fala o texto em inglês britânico. Resolve quando termina. */
+/**
+ * Lê o texto em inglês britânico na velocidade escolhida pelo aluno.
+ * `devagar` (botão "Devagar") usa sempre a mais lenta.
+ */
 export function falar(texto: string, devagar = false): Promise<void> {
   return new Promise((resolve) => {
     if (!ttsDisponivel()) return resolve();
@@ -39,9 +74,9 @@ export function falar(texto: string, devagar = false): Promise<void> {
     const u = new SpeechSynthesisUtterance(texto.replace(/…/g, "..."));
     u.lang = "en-GB";
     if (vozCache) u.voice = vozCache;
-    u.rate = devagar ? 0.75 : 0.95;
+    u.rate = devagar ? TAXA["bem-devagar"] : TAXA[velocidadeAtual()];
     // Alguns navegadores não disparam onend: resolve por tempo estimado também.
-    const estimado = 1500 + texto.split(/\s+/).length * (devagar ? 650 : 480);
+    const estimado = 1500 + (texto.split(/\s+/).length * 460) / u.rate;
     const timer = setTimeout(resolve, estimado);
     const fim = () => {
       clearTimeout(timer);
