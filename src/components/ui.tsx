@@ -8,19 +8,20 @@ import { partesDestacadas } from "@/lib/texto";
 
 // --- Estrutura ----------------------------------------------------------------
 
-export type Aba = "hoje" | "aulas" | "revisar" | "falar";
+export type Aba = "hoje" | "aulas" | "revisar" | "ouvir" | "falar";
 
 const ABAS: { chave: Aba; href: string; rotulo: string; icone: NomeIcone }[] = [
   { chave: "hoje", href: "/", rotulo: "Hoje", icone: "casa" },
   { chave: "aulas", href: "/aulas", rotulo: "Aulas", icone: "livro" },
   { chave: "revisar", href: "/revisar", rotulo: "Revisar", icone: "revisar" },
+  { chave: "ouvir", href: "/ouvir", rotulo: "Ouvir", icone: "fone" },
   { chave: "falar", href: "/falar", rotulo: "Falar", icone: "mic" },
 ];
 
 export function NavInferior({ ativa }: { ativa: Aba }) {
   return (
     <nav
-      className="sticky bottom-0 z-10 grid h-[72px] shrink-0 grid-cols-4 border-t border-trilho bg-superficie pb-[env(safe-area-inset-bottom)]"
+      className="sticky bottom-0 z-10 grid h-[72px] shrink-0 grid-cols-5 border-t border-trilho bg-superficie pb-[env(safe-area-inset-bottom)]"
       style={{ minHeight: "calc(72px + env(safe-area-inset-bottom))" }}
       aria-label="Navegação principal"
     >

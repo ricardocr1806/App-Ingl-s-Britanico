@@ -35,24 +35,35 @@ export function useVelocidade(): Velocidade {
 
 // --- TTS --------------------------------------------------------------------
 
-let vozCache: SpeechSynthesisVoice | null | undefined;
+const vozes: Record<"en" | "pt", SpeechSynthesisVoice | null | undefined> = { en: undefined, pt: undefined };
 
-function escolherVoz(): SpeechSynthesisVoice | null {
+function escolherVoz(idioma: "en" | "pt"): SpeechSynthesisVoice | null {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
-  const vozes = window.speechSynthesis.getVoices();
-  if (!vozes.length) return null;
-  const gb = vozes.filter((v) => v.lang.replace("_", "-").toLowerCase() === "en-gb");
+  const todas = window.speechSynthesis.getVoices();
+  if (!todas.length) return null;
+  const lang = (v: SpeechSynthesisVoice) => v.lang.replace("_", "-").toLowerCase();
+  if (idioma === "pt") {
+    const br = todas.filter((v) => lang(v) === "pt-br");
+    const preferidas = ["Google português do Brasil", "Luciana", "Felipe", "Microsoft Francisca", "Microsoft Antonio"];
+    for (const nome of preferidas) {
+      const v = br.find((x) => x.name.includes(nome));
+      if (v) return v;
+    }
+    return br[0] ?? todas.find((v) => lang(v).startsWith("pt")) ?? null;
+  }
+  const gb = todas.filter((v) => lang(v) === "en-gb");
   const preferidas = ["Google UK English Female", "Google UK English Male", "Daniel", "Serena", "Kate", "Martha", "Arthur", "Microsoft Libby", "Microsoft Sonia", "Microsoft Ryan"];
   for (const nome of preferidas) {
     const v = gb.find((x) => x.name.includes(nome));
     if (v) return v;
   }
-  return gb[0] ?? vozes.find((v) => v.lang.toLowerCase().startsWith("en")) ?? null;
+  return gb[0] ?? todas.find((v) => lang(v).startsWith("en")) ?? null;
 }
 
 if (typeof window !== "undefined" && "speechSynthesis" in window) {
   window.speechSynthesis.addEventListener?.("voiceschanged", () => {
-    vozCache = escolherVoz();
+    vozes.en = escolherVoz("en");
+    vozes.pt = escolherVoz("pt");
   });
 }
 
@@ -60,23 +71,19 @@ export function ttsDisponivel(): boolean {
   return typeof window !== "undefined" && "speechSynthesis" in window;
 }
 
-/** Fala o texto em inglês britânico. Resolve quando termina. */
-/**
- * Lê o texto em inglês britânico na velocidade escolhida pelo aluno.
- * `devagar` (botão "Devagar") usa sempre a mais lenta.
- */
-export function falar(texto: string, devagar = false): Promise<void> {
+function dizer(texto: string, idioma: "en" | "pt", taxa: number): Promise<void> {
   return new Promise((resolve) => {
     if (!ttsDisponivel()) return resolve();
     const s = window.speechSynthesis;
     s.cancel();
-    if (vozCache === undefined || vozCache === null) vozCache = escolherVoz();
+    if (!vozes[idioma]) vozes[idioma] = escolherVoz(idioma);
     const u = new SpeechSynthesisUtterance(texto.replace(/…/g, "..."));
-    u.lang = "en-GB";
-    if (vozCache) u.voice = vozCache;
-    u.rate = devagar ? TAXA["bem-devagar"] : TAXA[velocidadeAtual()];
+    u.lang = idioma === "en" ? "en-GB" : "pt-BR";
+    const voz = vozes[idioma];
+    if (voz) u.voice = voz;
+    u.rate = taxa;
     // Alguns navegadores não disparam onend: resolve por tempo estimado também.
-    const estimado = 1500 + (texto.split(/\s+/).length * 460) / u.rate;
+    const estimado = 1500 + (texto.split(/\s+/).length * 460) / taxa;
     const timer = setTimeout(resolve, estimado);
     const fim = () => {
       clearTimeout(timer);
@@ -86,6 +93,19 @@ export function falar(texto: string, devagar = false): Promise<void> {
     u.onerror = fim;
     s.speak(u);
   });
+}
+
+/**
+ * Lê o texto em inglês britânico na velocidade escolhida pelo aluno.
+ * `devagar` (botão "Devagar") usa sempre a mais lenta.
+ */
+export function falar(texto: string, devagar = false): Promise<void> {
+  return dizer(texto, "en", devagar ? TAXA["bem-devagar"] : TAXA[velocidadeAtual()]);
+}
+
+/** Lê um texto em português (instruções e frases-guia da revisão falada). */
+export function falarPt(texto: string): Promise<void> {
+  return dizer(texto.replace(/\s+\/\s+/g, " ou ").replace(/\s+\+\s+/g, " mais "), "pt", 1);
 }
 
 export function pararFala() {
