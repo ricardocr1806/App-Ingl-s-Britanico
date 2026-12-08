@@ -73,6 +73,8 @@ export function ttsDisponivel(): boolean {
 
 function dizer(texto: string, idioma: "en" | "pt", taxa: number): Promise<void> {
   return new Promise((resolve) => {
+    encerrarAnterior?.();
+    audio?.pause();
     if (!ttsDisponivel()) return resolve();
     const s = window.speechSynthesis;
     s.cancel();
@@ -95,12 +97,63 @@ function dizer(texto: string, idioma: "en" | "pt", taxa: number): Promise<void> 
   });
 }
 
+// Voz britânica neural (servidor). Se falhar (sem internet, por exemplo), usa a voz do aparelho.
+const RITMO_AUDIO: Record<Velocidade, number> = { normal: 1, devagar: 0.82, "bem-devagar": 0.68 };
+let audio: HTMLAudioElement | null = null;
+let vozServidorFalhou = 0; // horário da última falha (evita insistir sem internet)
+let encerrarAnterior: (() => void) | null = null; // conclui a fala interrompida
+
+function tocarAudio(texto: string, ritmo: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    audio ??= new Audio();
+    const a = audio;
+    encerrarAnterior?.();
+    a.pause();
+    let terminou = false;
+    const fim = (ok: boolean) => {
+      if (terminou) return;
+      terminou = true;
+      clearTimeout(timer);
+      if (encerrarAnterior === interromper) encerrarAnterior = null;
+      a.onended = a.onerror = a.onpause = null;
+      resolve(ok);
+    };
+    const interromper = () => fim(true);
+    encerrarAnterior = interromper;
+    // Se não começar a tocar em 8 s (internet ruim), usa a voz do aparelho.
+    const timer = setTimeout(() => {
+      a.pause();
+      fim(false);
+    }, 8000);
+    a.src = `/api/voz?t=${encodeURIComponent(texto.replace(/…/g, "..."))}`;
+    a.playbackRate = ritmo;
+    a.defaultPlaybackRate = ritmo;
+    a.onended = () => fim(true);
+    a.onerror = () => fim(false);
+    a.play()
+      .then(() => {
+        clearTimeout(timer);
+        a.playbackRate = ritmo;
+        a.onpause = () => fim(true); // pararFala() ou outra fala começou
+      })
+      // AbortError = outra fala começou antes desta tocar: não é falha da voz.
+      .catch((e: unknown) => fim(e instanceof DOMException && e.name === "AbortError"));
+  });
+}
+
 /**
- * Lê o texto em inglês britânico na velocidade escolhida pelo aluno.
+ * Lê o texto em inglês com a voz britânica, na velocidade escolhida pelo aluno.
  * `devagar` (botão "Devagar") usa sempre a mais lenta.
  */
-export function falar(texto: string, devagar = false): Promise<void> {
-  return dizer(texto, "en", devagar ? TAXA["bem-devagar"] : TAXA[velocidadeAtual()]);
+export async function falar(texto: string, devagar = false): Promise<void> {
+  const v: Velocidade = devagar ? "bem-devagar" : velocidadeAtual();
+  if (typeof window !== "undefined" && Date.now() - vozServidorFalhou > 60000) {
+    if (ttsDisponivel()) window.speechSynthesis.cancel();
+    const ok = await tocarAudio(texto, RITMO_AUDIO[v]);
+    if (ok) return;
+    vozServidorFalhou = Date.now();
+  }
+  return dizer(texto, "en", TAXA[v]);
 }
 
 /** Lê um texto em português (instruções e frases-guia da revisão falada). */
@@ -109,6 +162,8 @@ export function falarPt(texto: string): Promise<void> {
 }
 
 export function pararFala() {
+  encerrarAnterior?.();
+  audio?.pause();
   if (ttsDisponivel()) window.speechSynthesis.cancel();
 }
 

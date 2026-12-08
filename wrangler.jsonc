@@ -10,5 +10,6 @@
     "binding": "ASSETS"
   },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "ingles-diogo" }],
+  "ai": { "binding": "AI" },
   "observability": { "enabled": true }
 }
