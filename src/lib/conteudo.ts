@@ -1,6 +1,7 @@
 // Conteúdo fixo da mentoria (seeds) e geração de cartões.
 import blocosJson from "../../seed/mentoria_blocos.json";
 import aulaDiogoJson from "../../seed/aula_2026-12-04_diogo.json";
+import aulaDiogo0812Json from "../../seed/aula_2026-12-08_diogo.json";
 import alunoJson from "../../seed/aluno_ricardo.json";
 import type { Aula, Bloco, Cartao, DB, Origem, Tema, VocabItem } from "./tipos";
 import { normalizar } from "./texto";
@@ -57,8 +58,28 @@ function aulasLLS(): Aula[] {
   });
 }
 
+/** Aulas do Diogo que vêm prontas no app (as mais novas entram no aparelho na próxima abertura). */
+function aulasDiogoFixas(): Aula[] {
+  return [aulaDiogo0812Json as unknown as Aula].map((a) => ({ ...a, origem: "diogo" as const }));
+}
+
 export function aulasIniciais(): Aula[] {
-  return [aulaDiogo(), ...aulasLLS()];
+  return [aulaDiogo(), ...aulasDiogoFixas(), ...aulasLLS()];
+}
+
+/**
+ * Coloca no banco do aparelho as aulas fixas que ainda não estão lá (com os cartões),
+ * sem mexer no progresso. Devolve o mesmo objeto quando não há nada novo.
+ */
+export function sincronizarAulasFixas(db: DB, dia: string): DB {
+  const ids = new Set(db.aulas.map((a) => a.id));
+  let atual = db;
+  for (const aula of aulasIniciais()) {
+    if (ids.has(aula.id)) continue;
+    const comAula = { ...atual, aulas: [...atual.aulas, aula] };
+    atual = { ...comAula, cartoes: [...comAula.cartoes, ...adicionarCartoesDaAula(comAula, aula, dia)] };
+  }
+  return atual;
 }
 
 // --- Cartões ----------------------------------------------------------------
@@ -150,15 +171,16 @@ export function criarDBInicial(dia: string): DB {
       (c) => ({ ...c, estado: "dificil", intervalo_dias: 1, erros: 1, introduzido_em: somarDias(dia, -1) }),
     );
   }
-  // 3) Aula do Diogo (mais recente) — os novos dela vêm primeiro.
-  for (const n of cartoesDaAula(aulas[0])) adicionar(n);
+  // 3) Aulas do Diogo, da mais recente para a mais antiga — os novos delas vêm primeiro.
+  const doDiogo = aulas.filter((a) => a.origem === "diogo").sort((a, b) => b.data.localeCompare(a.data));
+  for (const a of doDiogo) for (const n of cartoesDaAula(a)) adicionar(n);
   // 4) Palavras que ele está aprendendo.
   for (const w of alunoJson.vocabulario.aprendendo) {
     const info = PT_APRENDENDO[w];
     if (info) adicionar({ frente_pt: info.pt, verso_en: w, pron: info.pron, exemplo_en: info.ex, exemplo_pt: info.exPt, origem: "vocab", rotulo: "Vocabulário" });
   }
   // 5) Aulas da LLS.
-  for (const a of aulas.slice(1)) for (const n of cartoesDaAula(a)) adicionar(n);
+  for (const a of aulas.filter((x) => x.origem === "lls")) for (const n of cartoesDaAula(a)) adicionar(n);
   // 6) Frases dos 10 blocos da mentoria (construir).
   for (const b of BLOCOS) {
     for (const f of b.construir) {

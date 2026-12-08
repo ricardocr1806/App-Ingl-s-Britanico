@@ -19,7 +19,7 @@ describe("seeds", () => {
     const db = criarDBInicial(dia);
     const ids = db.cartoes.map((c) => c.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(db.aulas.map((a) => a.id)).toEqual(["diogo-2026-12-04", "lls-05", "lls-08"]);
+    expect(db.aulas.map((a) => a.id)).toEqual(["diogo-2026-12-04", "diogo-2026-12-08", "lls-05", "lls-08"]);
     const origens = new Set(db.cartoes.map((c) => c.origem));
     for (const o of ["aula", "bloco", "lls", "vocab", "erro"]) expect(origens.has(o as never)).toBe(true);
     expect(db.cartoes.find((c) => c.verso_en === "late")?.estado).toBe("dificil");
@@ -39,7 +39,7 @@ describe("treino de hoje", () => {
     const db = criarDBInicial(dia);
     const passos = treinoDeHoje(db, dia);
     expect(passos.map((p) => p.chave)).toEqual(["revisar", "aula", "construir", "conversar"]);
-    expect(passos[1].detalhe).toContain("Acordar");
+    expect(passos[1].detalhe).toContain("Primeira vez");
     expect(passos[3].detalhe).toContain("Beto");
     expect(itensConstruirHoje(db, dia)).toHaveLength(5);
     expect(progressoBloco(db, BLOCOS[0]).construir).toBe(0);
@@ -52,5 +52,20 @@ describe("treino de hoje", () => {
     expect(sequenciaDias(db, dia)).toBe(2);
     db.dias[dia] = { itens: 1, segundos: 0 };
     expect(sequenciaDias(db, dia)).toBe(3);
+  });
+});
+
+describe("aula de 08/12 e sincronização", () => {
+  it("entra num banco antigo sem perder o progresso, uma vez só", async () => {
+    const { criarDBInicial, sincronizarAulasFixas } = await import("./conteudo");
+    const db = criarDBInicial("2026-12-07");
+    const antigo = { ...db, aulas: db.aulas.filter((a) => a.id !== "diogo-2026-12-08"), progresso: { ...db.progresso, temasEstudados: ["diogo-2026-12-04#1"] } };
+    antigo.cartoes = antigo.cartoes.filter((c) => !c.rotulo.startsWith("Aula 08/12"));
+    const novo = sincronizarAulasFixas(antigo, "2026-12-08");
+    expect(novo.aulas.some((a) => a.id === "diogo-2026-12-08")).toBe(true);
+    expect(novo.progresso.temasEstudados).toEqual(["diogo-2026-12-04#1"]);
+    expect(novo.cartoes.length).toBeGreaterThan(antigo.cartoes.length);
+    expect(new Set(novo.cartoes.map((c) => c.id)).size).toBe(novo.cartoes.length);
+    expect(sincronizarAulasFixas(novo, "2026-12-08")).toBe(novo);
   });
 });

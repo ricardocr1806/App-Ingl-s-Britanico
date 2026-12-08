@@ -4,7 +4,7 @@
 import { use, useSyncExternalStore } from "react";
 import { browser } from "react-dom";
 import type { Aula, Avaliacao, Cartao, DB, DiaTreino, TipoTentativa } from "./tipos";
-import { adicionarCartoesDaAula, criarDBInicial, idCartao, VERSAO_DB } from "./conteudo";
+import { adicionarCartoesDaAula, criarDBInicial, idCartao, sincronizarAulasFixas, VERSAO_DB } from "./conteudo";
 import { hoje } from "./datas";
 import { reforcarErro, responder, type Resposta } from "./srs";
 import { NOTA_APROVADA, chaveTema } from "./treino";
@@ -22,8 +22,10 @@ function carregar(): DB {
     if (bruto) {
       const db = JSON.parse(bruto) as DB;
       if (db && db.versao === VERSAO_DB && Array.isArray(db.cartoes)) {
-        estado = db;
-        return db;
+        // Aulas novas que vieram numa atualização do app entram aqui.
+        estado = sincronizarAulasFixas(db, hoje());
+        if (estado !== db) salvar(estado);
+        return estado;
       }
     }
   } catch {

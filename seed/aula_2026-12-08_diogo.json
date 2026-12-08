@@ -1,0 +1,1107 @@
+{
+ "id": "diogo-2026-12-08",
+ "professor": "Diogo",
+ "data": "2026-12-08",
+ "titulo": "Modais perfeitos: should have, could have, might have",
+ "temas": [
+  {
+   "n": 1,
+   "titulo": "Primeira vez, conhecer e resolver",
+   "insight": "The first time I met him = a primeira vez que eu o conheci (sem \"when\"). met = passado de meet (encontrar/conhecer). said (séd) e asked (áskt) são os passados de say e ask. Let's crack on = vamos tocar o terror / mãos à obra; get it sorted = resolver tudo (sorted = resolvido, pronto).",
+   "vocab": [
+    {
+     "en": "the first time",
+     "pt": "a primeira vez"
+    },
+    {
+     "en": "when",
+     "pt": "quando"
+    },
+    {
+     "en": "meet",
+     "pt": "encontrar, conhecer"
+    },
+    {
+     "en": "met",
+     "pt": "encontrei, conheci",
+     "pron": "mét"
+    },
+    {
+     "en": "say",
+     "pt": "dizer"
+    },
+    {
+     "en": "said",
+     "pt": "disse",
+     "pron": "séd"
+    },
+    {
+     "en": "ask",
+     "pt": "perguntar"
+    },
+    {
+     "en": "asked",
+     "pt": "perguntei",
+     "pron": "áskt"
+    },
+    {
+     "en": "Let's crack on.",
+     "pt": "Vamos tocar o terror. / Mãos à obra.",
+     "pron": "léts krák ón"
+    },
+    {
+     "en": "get it sorted",
+     "pt": "resolver tudo"
+    },
+    {
+     "en": "sorted",
+     "pt": "resolvido, pronto",
+     "pron": "sórtid"
+    },
+    {
+     "en": "drive",
+     "pt": "levar (de carro), dirigir"
+    },
+    {
+     "en": "like",
+     "pt": "tipo (em explicações e comparações)"
+    },
+    {
+     "en": "how",
+     "pt": "como"
+    },
+    {
+     "en": "I found out",
+     "pt": "eu fiquei sabendo",
+     "pron": "ai fáund áut"
+    },
+    {
+     "en": "this morning",
+     "pt": "essa manhã, hoje de manhã"
+    }
+   ],
+   "frases": [
+    {
+     "en": "The first time I met him, he said…",
+     "pt": "A primeira vez que eu o conheci, ele disse…"
+    },
+    {
+     "en": "I asked him.",
+     "pt": "Eu perguntei a ele."
+    },
+    {
+     "en": "I need to crack on and get it sorted.",
+     "pt": "Eu preciso tocar o terror e resolver tudo.",
+     "pron": "ai níd tu krák ón énd guét it sórtid"
+    },
+    {
+     "en": "Can you drive me home?",
+     "pt": "Você pode me levar para casa?"
+    },
+    {
+     "en": "Like, I found out this morning.",
+     "pt": "Tipo, eu fiquei sabendo hoje de manhã."
+    }
+   ],
+   "completar": {
+    "modelo": "I need to crack on and get it ___.",
+    "modelo_pt": "Preciso tocar o terror e resolver tudo.",
+    "opcoes": [
+     {
+      "en": "sorted",
+      "pt": "resolvido"
+     },
+     {
+      "en": "sort",
+      "pt": "resolver"
+     },
+     {
+      "en": "sorting",
+      "pt": "resolvendo"
+     }
+    ]
+   },
+   "pratica": [
+    "Conte a primeira vez que você conheceu alguém importante: The first time I met…, he said…",
+    "Diga o que você precisa resolver hoje: I need to crack on and get … sorted."
+   ],
+   "correcoes": [
+    {
+     "original": "The first time when I met him",
+     "corrigido": "The first time I met him",
+     "porque": "Em inglês não se usa \"when\" depois de \"the first time\"."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "titulo": "30 palavras de ação",
+   "insight": "Presente – passado – particípio dos irregulares: be–was/were–been · have–had–had · do–did–done · go–went–gone · come–came–come · speak–spoke–spoken · say–said–said · feel–felt–felt · know–knew–known · see–saw–seen · hear–heard–heard · understand–understood–understood · think–thought–thought · give–gave–given · take–took–taken · leave–left–left · forget–forgot–forgotten · buy–bought–bought · pay–paid–paid. Os outros são regulares: -ed (asked, answered, managed, tried, arrived, called, helped, worked). Futuro: will + verbo (I will say). Toda palavra de ação precisa de uma pessoa: I, you, he…",
+   "vocab": [
+    {
+     "en": "be",
+     "pt": "ser / estar"
+    },
+    {
+     "en": "have",
+     "pt": "ter"
+    },
+    {
+     "en": "do",
+     "pt": "fazer"
+    },
+    {
+     "en": "go",
+     "pt": "ir"
+    },
+    {
+     "en": "come",
+     "pt": "vir"
+    },
+    {
+     "en": "speak",
+     "pt": "falar"
+    },
+    {
+     "en": "say",
+     "pt": "dizer"
+    },
+    {
+     "en": "ask",
+     "pt": "perguntar"
+    },
+    {
+     "en": "answer",
+     "pt": "responder"
+    },
+    {
+     "en": "feel",
+     "pt": "sentir"
+    },
+    {
+     "en": "know",
+     "pt": "saber"
+    },
+    {
+     "en": "see",
+     "pt": "ver"
+    },
+    {
+     "en": "hear",
+     "pt": "ouvir"
+    },
+    {
+     "en": "understand",
+     "pt": "entender"
+    },
+    {
+     "en": "think",
+     "pt": "pensar"
+    },
+    {
+     "en": "manage to",
+     "pt": "conseguir"
+    },
+    {
+     "en": "try",
+     "pt": "tentar"
+    },
+    {
+     "en": "give",
+     "pt": "dar"
+    },
+    {
+     "en": "take",
+     "pt": "pegar"
+    },
+    {
+     "en": "leave",
+     "pt": "deixar"
+    },
+    {
+     "en": "arrive",
+     "pt": "chegar"
+    },
+    {
+     "en": "go out",
+     "pt": "sair"
+    },
+    {
+     "en": "forget",
+     "pt": "esquecer"
+    },
+    {
+     "en": "call",
+     "pt": "ligar"
+    },
+    {
+     "en": "buy",
+     "pt": "comprar"
+    },
+    {
+     "en": "pay",
+     "pt": "pagar"
+    },
+    {
+     "en": "ask for",
+     "pt": "pedir"
+    },
+    {
+     "en": "help",
+     "pt": "ajudar"
+    },
+    {
+     "en": "work",
+     "pt": "trabalhar"
+    }
+   ],
+   "frases": [
+    {
+     "en": "I will say it tomorrow.",
+     "pt": "Eu vou dizer isso amanhã."
+    },
+    {
+     "en": "I could go.",
+     "pt": "Eu poderia ir."
+    },
+    {
+     "en": "I should go.",
+     "pt": "Eu deveria ir."
+    },
+    {
+     "en": "I went.",
+     "pt": "Eu fui."
+    },
+    {
+     "en": "I have to tell her.",
+     "pt": "Eu tenho que contar para ela."
+    }
+   ],
+   "pratica": [
+    "Escolha 5 verbos e diga o presente, o passado e o particípio de cada um."
+   ]
+  },
+  {
+   "n": 3,
+   "titulo": "Ter + particípio (modais perfeitos)",
+   "insight": "Have (I, you, we, they) / has (he, she, it) + particípio = ter + particípio. Com modais: should have = deveria ter · could have = poderia ter · would have = teria · might have = talvez tenha (might = mait) · must have = deve ter · can't have = não pode ter. Na fala vira should've, could've, would've, might've, must've. Have you seen my keys? é o jeito britânico de \"Você viu as minhas chaves?\" (Did you see também é usado).",
+   "vocab": [
+    {
+     "en": "have been",
+     "pt": "ter sido / ter estado",
+     "pron": "rév bín"
+    },
+    {
+     "en": "have had",
+     "pt": "ter tido"
+    },
+    {
+     "en": "have done",
+     "pt": "ter feito",
+     "pron": "rév dân"
+    },
+    {
+     "en": "have gone",
+     "pt": "ter ido",
+     "pron": "rév gón"
+    },
+    {
+     "en": "have come",
+     "pt": "ter vindo",
+     "pron": "rév kâm"
+    },
+    {
+     "en": "have spoken",
+     "pt": "ter falado",
+     "pron": "rév spôukan"
+    },
+    {
+     "en": "have said",
+     "pt": "ter dito",
+     "pron": "rév séd"
+    },
+    {
+     "en": "have asked",
+     "pt": "ter perguntado",
+     "pron": "rév áskt"
+    },
+    {
+     "en": "have answered",
+     "pt": "ter respondido",
+     "pron": "rév ánsâd"
+    },
+    {
+     "en": "have felt",
+     "pt": "ter sentido"
+    },
+    {
+     "en": "have known",
+     "pt": "ter sabido",
+     "pron": "rév nôun"
+    },
+    {
+     "en": "have seen",
+     "pt": "ter visto",
+     "pron": "rév sín"
+    },
+    {
+     "en": "have heard",
+     "pt": "ter ouvido",
+     "pron": "rév hârd"
+    },
+    {
+     "en": "have understood",
+     "pt": "ter entendido"
+    },
+    {
+     "en": "have thought",
+     "pt": "ter pensado",
+     "pron": "rév thót"
+    },
+    {
+     "en": "have managed",
+     "pt": "ter conseguido"
+    },
+    {
+     "en": "have tried",
+     "pt": "ter tentado"
+    },
+    {
+     "en": "have given",
+     "pt": "ter dado"
+    },
+    {
+     "en": "have taken",
+     "pt": "ter pegado"
+    },
+    {
+     "en": "have left",
+     "pt": "ter deixado"
+    },
+    {
+     "en": "have arrived",
+     "pt": "ter chegado"
+    },
+    {
+     "en": "have gone out",
+     "pt": "ter saído"
+    },
+    {
+     "en": "have forgotten",
+     "pt": "ter esquecido"
+    },
+    {
+     "en": "have called",
+     "pt": "ter ligado"
+    },
+    {
+     "en": "have bought",
+     "pt": "ter comprado",
+     "pron": "rév bót"
+    },
+    {
+     "en": "have paid",
+     "pt": "ter pagado",
+     "pron": "rév pêid"
+    },
+    {
+     "en": "have asked for",
+     "pt": "ter pedido"
+    },
+    {
+     "en": "have helped",
+     "pt": "ter ajudado"
+    },
+    {
+     "en": "have worked",
+     "pt": "ter trabalhado"
+    },
+    {
+     "en": "have told",
+     "pt": "ter contado"
+    },
+    {
+     "en": "tell",
+     "pt": "contar"
+    }
+   ],
+   "frases": [
+    {
+     "en": "I have been very tired.",
+     "pt": "Eu tenho estado muito cansado."
+    },
+    {
+     "en": "Have you seen my keys?",
+     "pt": "Você viu as minhas chaves?"
+    },
+    {
+     "en": "I should have done it yesterday.",
+     "pt": "Eu deveria ter feito isso ontem."
+    },
+    {
+     "en": "Carlos might have done it.",
+     "pt": "Talvez o Carlos tenha feito isso."
+    },
+    {
+     "en": "I could have gone with you.",
+     "pt": "Eu poderia ter ido com você."
+    },
+    {
+     "en": "You shouldn't have come now.",
+     "pt": "Você não deveria ter vindo agora."
+    },
+    {
+     "en": "You should have called before.",
+     "pt": "Você deveria ter ligado antes."
+    },
+    {
+     "en": "I should have said that.",
+     "pt": "Eu deveria ter dito isso."
+    },
+    {
+     "en": "I would have said the same thing.",
+     "pt": "Eu teria dito a mesma coisa."
+    },
+    {
+     "en": "You should have seen it before.",
+     "pt": "Você deveria ter visto isso antes."
+    },
+    {
+     "en": "Laura might not have seen the message.",
+     "pt": "Talvez a Laura não tenha visto a mensagem."
+    },
+    {
+     "en": "I should have told her earlier.",
+     "pt": "Eu deveria ter contado para ela mais cedo."
+    }
+   ],
+   "completar": {
+    "modelo": "I should have ___ her earlier.",
+    "modelo_pt": "Eu deveria ter ___ ela mais cedo.",
+    "opcoes": [
+     {
+      "en": "told",
+      "pt": "contado para"
+     },
+     {
+      "en": "called",
+      "pt": "ligado para"
+     },
+     {
+      "en": "helped",
+      "pt": "ajudado"
+     }
+    ]
+   },
+   "pratica": [
+    "Fale 3 coisas que você deveria ter feito essa semana: I should have…",
+    "Fale algo que talvez alguém tenha feito: Carlos might have…"
+   ],
+   "correcoes": [
+    {
+     "original": "Laura might have not seen the message.",
+     "corrigido": "Laura might not have seen the message.",
+     "porque": "O not vem logo depois do modal: might not have."
+    },
+    {
+     "original": "should have said that.",
+     "corrigido": "I should have said that.",
+     "porque": "Toda frase precisa de uma pessoa (I, you, he…)."
+    },
+    {
+     "original": "Did you see my keys?",
+     "corrigido": "Have you seen my keys?",
+     "porque": "No inglês britânico, para algo que acabou de acontecer, usa-se have + particípio."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "titulo": "Modais perfeitos 1–10",
+   "insight": "Treino: ter sido, ter estado, ter tido, ter feito, ter ido, ter vindo, ter falado, ter dito, ter perguntado, ter respondido. Deveria ter = should have · poderia ter = could have · teria = would have · talvez tenha = might have · deve ter = must have · não pode ter = can't have.",
+   "frases": [
+    {
+     "en": "I should have been more patient.",
+     "pt": "Eu deveria ter sido mais paciente."
+    },
+    {
+     "en": "He could have been more polite.",
+     "pt": "Ele poderia ter sido mais educado."
+    },
+    {
+     "en": "It must have been difficult for you.",
+     "pt": "Deve ter sido difícil para você."
+    },
+    {
+     "en": "I should have been there.",
+     "pt": "Eu deveria ter estado lá."
+    },
+    {
+     "en": "She might have been busy.",
+     "pt": "Talvez ela tenha estado ocupada."
+    },
+    {
+     "en": "He must have been very tired.",
+     "pt": "Ele deve ter estado muito cansado."
+    },
+    {
+     "en": "I should have had more patience.",
+     "pt": "Eu deveria ter tido mais paciência."
+    },
+    {
+     "en": "We could have had more time.",
+     "pt": "Poderíamos ter tido mais tempo."
+    },
+    {
+     "en": "He must have had a hard day.",
+     "pt": "Ele deve ter tido um dia difícil."
+    },
+    {
+     "en": "I should have done it yesterday.",
+     "pt": "Eu deveria ter feito isso ontem."
+    },
+    {
+     "en": "I wouldn't have done that.",
+     "pt": "Eu não teria feito isso."
+    },
+    {
+     "en": "Carlos might have done it.",
+     "pt": "Talvez o Carlos tenha feito isso."
+    },
+    {
+     "en": "I should have gone to the gym.",
+     "pt": "Eu deveria ter ido à academia."
+    },
+    {
+     "en": "I would have gone with you.",
+     "pt": "Eu teria ido com você."
+    },
+    {
+     "en": "Carol must have gone home.",
+     "pt": "A Carol deve ter ido para casa."
+    },
+    {
+     "en": "You should have come earlier.",
+     "pt": "Você deveria ter vindo mais cedo."
+    },
+    {
+     "en": "I could have come yesterday.",
+     "pt": "Eu poderia ter vindo ontem."
+    },
+    {
+     "en": "He might have come on his own.",
+     "pt": "Talvez ele tenha vindo sozinho."
+    },
+    {
+     "en": "I should have spoken to Laura.",
+     "pt": "Eu deveria ter falado com a Laura."
+    },
+    {
+     "en": "You could have spoken to me first.",
+     "pt": "Você poderia ter falado comigo primeiro."
+    },
+    {
+     "en": "Carlos must have spoken to the client.",
+     "pt": "O Carlos deve ter falado com o cliente."
+    },
+    {
+     "en": "I shouldn't have said that.",
+     "pt": "Eu não deveria ter dito isso."
+    },
+    {
+     "en": "I would have said the same thing.",
+     "pt": "Eu teria dito a mesma coisa."
+    },
+    {
+     "en": "She can't have said that.",
+     "pt": "Ela não pode ter dito isso."
+    },
+    {
+     "en": "I should have asked before.",
+     "pt": "Eu deveria ter perguntado antes."
+    },
+    {
+     "en": "You could have asked Carol.",
+     "pt": "Você poderia ter perguntado à Carol."
+    },
+    {
+     "en": "He might not have asked.",
+     "pt": "Talvez ele não tenha perguntado."
+    },
+    {
+     "en": "I should have answered the question.",
+     "pt": "Eu deveria ter respondido à pergunta."
+    },
+    {
+     "en": "You could have answered earlier.",
+     "pt": "Você poderia ter respondido antes."
+    },
+    {
+     "en": "She might have answered the wrong question.",
+     "pt": "Talvez ela tenha respondido à pergunta errada."
+    }
+   ],
+   "pratica": [
+    "Leia cada frase em português e diga em inglês sem olhar."
+   ]
+  },
+  {
+   "n": 5,
+   "titulo": "Modais perfeitos 11–20",
+   "insight": "Treino: ter sentido, ter sabido, ter visto, ter ouvido, ter entendido, ter pensado, ter conseguido, ter tentado, ter dado, ter pegado. Deveria ter = should have · poderia ter = could have · teria = would have · talvez tenha = might have · deve ter = must have · não pode ter = can't have. Ouvir/entender errado = misheard / misunderstood.",
+   "frases": [
+    {
+     "en": "You must have felt scared.",
+     "pt": "Você deve ter sentido medo."
+    },
+    {
+     "en": "She might have felt the same way.",
+     "pt": "Talvez ela tenha sentido a mesma coisa."
+    },
+    {
+     "en": "I would have felt better at home.",
+     "pt": "Eu teria me sentido melhor em casa."
+    },
+    {
+     "en": "I should have known that.",
+     "pt": "Eu deveria ter sabido disso."
+    },
+    {
+     "en": "I couldn't have known that.",
+     "pt": "Eu não teria como saber disso."
+    },
+    {
+     "en": "He must have known the truth.",
+     "pt": "Ele deve ter sabido a verdade."
+    },
+    {
+     "en": "You should have seen his reaction.",
+     "pt": "Você deveria ter visto a reação dele."
+    },
+    {
+     "en": "Laura might have seen the message.",
+     "pt": "Talvez a Laura tenha visto a mensagem."
+    },
+    {
+     "en": "He can't have seen that.",
+     "pt": "Ele não pode ter visto isso."
+    },
+    {
+     "en": "I must have misheard.",
+     "pt": "Eu devo ter ouvido errado."
+    },
+    {
+     "en": "He might not have heard you.",
+     "pt": "Talvez ele não tenha ouvido você."
+    },
+    {
+     "en": "You should have heard what he said.",
+     "pt": "Você deveria ter ouvido o que ele disse."
+    },
+    {
+     "en": "I must have misunderstood.",
+     "pt": "Eu devo ter entendido errado."
+    },
+    {
+     "en": "She might not have understood the question.",
+     "pt": "Talvez ela não tenha entendido a pergunta."
+    },
+    {
+     "en": "You should have understood what I meant.",
+     "pt": "Você deveria ter entendido o que eu quis dizer."
+    },
+    {
+     "en": "I should have thought of that earlier.",
+     "pt": "Eu deveria ter pensado nisso antes."
+    },
+    {
+     "en": "I would never have thought of that.",
+     "pt": "Eu nunca teria pensado nisso."
+    },
+    {
+     "en": "He might have thought the same thing.",
+     "pt": "Talvez ele tenha pensado a mesma coisa."
+    },
+    {
+     "en": "I could have managed to finish the job.",
+     "pt": "Eu poderia ter conseguido terminar o trabalho."
+    },
+    {
+     "en": "He must have managed to sort out the problem.",
+     "pt": "Ele deve ter conseguido resolver o problema."
+    },
+    {
+     "en": "She might not have managed to speak to the client.",
+     "pt": "Talvez ela não tenha conseguido falar com o cliente."
+    },
+    {
+     "en": "I should have tried again.",
+     "pt": "Eu deveria ter tentado novamente."
+    },
+    {
+     "en": "You could have tried to speak in English.",
+     "pt": "Você poderia ter tentado falar em inglês."
+    },
+    {
+     "en": "He must have tried to call me.",
+     "pt": "Ele deve ter tentado ligar para mim."
+    },
+    {
+     "en": "I should have given it more attention.",
+     "pt": "Eu deveria ter dado mais atenção a isso."
+    },
+    {
+     "en": "I would have given him another chance.",
+     "pt": "Eu teria dado outra oportunidade a ele."
+    },
+    {
+     "en": "She might have given the wrong address.",
+     "pt": "Talvez ela tenha dado o endereço errado."
+    },
+    {
+     "en": "I should have taken a taxi.",
+     "pt": "Eu deveria ter pegado um táxi."
+    },
+    {
+     "en": "You could have caught the next train.",
+     "pt": "Você poderia ter pegado o próximo trem."
+    },
+    {
+     "en": "He must have taken the wrong key.",
+     "pt": "Ele deve ter pegado a chave errada."
+    }
+   ],
+   "pratica": [
+    "Leia cada frase em português e diga em inglês sem olhar."
+   ]
+  },
+  {
+   "n": 6,
+   "titulo": "Modais perfeitos 21–30",
+   "insight": "Treino: ter deixado, ter chegado, ter saído, ter esquecido, ter ligado, ter comprado, ter pagado, ter pedido, ter ajudado, ter trabalhado. Deveria ter = should have · poderia ter = could have · teria = would have · talvez tenha = might have · deve ter = must have · não pode ter = can't have. Pedir comida/coisa = order (She might have ordered the wrong thing); pedir ajuda = ask for help.",
+   "frases": [
+    {
+     "en": "I must have left my phone at home.",
+     "pt": "Eu devo ter deixado meu telefone em casa."
+    },
+    {
+     "en": "You shouldn't have left the door open.",
+     "pt": "Você não deveria ter deixado a porta aberta."
+    },
+    {
+     "en": "She might have left the keys in the car.",
+     "pt": "Talvez ela tenha deixado as chaves no carro."
+    },
+    {
+     "en": "I should have arrived earlier.",
+     "pt": "Eu deveria ter chegado mais cedo."
+    },
+    {
+     "en": "Beto must have arrived by now.",
+     "pt": "O Beto já deve ter chegado."
+    },
+    {
+     "en": "They might not have arrived yet.",
+     "pt": "Talvez eles ainda não tenham chegado."
+    },
+    {
+     "en": "I shouldn't have gone out last night.",
+     "pt": "Eu não deveria ter saído ontem à noite."
+    },
+    {
+     "en": "Carol must have gone out.",
+     "pt": "A Carol deve ter saído."
+    },
+    {
+     "en": "You could have left earlier.",
+     "pt": "Você poderia ter saído mais cedo."
+    },
+    {
+     "en": "I must have forgotten.",
+     "pt": "Eu devo ter esquecido."
+    },
+    {
+     "en": "Carlos might have forgotten about the meeting.",
+     "pt": "Talvez o Carlos tenha esquecido a reunião."
+    },
+    {
+     "en": "She can't have forgotten my birthday.",
+     "pt": "Ela não pode ter esquecido meu aniversário."
+    },
+    {
+     "en": "I should have called you.",
+     "pt": "Eu deveria ter ligado para você."
+    },
+    {
+     "en": "You could have called me.",
+     "pt": "Você poderia ter ligado para mim."
+    },
+    {
+     "en": "I would have called Vanusa.",
+     "pt": "Eu teria ligado para a Vanusa."
+    },
+    {
+     "en": "I shouldn't have bought that.",
+     "pt": "Eu não deveria ter comprado isso."
+    },
+    {
+     "en": "I would have bought the cheapest one.",
+     "pt": "Eu teria comprado o mais barato."
+    },
+    {
+     "en": "She might have bought it online.",
+     "pt": "Talvez ela tenha comprado pela internet."
+    },
+    {
+     "en": "I should have paid earlier.",
+     "pt": "Eu deveria ter pagado antes."
+    },
+    {
+     "en": "He must have paid in cash.",
+     "pt": "Ele deve ter pagado em dinheiro."
+    },
+    {
+     "en": "I wouldn't have paid that much.",
+     "pt": "Eu não teria pagado tanto."
+    },
+    {
+     "en": "I should have asked for help.",
+     "pt": "Eu deveria ter pedido ajuda."
+    },
+    {
+     "en": "You could have asked for more information.",
+     "pt": "Você poderia ter pedido mais informações."
+    },
+    {
+     "en": "She might have ordered the wrong thing.",
+     "pt": "Talvez ela tenha pedido a coisa errada."
+    },
+    {
+     "en": "I should have helped you.",
+     "pt": "Eu deveria ter ajudado você."
+    },
+    {
+     "en": "I would have helped Carlos.",
+     "pt": "Eu teria ajudado o Carlos."
+    },
+    {
+     "en": "You could have helped more.",
+     "pt": "Você poderia ter ajudado mais."
+    },
+    {
+     "en": "I shouldn't have worked so much.",
+     "pt": "Eu não deveria ter trabalhado tanto."
+    },
+    {
+     "en": "I could have worked from home.",
+     "pt": "Eu poderia ter trabalhado de casa."
+    },
+    {
+     "en": "He must have worked late.",
+     "pt": "Ele deve ter trabalhado até tarde."
+    }
+   ],
+   "pratica": [
+    "Leia cada frase em português e diga em inglês sem olhar."
+   ]
+  },
+  {
+   "n": 7,
+   "titulo": "Diálogo: uma reunião que deu errado",
+   "insight": "Contrações da fala: should've = should have · could've = could have · would've = would have · might've = might have · must've = must have. Personagens: Carlos, Ricardo.",
+   "frases": [
+    {
+     "en": "The meeting didn't go very well today.",
+     "pt": "A reunião não foi muito bem hoje."
+    },
+    {
+     "en": "Really? What happened?",
+     "pt": "Sério? O que aconteceu?"
+    },
+    {
+     "en": "I should've prepared better.",
+     "pt": "Eu deveria ter me preparado melhor."
+    },
+    {
+     "en": "You could've asked Laura for help.",
+     "pt": "Você poderia ter pedido ajuda à Laura."
+    },
+    {
+     "en": "I know. I should've spoken to her yesterday.",
+     "pt": "Eu sei. Eu deveria ter falado com ela ontem."
+    },
+    {
+     "en": "What about the client? Was he happy?",
+     "pt": "E quanto ao cliente? Ele ficou satisfeito?"
+    },
+    {
+     "en": "Not really. He might've expected more from us.",
+     "pt": "Não muito. Talvez ele tenha esperado mais de nós."
+    },
+    {
+     "en": "You shouldn't have tried to do everything on your own.",
+     "pt": "Você não deveria ter tentado fazer tudo sozinho."
+    },
+    {
+     "en": "You're right. We could've worked on it together.",
+     "pt": "Você tem razão. Poderíamos ter trabalhado nisso juntos."
+    },
+    {
+     "en": "I would've helped you.",
+     "pt": "Eu teria ajudado você."
+    },
+    {
+     "en": "I know. I should've called you.",
+     "pt": "Eu sei. Eu deveria ter ligado para você."
+    },
+    {
+     "en": "Don't worry. We can learn from this.",
+     "pt": "Não se preocupe. Podemos aprender com isso."
+    },
+    {
+     "en": "Absolutely. We could've done things differently.",
+     "pt": "Com certeza. Poderíamos ter feito as coisas de maneira diferente."
+    },
+    {
+     "en": "Let's talk to Laura tomorrow.",
+     "pt": "Vamos conversar com a Laura amanhã."
+    }
+   ],
+   "pratica": [
+    "Faça o papel do Ricardo: leia a fala do outro e responda em voz alta."
+   ]
+  },
+  {
+   "n": 8,
+   "titulo": "Diálogo: onde estão as chaves?",
+   "insight": "Contrações da fala: should've = should have · could've = could have · would've = would have · might've = might have · must've = must have. Personagens: Carol, Ricardo.",
+   "frases": [
+    {
+     "en": "Ricardo, have you seen my keys?",
+     "pt": "Ricardo, você viu minhas chaves?"
+    },
+    {
+     "en": "No. You might've left them in the car.",
+     "pt": "Não. Talvez você tenha deixado as chaves no carro."
+    },
+    {
+     "en": "I've already looked there.",
+     "pt": "Já procurei lá."
+    },
+    {
+     "en": "You might've put them in your bag.",
+     "pt": "Talvez você tenha colocado as chaves na sua bolsa."
+    },
+    {
+     "en": "No, they're not there either.",
+     "pt": "Não, também não estão lá."
+    },
+    {
+     "en": "You must've left them somewhere in the house.",
+     "pt": "Você deve ter deixado as chaves em algum lugar da casa."
+    },
+    {
+     "en": "I should've put them on the table.",
+     "pt": "Eu deveria ter colocado as chaves na mesa."
+    },
+    {
+     "en": "Maybe you left them at work.",
+     "pt": "Talvez você tenha deixado no trabalho."
+    },
+    {
+     "en": "I can't have left them there. I drove home.",
+     "pt": "Não posso ter deixado lá. Eu vim dirigindo para casa."
+    },
+    {
+     "en": "That's true. You must've had them when you got home.",
+     "pt": "É verdade. Você deve ter estado com elas quando chegou em casa."
+    },
+    {
+     "en": "Wait! They're in my jacket.",
+     "pt": "Espera! Estão na minha jaqueta."
+    },
+    {
+     "en": "You must've forgotten about them.",
+     "pt": "Você deve ter esquecido delas."
+    },
+    {
+     "en": "I should've checked my jacket first.",
+     "pt": "Eu deveria ter verificado minha jaqueta primeiro."
+    },
+    {
+     "en": "We could've saved a lot of time!",
+     "pt": "Poderíamos ter economizado bastante tempo!"
+    }
+   ],
+   "pratica": [
+    "Faça o papel do Ricardo: leia a fala do outro e responda em voz alta."
+   ]
+  },
+  {
+   "n": 9,
+   "titulo": "Diálogo: aprendendo inglês",
+   "insight": "Contrações da fala: should've = should have · could've = could have · would've = would have · might've = might have · must've = must have. Personagens: Beto, Ricardo, Vanusa.",
+   "frases": [
+    {
+     "en": "Ricardo, how's your English going?",
+     "pt": "Ricardo, como está indo o seu inglês?"
+    },
+    {
+     "en": "It's getting better, but I should've started earlier.",
+     "pt": "Está melhorando, mas eu deveria ter começado mais cedo."
+    },
+    {
+     "en": "Why didn't you start before?",
+     "pt": "Por que você não começou antes?"
+    },
+    {
+     "en": "I was always busy. I should've made more time for it.",
+     "pt": "Eu estava sempre ocupado. Deveria ter reservado mais tempo para isso."
+    },
+    {
+     "en": "You could've practised a little every day.",
+     "pt": "Você poderia ter praticado um pouco todos os dias."
+    },
+    {
+     "en": "Exactly. I shouldn't have waited so long.",
+     "pt": "Exatamente. Eu não deveria ter esperado tanto tempo."
+    },
+    {
+     "en": "You might've been too focused on work.",
+     "pt": "Talvez você tenha estado muito focado no trabalho."
+    },
+    {
+     "en": "That's true. I could've organised my time better.",
+     "pt": "É verdade. Eu poderia ter organizado melhor o meu tempo."
+    },
+    {
+     "en": "You could've asked someone for help.",
+     "pt": "Você poderia ter pedido ajuda a alguém."
+    },
+    {
+     "en": "I know. I should've spoken to a mentor.",
+     "pt": "Eu sei. Eu deveria ter conversado com um mentor."
+    },
+    {
+     "en": "You might not have known where to start.",
+     "pt": "Talvez você não soubesse por onde começar."
+    },
+    {
+     "en": "Exactly. With some help, I would've made more progress.",
+     "pt": "Exatamente. Com alguma ajuda, eu teria progredido mais."
+    },
+    {
+     "en": "Well, you're doing something about it now.",
+     "pt": "Bom, agora você está fazendo alguma coisa a respeito."
+    },
+    {
+     "en": "Yes, and I'm happy I finally started.",
+     "pt": "Sim, e estou feliz por finalmente ter começado."
+    }
+   ],
+   "pratica": [
+    "Faça o papel do Ricardo: leia a fala do outro e responda em voz alta."
+   ]
+  }
+ ]
+}
