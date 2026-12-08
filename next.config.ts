@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Sem Cache Components: o Cloudflare Workers (OpenNext) ainda não os suporta.
   turbopack: {
     // Raiz fixa no projeto (evita usar um package-lock.json solto na pasta pessoal).
     root: __dirname,
@@ -17,3 +15,7 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// Permite usar os recursos do Cloudflare no `next dev`.
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+initOpenNextCloudflareForDev();

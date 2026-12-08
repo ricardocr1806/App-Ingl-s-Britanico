@@ -1,0 +1,13 @@
+// Publicação em produção (scripts/publicar.sh). Para testar localmente, use wrangler.jsonc.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ingles-diogo",
+  "account_id": "8da9fa4b9b400831f74c8f9099550b7d",
+  "main": "worker-cf.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "kv_namespaces": [{ "binding": "ARQUIVOS", "id": "055744a92ef44c46baae68c68a206019" }],
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "ingles-diogo" }],
+  "routes": [{ "pattern": "ingles.ricardocastro.site", "custom_domain": true }],
+  "observability": { "enabled": true }
+}

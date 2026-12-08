@@ -45,11 +45,16 @@ Abra http://localhost:3000. O microfone usa a Web Speech API: funciona no **Chro
 
 Outros comandos: `npm test` (testes), `npm run lint`, `npm run build`, `npm run icones` (gera os ícones do PWA).
 
-## Publicar (Vercel)
+## Publicar (Cloudflare Workers)
 
-1. Importe o repositório na Vercel (framework: Next.js, sem configuração extra).
-2. Em *Settings → Environment Variables*, crie `ANTHROPIC_API_KEY`.
-3. Abra o endereço no celular e use **Adicionar à tela de início** para instalar.
+O app roda no Worker `ingles-diogo`, em **https://ingles.ricardocastro.site**.
+
+- `./scripts/publicar.sh` gera o build (OpenNext), envia os arquivos estáticos para o KV `ingles-diogo-assets`
+  e publica o Worker com `wrangler.producao.jsonc`. Precisa de um token da Cloudflare em `CLOUDFLARE_API_TOKEN`.
+- A chave da IA fica como segredo do Worker: painel da Cloudflare → *Workers & Pages → ingles-diogo →
+  Settings → Variables and Secrets* → segredo `ANTHROPIC_API_KEY`.
+- Teste local do build do Cloudflare: `npx opennextjs-cloudflare build && npx wrangler dev` (usa `wrangler.jsonc`).
+- No celular, abra o endereço e use **Adicionar à tela de início** para instalar.
 
 A importação de aula aceita até 4 MB por envio (fotos são reduzidas no próprio celular antes de enviar).
 

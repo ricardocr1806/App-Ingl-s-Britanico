@@ -1,5 +1,0 @@
-# Nunca enviar chaves locais para a Vercel (a chave vai pelas variáveis de ambiente do projeto)
-.env*.local
-.env
-node_modules
-.next
