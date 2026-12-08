@@ -71,26 +71,54 @@ export function ttsDisponivel(): boolean {
   return typeof window !== "undefined" && "speechSynthesis" in window;
 }
 
-function dizer(texto: string, idioma: "en" | "pt", taxa: number): Promise<void> {
-  return new Promise((resolve) => {
-    encerrarAnterior?.();
-    audio?.pause();
-    if (!ttsDisponivel()) return resolve();
+// Guarda a fala atual (alguns navegadores perdem o "onend" se ela for descartada da memória).
+let falaAtual: SpeechSynthesisUtterance | null = null;
+// Fim da última fala (voz do aparelho ou áudio): a troca de uma para a outra precisa de um respiro,
+// senão o celular corta o começo da próxima.
+let ultimoFim = { tipo: "" as "" | "aparelho" | "audio", em: 0 };
+const RESPIRO_TROCA_MS = 280;
+
+async function respiroSeTrocar(tipo: "aparelho" | "audio") {
+  if (ultimoFim.tipo && ultimoFim.tipo !== tipo) {
+    const falta = RESPIRO_TROCA_MS - (Date.now() - ultimoFim.em);
+    if (falta > 0) await new Promise((r) => setTimeout(r, falta));
+  }
+}
+
+async function dizer(texto: string, idioma: "en" | "pt", taxa: number): Promise<void> {
+  encerrarAnterior?.();
+  audio?.pause();
+  if (!ttsDisponivel()) return;
+  await respiroSeTrocar("aparelho");
+  await new Promise<void>((resolve) => {
     const s = window.speechSynthesis;
-    s.cancel();
+    if (s.speaking || s.pending) s.cancel();
     if (!vozes[idioma]) vozes[idioma] = escolherVoz(idioma);
     const u = new SpeechSynthesisUtterance(texto.replace(/…/g, "..."));
+    falaAtual = u;
     u.lang = idioma === "en" ? "en-GB" : "pt-BR";
     const voz = vozes[idioma];
     if (voz) u.voice = voz;
     u.rate = taxa;
-    // Alguns navegadores não disparam onend: resolve por tempo estimado também.
-    const estimado = 1500 + (texto.split(/\s+/).length * 460) / taxa;
-    const timer = setTimeout(resolve, estimado);
+    let terminou = false;
     const fim = () => {
+      if (terminou) return;
+      terminou = true;
       clearTimeout(timer);
+      if (falaAtual === u) falaAtual = null;
+      ultimoFim = { tipo: "aparelho", em: Date.now() };
       resolve();
     };
+    // Se o navegador não avisar o fim, confere se ainda está falando antes de seguir (nunca corta a fala).
+    const estimado = 1200 + (texto.split(/\s+/).length * 420) / taxa;
+    let extra = 0;
+    const conferir = () => {
+      if (window.speechSynthesis.speaking && falaAtual === u && extra < 40) {
+        extra++;
+        timer = setTimeout(conferir, 250);
+      } else fim();
+    };
+    let timer = setTimeout(conferir, estimado);
     u.onend = fim;
     u.onerror = fim;
     s.speak(u);
@@ -103,7 +131,35 @@ let audio: HTMLAudioElement | null = null;
 let vozServidorFalhou = 0; // horário da última falha (evita insistir sem internet)
 let encerrarAnterior: (() => void) | null = null; // conclui a fala interrompida
 
-function tocarAudio(texto: string, ritmo: number): Promise<boolean> {
+// Áudios já baixados (para tocar sem esperar a internet no meio da revisão).
+const prontos = new Map<string, Promise<string | null>>();
+const MAX_PRONTOS = 40;
+
+function urlVoz(texto: string) {
+  return `/api/voz?v=2&t=${encodeURIComponent(texto.replace(/…/g, "..."))}`;
+}
+
+/** Baixa antes o áudio britânico destas frases, para não haver espera nem corte ao tocar. */
+export function prepararIngles(textos: string[]) {
+  if (typeof window === "undefined" || Date.now() - vozServidorFalhou < 60000) return;
+  for (const t of textos) {
+    if (!t || prontos.has(t)) continue;
+    prontos.set(
+      t,
+      fetch(urlVoz(t))
+        .then((r) => (r.ok ? r.blob() : null))
+        .then((b) => (b && b.size ? URL.createObjectURL(b) : null))
+        .catch(() => null),
+    );
+    if (prontos.size > MAX_PRONTOS) {
+      const [velho, url] = prontos.entries().next().value as [string, Promise<string | null>];
+      prontos.delete(velho);
+      url.then((u) => u && URL.revokeObjectURL(u));
+    }
+  }
+}
+
+function tocarAudio(src: string, ritmo: number): Promise<boolean> {
   return new Promise((resolve) => {
     audio ??= new Audio();
     const a = audio;
@@ -125,10 +181,14 @@ function tocarAudio(texto: string, ritmo: number): Promise<boolean> {
       a.pause();
       fim(false);
     }, 8000);
-    a.src = `/api/voz?t=${encodeURIComponent(texto.replace(/…/g, "..."))}`;
+    a.src = src;
     a.playbackRate = ritmo;
     a.defaultPlaybackRate = ritmo;
-    a.onended = () => fim(true);
+    a.preservesPitch = true;
+    a.onended = () => {
+      ultimoFim = { tipo: "audio", em: Date.now() };
+      fim(true);
+    };
     a.onerror = () => fim(false);
     a.play()
       .then(() => {
@@ -148,8 +208,10 @@ function tocarAudio(texto: string, ritmo: number): Promise<boolean> {
 export async function falar(texto: string, devagar = false): Promise<void> {
   const v: Velocidade = devagar ? "bem-devagar" : velocidadeAtual();
   if (typeof window !== "undefined" && Date.now() - vozServidorFalhou > 60000) {
-    if (ttsDisponivel()) window.speechSynthesis.cancel();
-    const ok = await tocarAudio(texto, RITMO_AUDIO[v]);
+    if (ttsDisponivel() && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) window.speechSynthesis.cancel();
+    const pronto = prontos.has(texto) ? await prontos.get(texto) : null;
+    await respiroSeTrocar("audio");
+    const ok = await tocarAudio(pronto ?? urlVoz(texto), RITMO_AUDIO[v]);
     if (ok) return;
     vozServidorFalhou = Date.now();
   }

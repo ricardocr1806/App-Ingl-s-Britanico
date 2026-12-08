@@ -1,30 +1,30 @@
 "use client";
-// Revisão falada (para ouvir no carro): o app fala em português, espera o aluno
-// dizer em inglês em voz alta e depois fala a resposta em inglês. Sem tocar na tela.
+// Revisão falada (para ouvir no carro): inglês → significado em português → próxima.
+// Direto, sem explicações. O áudio das próximas frases é baixado antes, para não cortar.
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Aula } from "@/lib/tipos";
 import { somarTempo, useDB } from "@/lib/store";
 import { aulaMaisRecente, aulasOrdenadas, rotuloAula } from "@/lib/treino";
-import { dataPorExtenso, deISO } from "@/lib/datas";
-import { falar, falarPt, pararFala } from "@/lib/voz";
+import { falar, falarPt, pararFala, prepararIngles } from "@/lib/voz";
 import { Icone } from "@/components/Icone";
 import { Chip, NavInferior, useCronometro, VelocidadeVoz } from "@/components/ui";
 
 interface Passo {
+  en: string;
   pt: string;
-  en?: string; // sem inglês = só um aviso (início de parte)
   parte: string;
 }
 
-const PAUSAS = [3, 5, 8];
+const PAUSA_EN_PT = 350; // entre o inglês e o português
+const PAUSA_PROXIMA = 650; // antes da próxima frase
+const ADIANTAR = 4; // quantas frases baixar antes
 
 function roteiro(aula: Aula, temaN: number | null): Passo[] {
   const passos: Passo[] = [];
   for (const t of aula.temas) {
     if (temaN !== null && t.n !== temaN) continue;
-    passos.push({ pt: `Parte ${t.n}: ${t.titulo}.`, parte: t.titulo });
-    for (const v of t.vocab ?? []) passos.push({ pt: v.pt, en: v.en, parte: t.titulo });
-    for (const f of t.frases ?? []) passos.push({ pt: f.pt, en: f.en, parte: t.titulo });
+    for (const v of t.vocab ?? []) passos.push({ en: v.en, pt: v.pt, parte: t.titulo });
+    for (const f of t.frases ?? []) passos.push({ en: f.en, pt: f.pt, parte: t.titulo });
   }
   return passos;
 }
@@ -43,12 +43,15 @@ export function Ouvir() {
 
   const [i, setI] = useState(0);
   const [tocando, setTocando] = useState(false);
-  const [mostrarEn, setMostrarEn] = useState(false);
-  const [pausa, setPausa] = useState(5);
-  const [repetirDevagar, setRepetirDevagar] = useState(true);
+  const [mostrarPt, setMostrarPt] = useState(false);
   const vez = useRef(0); // cada "play" ganha um número; mudar o número para o anterior
   const trava = useRef<{ release: () => Promise<void> } | null>(null);
   useCronometro(somarTempo);
+
+  // Já baixa o começo da aula escolhida.
+  useEffect(() => {
+    prepararIngles(passos.slice(0, ADIANTAR).map((p) => p.en));
+  }, [passos]);
 
   // Mantém a tela acesa enquanto toca (se a tela apagar, o celular pode parar a voz).
   useEffect(() => {
@@ -63,55 +66,37 @@ export function Ouvir() {
   }, [tocando]);
 
   // Para tudo ao sair da tela.
-  useEffect(
-    () => () => {
-      vez.current++;
+  useEffect(() => {
+    const atual = vez;
+    return () => {
+      atual.current++;
       pararFala();
-    },
-    [],
-  );
+    };
+  }, []);
 
   async function tocar(desde: number) {
     const minha = ++vez.current;
     const ativa = () => vez.current === minha;
     setTocando(true);
-    if (desde === 0 && aula) {
-      await falarPt(
-        `Revisão falada da aula de ${dataPorExtenso(deISO(aula.data))}. Escute em português, fale em inglês em voz alta, e depois escute a resposta.`,
-      );
-      if (!ativa()) return;
-      await esperar(600);
-    }
     for (let k = desde; k < passos.length; k++) {
       if (!ativa()) return;
       const p = passos[k];
+      prepararIngles(passos.slice(k, k + ADIANTAR).map((x) => x.en));
       setI(k);
-      setMostrarEn(false);
-      await falarPt(p.pt);
-      if (!ativa()) return;
-      if (!p.en) {
-        await esperar(900);
-        continue;
-      }
-      await esperar(pausa * 1000); // tempo para o aluno falar em inglês
-      if (!ativa()) return;
-      setMostrarEn(true);
+      setMostrarPt(false);
       await falar(p.en);
       if (!ativa()) return;
-      if (repetirDevagar) {
-        await esperar(700);
-        if (!ativa()) return;
-        await falar(p.en, true);
-        if (!ativa()) return;
-      }
-      await esperar(1400);
+      await esperar(PAUSA_EN_PT);
+      if (!ativa()) return;
+      setMostrarPt(true);
+      await falarPt(p.pt);
+      if (!ativa()) return;
+      await esperar(PAUSA_PROXIMA);
     }
-    if (!ativa()) return;
-    await falarPt("Fim da revisão. Muito bem!");
     if (ativa()) {
       setTocando(false);
       setI(0);
-      setMostrarEn(false);
+      setMostrarPt(false);
     }
   }
 
@@ -124,27 +109,25 @@ export function Ouvir() {
   function irPara(k: number) {
     const alvo = Math.max(0, Math.min(passos.length - 1, k));
     setI(alvo);
-    setMostrarEn(false);
-    if (tocando) tocar(alvo === 0 ? 1 : alvo);
+    setMostrarPt(false);
+    if (tocando) tocar(alvo);
   }
 
   function trocar(fn: () => void) {
     pausar();
     fn();
     setI(0);
-    setMostrarEn(false);
+    setMostrarPt(false);
   }
 
   const atual = passos[i];
-  const totalFrases = passos.filter((p) => p.en).length;
-  const feitas = passos.slice(0, i).filter((p) => p.en).length;
 
   return (
     <div className="flex min-h-dvh flex-col">
       <main className="flex flex-1 flex-col gap-3.5 px-5 pb-4 pt-6" style={{ paddingTop: "max(24px, env(safe-area-inset-top))" }}>
         <div className="flex items-end justify-between gap-2">
           <div className="flex flex-col gap-0.5">
-            <span className="text-xs text-sec">Para ouvir no carro, sem olhar a tela</span>
+            <span className="text-xs text-sec">Inglês e o significado, sem parar</span>
             <h1 className="font-titulo text-2xl font-bold">Revisão falada</h1>
           </div>
           <VelocidadeVoz />
@@ -176,18 +159,16 @@ export function Ouvir() {
           {atual ? (
             <>
               <span className="rotulo-caps text-sobre-navy">{atual.parte}</span>
-              <span className="font-titulo text-[26px] font-bold leading-tight">{atual.pt}</span>
-              {atual.en && (
-                <span className={`font-titulo text-[22px] font-semibold leading-snug text-[#ffb3bf] transition-opacity ${mostrarEn ? "opacity-100" : "opacity-0"}`} lang="en-GB">
-                  {atual.en}
-                </span>
-              )}
+              <span className="font-titulo text-[28px] font-bold leading-tight" lang="en-GB">
+                {atual.en}
+              </span>
+              <span className={`text-[19px] leading-snug text-sobre-navy transition-opacity ${mostrarPt ? "opacity-100" : "opacity-0"}`}>{atual.pt}</span>
             </>
           ) : (
             <span className="text-sobre-navy">Nenhuma aula para revisar ainda.</span>
           )}
           <span className="text-xs text-sobre-navy">
-            {feitas} de {totalFrases} frases
+            {passos.length ? i + 1 : 0} de {passos.length}
           </span>
         </section>
 
@@ -209,25 +190,7 @@ export function Ouvir() {
           </button>
         </div>
 
-        <div className="flex flex-col gap-2 rounded-2xl bg-superficie p-4">
-          <span className="text-[13px] font-semibold">Tempo para você responder</span>
-          <div className="flex gap-1.5">
-            {PAUSAS.map((s) => (
-              <Chip key={s} ativo={pausa === s} onClick={() => setPausa(s)}>
-                {s} segundos
-              </Chip>
-            ))}
-          </div>
-          <label className="mt-1 flex min-h-9 items-center gap-2 text-[13px]">
-            <input type="checkbox" checked={repetirDevagar} onChange={(e) => setRepetirDevagar(e.target.checked)} className="h-4 w-4 accent-[#14213d]" />
-            Repetir cada resposta bem devagar
-          </label>
-        </div>
-
-        <p className="text-xs leading-relaxed text-sec">
-          Toque no play antes de sair e deixe o celular no suporte: o app segue sozinho, frase por frase. Deixe a tela ligada (o app tenta
-          mantê-la acesa); com a tela bloqueada, o celular pode parar a voz.
-        </p>
+        <p className="text-xs leading-relaxed text-sec">Toque no play e deixe o celular no suporte, com a tela ligada.</p>
       </main>
       <NavInferior ativa="ouvir" />
     </div>
