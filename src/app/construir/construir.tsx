@@ -5,7 +5,7 @@ import { marcarPasso, marcarTemaEstudado, useDB } from "@/lib/store";
 import { BLOCOS } from "@/lib/conteudo";
 import { hoje } from "@/lib/datas";
 import { itensConstruirBloco, itensConstruirHoje, itensDoTema, treinoDeHoje } from "@/lib/treino";
-import { TreinoFala } from "@/components/TreinoFala";
+import { TreinoSignificado } from "@/components/TreinoSignificado";
 
 export function Construir() {
   const db = useDB();
@@ -39,8 +39,7 @@ export function Construir() {
   const proximo = ehTreinoDoDia ? treinoDeHoje(db, hoje()).find((p) => !p.feito && p.chave !== "construir") : undefined;
 
   return (
-    <TreinoFala
-      modo="construir"
+    <TreinoSignificado
       itens={itens}
       voltar={ehTreinoDoDia && !tema ? "/" : voltar}
       aoConcluir={() => {

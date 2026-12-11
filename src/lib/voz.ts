@@ -280,7 +280,7 @@ const ERROS: Record<string, string> = {
  * Hook do microfone. Toque para começar; toque de novo para terminar.
  * Chama `aoTerminar` com a transcrição final (e alternativas).
  */
-export function useMicrofone(aoTerminar: (r: ResultadoFala) => void) {
+export function useMicrofone(aoTerminar: (r: ResultadoFala) => void, idioma: "en-GB" | "pt-BR" = "en-GB") {
   const [estado, setEstado] = useState<EstadoMic>("parado");
   const [parcial, setParcial] = useState("");
   const [erro, setErro] = useState<string | null>(null);
@@ -306,7 +306,7 @@ export function useMicrofone(aoTerminar: (r: ResultadoFala) => void) {
     finais.current = [];
     alternativas.current = [];
     const r = new C();
-    r.lang = "en-GB";
+    r.lang = idioma;
     r.interimResults = true;
     r.maxAlternatives = 3;
     r.continuous = false; // termina sozinho após uma pausa (mais estável no Android)
@@ -337,7 +337,7 @@ export function useMicrofone(aoTerminar: (r: ResultadoFala) => void) {
     } catch {
       setErro("Não consegui abrir o microfone.");
     }
-  }, []);
+  }, [idioma]);
 
   const parar = useCallback(() => {
     rec.current?.stop();

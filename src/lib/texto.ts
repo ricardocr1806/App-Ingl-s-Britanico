@@ -169,3 +169,49 @@ export function partesDestacadas(frase: string, destaques: string[]): { texto: s
 export function slug(s: string): string {
   return normalizar(s).replace(/\s+/g, "-").slice(0, 60);
 }
+
+// --- Significado em português (Construir: EN → PT) ----------------------------------
+
+const VAZIAS_PT = new Set(
+  ("o a os as um uma uns umas de do da dos das em no na nos nas num numa que e ou " +
+    "eu tu ele ela nos voces eles elas me te se lhe lhes mim ti por pelo pela para pra pro com ao aos " +
+    "isso isto aquilo esse essa este esta meu minha seu sua teu tua ja entao mas so muito bem tipo ne")
+    .split(" "),
+);
+
+/** Palavras de conteúdo de um texto em português, sem acento e sem pontuação. */
+export function palavrasPt(s: string): string[] {
+  return s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .split(/\s+/)
+    .filter((p) => p && !VAZIAS_PT.has(p));
+}
+
+/** Raiz curta, para aceitar variações como "conheci"/"conhecer" e "chave"/"chaves". */
+function raiz(p: string): string {
+  return p.length > 5 ? p.slice(0, 5) : p.replace(/s$/, "");
+}
+
+/**
+ * Confere se a resposta em português traduz a frase. Tradução varia muito,
+ * então é tolerante: conta as palavras de conteúdo do significado esperado
+ * que aparecem na resposta. Alternativas separadas por "/" ou ";" valem.
+ */
+export function conferirSignificado(esperado: string, resposta: string): { nota: number; correta: boolean } {
+  const ditas = new Set(palavrasPt(resposta).map(raiz));
+  if (!ditas.size) return { nota: 0, correta: false };
+  const opcoes = esperado.split(/\s*[\/;]\s*/).filter(Boolean);
+  let melhor = 0;
+  for (const op of [esperado, ...opcoes]) {
+    const alvo = Array.from(new Set(palavrasPt(op).map(raiz)));
+    if (!alvo.length) continue;
+    const achou = alvo.filter((p) => ditas.has(p)).length;
+    melhor = Math.max(melhor, achou / alvo.length);
+  }
+  const nota = Math.round(melhor * 10);
+  return { nota, correta: melhor >= 0.6 };
+}

@@ -53,7 +53,7 @@ export function Falar() {
           href={`/construir?bloco=${bloco.id}`}
           icone="mic"
           titulo="C · Construir"
-          pergunta="Como fica em inglês o que eu penso em português?"
+          pergunta="Leio em inglês e entendo o que quer dizer?"
           valor={prog.construir}
           total={bloco.construir.length}
         />

@@ -190,7 +190,7 @@ export function treinoDeHoje(db: DB, dia: string): PassoTreino[] {
     {
       chave: "construir",
       titulo: "Construir",
-      detalhe: "Fale 5 frases da aula",
+      detalhe: "Entenda 5 frases da aula",
       href: "/construir?hoje=1",
       feito: !!d.construir,
     },
