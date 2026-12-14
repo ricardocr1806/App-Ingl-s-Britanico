@@ -7,7 +7,7 @@ import { filaDoDia, proximoIntervalo, rotuloIntervalo, type Resposta } from "@/l
 import { NOTA_APROVADA, treinoDeHoje } from "@/lib/treino";
 import { avaliar } from "@/lib/ia-cliente";
 import { falar, useMicrofone, type ResultadoFala } from "@/lib/voz";
-import { partesDestacadas } from "@/lib/texto";
+import { conferirSignificado, partesDestacadas } from "@/lib/texto";
 import { Icone } from "@/components/Icone";
 import { BarraProgresso, BotaoMicrofone, BotaoPrimario, BotoesOuvir, NavInferior, tituloNota, useCronometro, VelocidadeVoz } from "@/components/ui";
 
@@ -123,6 +123,30 @@ function sugestao(av: Avaliacao): Resposta {
   return av.nota >= NOTA_APROVADA ? "lembrei" : "dificil";
 }
 
+/**
+ * Cartões normais: aparece o inglês e o aluno diz o significado em português.
+ * Cartões de erro corrigido continuam do português para o inglês (mostrar a forma certa entregaria a resposta).
+ */
+function emSignificado(c: TCartao): boolean {
+  return c.origem !== "erro";
+}
+
+function avaliarSignificado(esperado: string, r: ResultadoFala): Avaliacao {
+  const melhor = [r.texto, ...r.alternativas]
+    .filter((t) => t.trim())
+    .map((t) => conferirSignificado(esperado, t))
+    .sort((a, b) => b.nota - a.nota)[0] ?? { nota: 0, correta: false };
+  return {
+    correta: melhor.correta,
+    nota: melhor.nota,
+    forma_certa: esperado,
+    destaques: [],
+    porque: melhor.correta ? "Entendeu o significado." : "Compare com o significado abaixo.",
+    aceitavel_tambem: [],
+    fonte: "local",
+  };
+}
+
 /** Antes de ver a resposta: o aluno escreve ou fala, e o app confere. */
 function ResponderRevisao({
   cartao,
@@ -135,18 +159,23 @@ function ResponderRevisao({
 }) {
   const [texto, setTexto] = useState("");
   const [corrigindo, setCorrigindo] = useState(false);
+  const significado = emSignificado(cartao);
   const corrigir = useCallback(
     async (r: ResultadoFala) => {
       if (!r.texto.trim()) return;
+      if (significado) {
+        aoCorrigir(avaliarSignificado(cartao.frente_pt, r), r.texto);
+        return;
+      }
       setCorrigindo(true);
       const av = await avaliar({ frase_pt: cartao.frente_pt, alvo_en: cartao.verso_en, transcricao: r.texto, alternativas: r.alternativas, tipo: "revisao" });
       registrarTentativa("revisao", { id: cartao.id, en: cartao.verso_en, pt: cartao.frente_pt, rotulo: cartao.rotulo }, r.texto, av);
       setCorrigindo(false);
       aoCorrigir(av, r.texto);
     },
-    [cartao, aoCorrigir],
+    [cartao, aoCorrigir, significado],
   );
-  const mic = useMicrofone(corrigir);
+  const mic = useMicrofone(corrigir, significado ? "pt-BR" : "en-GB");
   const ouvindo = mic.estado === "ouvindo";
 
   return (
@@ -159,10 +188,10 @@ function ResponderRevisao({
         }}
       >
         <input
-          lang="en-GB"
+          lang={significado ? "pt-BR" : "en-GB"}
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
-          placeholder="Escreva a resposta em inglês…"
+          placeholder={significado ? "Escreva o que quer dizer…" : "Escreva a resposta em inglês…"}
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
@@ -176,9 +205,9 @@ function ResponderRevisao({
       <div className="flex items-center gap-3">
         <BotaoMicrofone estado={corrigindo ? "processando" : mic.estado} onClick={mic.alternar} tamanho="medio" rotulo="Falar a resposta" />
         <div className="flex min-w-0 flex-col">
-          <span className="text-sm font-semibold">{corrigindo ? "Conferindo…" : ouvindo ? "Ouvindo… toque para terminar" : "Ou toque e fale a resposta"}</span>
+          <span className="text-sm font-semibold">{corrigindo ? "Conferindo…" : ouvindo ? "Ouvindo… toque para terminar" : significado ? "Ou toque e diga em português" : "Ou toque e fale a resposta"}</span>
           {ouvindo && mic.parcial && (
-            <span className="truncate text-sm italic text-sec" lang="en-GB">
+            <span className="truncate text-sm italic text-sec" lang={significado ? "pt-BR" : "en-GB"}>
               “{mic.parcial}”
             </span>
           )}
@@ -186,7 +215,7 @@ function ResponderRevisao({
         </div>
       </div>
       <button type="button" onClick={aoDesistir} disabled={corrigindo} className="min-h-11 text-[13px] text-sec underline underline-offset-2">
-        Não lembro, mostrar a resposta
+        {significado ? "Não sei, mostrar o significado" : "Não lembro, mostrar a resposta"}
       </button>
     </div>
   );
@@ -207,31 +236,44 @@ function BotaoResposta({ rotulo, sub, onClick, forte }: { rotulo: string; sub: s
 
 function CartaoRevisao({ cartao, revelado, resposta }: { cartao: TCartao; revelado: boolean; resposta: { av: Avaliacao; disse: string } | null }) {
   const ehErro = cartao.origem === "erro";
-  const frente = cartao.frente_pt;
+  const significado = emSignificado(cartao);
+  const frente = significado ? cartao.verso_en : cartao.frente_pt;
+  const verso = significado ? cartao.frente_pt : cartao.verso_en;
   const grande = frente.length < 28;
 
+  // Significado: o inglês é lido ao aparecer. Erro corrigido: lido ao revelar.
   useEffect(() => {
-    if (revelado) falar(cartao.verso_en);
-  }, [revelado, cartao.verso_en]);
+    if (significado || revelado) falar(cartao.verso_en);
+  }, [significado, revelado, cartao.verso_en]);
 
   return (
-    <section className="flex min-h-[360px] flex-col gap-3.5 rounded-3xl bg-superficie px-5 py-6">
+    <section className="flex min-h-[240px] flex-col gap-3.5 rounded-3xl bg-superficie px-5 py-6">
       <div className="flex justify-between gap-2 text-xs text-sec">
-        <span>{ehErro ? "Como se diz certo?" : "Como se diz em inglês?"}</span>
+        <span>{ehErro ? "Como se diz certo?" : "O que quer dizer?"}</span>
         <span className="truncate">
           {cartao.estado === "dificil" ? "Difícil · " : cartao.estado === "novo" ? "Novo · " : ""}
           {cartao.rotulo}
         </span>
       </div>
-      <span className={`font-titulo font-bold leading-tight ${grande ? "text-[30px]" : "text-[22px]"}`}>{frente}</span>
+      <div className="flex items-start gap-3">
+        <span className={`flex-1 font-titulo font-bold leading-tight ${grande ? "text-[30px]" : "text-[22px]"}`} lang={significado ? "en-GB" : "pt-BR"}>
+          {frente}
+        </span>
+        {significado && (
+          <button type="button" onClick={() => falar(cartao.verso_en)} aria-label="Ouvir" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-borda">
+            <Icone nome="som" tamanho={18} />
+          </button>
+        )}
+      </div>
+      {significado && cartao.pron && <span className="-mt-2 text-sm text-sec">/{cartao.pron}/</span>}
       {revelado && resposta && <ResultadoResposta av={resposta.av} disse={resposta.disse} />}
       {revelado && (
         <div className="aparecer flex flex-col gap-3.5 border-t border-borda-suave pt-3.5">
           <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-            <span className={`font-titulo font-bold text-acento ${cartao.verso_en.length < 24 ? "text-[30px]" : "text-[22px]"} leading-tight`} lang="en-GB">
-              {cartao.verso_en}
+            <span className={`font-titulo font-bold text-acento ${verso.length < 24 ? "text-[30px]" : "text-[22px]"} leading-tight`} lang={significado ? "pt-BR" : "en-GB"}>
+              {verso}
             </span>
-            {cartao.pron && <span className="text-sm text-sec">/{cartao.pron}/</span>}
+            {!significado && cartao.pron && <span className="text-sm text-sec">/{cartao.pron}/</span>}
           </div>
           {cartao.exemplo_en && (
             <div className="flex flex-col gap-1 rounded-[14px] bg-fundo px-3.5 py-3">
@@ -260,7 +302,7 @@ function ResultadoResposta({ av, disse }: { av: Avaliacao; disse: string }) {
         {av.correta ? "Acertou!" : "Não foi dessa vez"} · {av.nota}/10
       </span>
       <span>
-        Sua resposta: <span className={av.correta ? "font-semibold" : "line-through"} lang="en-GB">{disse}</span>
+        Sua resposta: <span className={av.correta ? "font-semibold" : "line-through"}>{disse}</span>
       </span>
       {!av.correta && av.destaques.length > 0 && (
         <span lang="en-GB">
