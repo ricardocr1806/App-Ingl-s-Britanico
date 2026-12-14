@@ -1,6 +1,6 @@
 // Montagem do "Treino de hoje" (seção 7.2), progresso CIC e sequência de dias.
-import type { Aula, Bloco, DB, ItemFala, Tema } from "./tipos";
-import { BLOCOS, nomeBloco } from "./conteudo";
+import type { Aula, Bloco, Cartao, DB, ItemFala, Tema } from "./tipos";
+import { BLOCOS, cartoesDaAula, idCartao, nomeBloco } from "./conteudo";
 import { dataCurta, diaDoAno, somarDias } from "./datas";
 import { filaDoDia } from "./srs";
 
@@ -23,8 +23,40 @@ export function aulaMaisRecente(db: DB): Aula | undefined {
   return aulasOrdenadas(db).filter((a) => a.origem !== "lls")[0] ?? aulasOrdenadas(db)[0];
 }
 
-export function rotuloAula(a: Aula): string {
-  return a.origem === "lls" ? `LLS · ${a.titulo}` : `${a.professor} · ${dataCurta(a.data)}`;
+/** Número da aula com professor (não LLS), em ordem de data: a primeira é a Aula 1. */
+export function numeroAula(aulas: Aula[], a: Aula): number | undefined {
+  if (a.origem === "lls") return undefined;
+  const ordem = aulas
+    .filter((x) => x.origem !== "lls")
+    .sort((x, y) => x.data.localeCompare(y.data) || (x.criada_em ?? "").localeCompare(y.criada_em ?? ""));
+  const i = ordem.findIndex((x) => x.id === a.id);
+  return i >= 0 ? i + 1 : undefined;
+}
+
+/** "Aula 2 · 08/12" (com a lista de aulas) ou "Diogo · 08/12"; LLS: "LLS · título". */
+export function rotuloAula(a: Aula, aulas?: Aula[]): string {
+  if (a.origem === "lls") return `LLS · ${a.titulo}`;
+  const n = aulas ? numeroAula(aulas, a) : undefined;
+  return n ? `Aula ${n} · ${dataCurta(a.data)}` : `${a.professor} · ${dataCurta(a.data)}`;
+}
+
+/** Ids dos cartões que vêm de uma aula (vocabulário e frases). */
+export function idsCartoesDaAula(aula: Aula): Set<string> {
+  return new Set(cartoesDaAula(aula).map((c) => idCartao(c.verso_en)));
+}
+
+/**
+ * Revisão de uma aula só: primeiro o que venceu e os difíceis, depois os
+ * novos e os menos firmes. Teto de 20 por rodada.
+ */
+export function filaDaAula(cartoes: Cartao[], aula: Aula, dia: string): Cartao[] {
+  const ids = idsCartoesDaAula(aula);
+  const daAula = cartoes.filter((c) => ids.has(c.id));
+  const peso = (c: Cartao) =>
+    c.estado === "dificil" ? 0 : c.estado !== "novo" && c.proxima_revisao <= dia ? 1 : c.estado === "novo" ? 2 : c.estado === "aprendendo" ? 3 : 4;
+  return [...daAula]
+    .sort((a, b) => peso(a) - peso(b) || a.proxima_revisao.localeCompare(b.proxima_revisao) || a.ordem - b.ordem)
+    .slice(0, 20);
 }
 
 /** Próximo tema ainda não estudado da aula mais recente. */

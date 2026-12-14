@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { BLOCOS, criarDBInicial } from "./conteudo";
 import { filaDoDia } from "./srs";
-import { itensConstruirHoje, progressoBloco, sequenciaDias, treinoDeHoje } from "./treino";
+import { filaDaAula, idsCartoesDaAula, itensConstruirHoje, numeroAula, progressoBloco, rotuloAula, sequenciaDias, treinoDeHoje } from "./treino";
 
 const dia = "2026-12-08";
 
@@ -67,5 +67,24 @@ describe("aula de 08/12 e sincronização", () => {
     expect(novo.cartoes.length).toBeGreaterThan(antigo.cartoes.length);
     expect(new Set(novo.cartoes.map((c) => c.id)).size).toBe(novo.cartoes.length);
     expect(sincronizarAulasFixas(novo, "2026-12-08")).toBe(novo);
+  });
+});
+
+describe("revisão por aula", () => {
+  it("numera as aulas do professor por data e não numera as LLS", () => {
+    const db = criarDBInicial("2026-12-14");
+    const a1 = db.aulas.find((a) => a.id === "diogo-2026-12-04")!;
+    const a2 = db.aulas.find((a) => a.id === "diogo-2026-12-08")!;
+    expect(rotuloAula(a1, db.aulas)).toBe("Aula 1 · 04/12");
+    expect(rotuloAula(a2, db.aulas)).toBe("Aula 2 · 08/12");
+    expect(numeroAula(db.aulas, db.aulas.find((a) => a.origem === "lls")!)).toBeUndefined();
+  });
+  it("a fila da aula só tem cartões daquela aula", () => {
+    const db = criarDBInicial("2026-12-14");
+    const a2 = db.aulas.find((a) => a.id === "diogo-2026-12-08")!;
+    const fila = filaDaAula(db.cartoes, a2, "2026-12-14");
+    expect(fila).toHaveLength(20);
+    const ids = idsCartoesDaAula(a2);
+    expect(fila.every((c) => ids.has(c.id))).toBe(true);
   });
 });

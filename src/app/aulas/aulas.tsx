@@ -51,7 +51,7 @@ export function Aulas() {
           return (
             <Link key={a.id} href={`/aula?id=${encodeURIComponent(a.id)}`} className="flex items-center gap-3 rounded-2xl bg-superficie px-3.5 py-3">
               <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
-                <span className="text-xs text-sec">{a.origem === "lls" ? "LLS English Academy" : rotuloAula(a)}</span>
+                <span className="text-xs text-sec">{a.origem === "lls" ? "LLS English Academy" : rotuloAula(a, aulas)}</span>
                 <span className="text-[15px] font-semibold">{a.titulo}</span>
                 <span className="truncate text-xs text-sec">{detalhe}</span>
               </span>

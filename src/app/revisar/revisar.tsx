@@ -4,22 +4,56 @@ import type { Avaliacao, Cartao as TCartao } from "@/lib/tipos";
 import { marcarPasso, registrarTentativa, responderCartao, somarTempo, useDB } from "@/lib/store";
 import { hoje } from "@/lib/datas";
 import { filaDoDia, proximoIntervalo, rotuloIntervalo, type Resposta } from "@/lib/srs";
-import { NOTA_APROVADA, treinoDeHoje } from "@/lib/treino";
+import { filaDaAula, NOTA_APROVADA, numeroAula, rotuloAula, treinoDeHoje } from "@/lib/treino";
 import { avaliar } from "@/lib/ia-cliente";
 import { falar, useMicrofone, type ResultadoFala } from "@/lib/voz";
 import { conferirSignificado, partesDestacadas } from "@/lib/texto";
 import { Icone } from "@/components/Icone";
-import { BarraProgresso, BotaoMicrofone, BotaoPrimario, BotoesOuvir, NavInferior, tituloNota, useCronometro, VelocidadeVoz } from "@/components/ui";
+import { BarraProgresso, BotaoMicrofone, BotaoPrimario, BotaoSecundario, BotoesOuvir, Chip, NavInferior, tituloNota, useCronometro, VelocidadeVoz } from "@/components/ui";
 
 export function Revisar() {
   const db = useDB();
   const dia = hoje();
-  // A fila é montada uma vez ao abrir a tela.
-  const [fila] = useState<string[]>(() => filaDoDia(db.cartoes, dia).map((c) => c.id));
+  // "todas" = revisão espaçada do dia; ou o id de uma aula.
+  const [filtro, setFiltro] = useState("todas");
+  const montarFila = (f: string) => {
+    const aula = db.aulas.find((a) => a.id === f);
+    return (aula ? filaDaAula(db.cartoes, aula, dia) : filaDoDia(db.cartoes, dia)).map((c) => c.id);
+  };
+  // A fila é montada ao abrir a tela e ao trocar de aula.
+  const [fila, setFila] = useState<string[]>(() => montarFila("todas"));
   const [i, setI] = useState(0);
   const [revelado, setRevelado] = useState(false);
   // Resposta escrita ou falada do aluno, já corrigida.
   const [resposta, setResposta] = useState<{ av: Avaliacao; disse: string } | null>(null);
+  const aulasComNumero = [...db.aulas].sort(
+    (a, b) => (numeroAula(db.aulas, a) ?? 999) - (numeroAula(db.aulas, b) ?? 999) || a.data.localeCompare(b.data),
+  );
+  const aulaFiltro = db.aulas.find((a) => a.id === filtro);
+
+  function trocarFiltro(f: string) {
+    setFiltro(f);
+    setFila(montarFila(f));
+    setI(0);
+    setRevelado(false);
+    setResposta(null);
+  }
+
+  const seletor = (
+    <div className="flex flex-col gap-1.5">
+      <div className="-mx-5 flex gap-1.5 overflow-x-auto px-5 pb-0.5 [&>button]:shrink-0 [&>button]:whitespace-nowrap">
+        <Chip ativo={filtro === "todas"} onClick={() => trocarFiltro("todas")}>
+          Todas
+        </Chip>
+        {aulasComNumero.map((a) => (
+          <Chip key={a.id} ativo={filtro === a.id} onClick={() => trocarFiltro(a.id)}>
+            {rotuloAula(a, db.aulas)}
+          </Chip>
+        ))}
+      </div>
+      {aulaFiltro && <span className="text-xs text-sec">{aulaFiltro.titulo}</span>}
+    </div>
+  );
   const marcado = useRef(false);
   useCronometro(somarTempo);
 
@@ -57,17 +91,30 @@ export function Revisar() {
             <span className="text-xs text-sec">Revisão espaçada</span>
             <h1 className="font-titulo text-2xl font-bold">Revisar</h1>
           </div>
+          {seletor}
           <section className="flex flex-col gap-2 rounded-3xl bg-tinta p-6 text-white">
             <Icone nome="check" tamanho={28} />
-            <span className="font-titulo text-2xl font-bold">{total ? "Revisão do dia feita" : "Nada para revisar agora"}</span>
+            <span className="font-titulo text-2xl font-bold">
+              {aulaFiltro
+                ? total
+                  ? `Revisão da ${rotuloAula(aulaFiltro, db.aulas).split(" · ")[0]} feita`
+                  : "Esta aula não tem cartões"
+                : total
+                  ? "Revisão do dia feita"
+                  : "Nada para revisar agora"}
+            </span>
             <span className="text-sm text-sobre-navy">
               {total
                 ? `Você revisou ${total} ${total === 1 ? "cartão" : "cartões"}. Os que você errou voltam amanhã.`
-                : "Todos os cartões estão em dia. Volte amanhã."}
-              {amanha > 0 && ` Ainda há ${amanha} vencidos: abra a revisão de novo para continuar.`}
+                : aulaFiltro
+                  ? "Escolha outra aula."
+                  : "Todos os cartões estão em dia. Escolha uma aula acima para treinar mais."}
+              {!aulaFiltro && amanha > 0 && ` Ainda há ${amanha} vencidos: abra a revisão de novo para continuar.`}
             </span>
           </section>
-          {proximo && <BotaoPrimario href={proximo.href}>Próximo: {proximo.titulo}</BotaoPrimario>}
+          {aulaFiltro && total > 0 && <BotaoPrimario onClick={() => trocarFiltro(aulaFiltro.id)}>Mais uma rodada desta aula</BotaoPrimario>}
+          {proximo && !aulaFiltro && <BotaoPrimario href={proximo.href}>Próximo: {proximo.titulo}</BotaoPrimario>}
+          {aulaFiltro && <BotaoSecundario onClick={() => trocarFiltro("todas")}>Voltar para a revisão do dia</BotaoSecundario>}
         </main>
         <NavInferior ativa="revisar" />
       </div>
@@ -89,12 +136,13 @@ export function Revisar() {
             </span>
           </div>
         </div>
+        {seletor}
         <BarraProgresso valor={i} total={total} />
 
         <CartaoRevisao key={cartao.id} cartao={cartao} revelado={revelado} resposta={resposta} />
 
         {!revelado ? (
-          <ResponderRevisao key={cartao.id} cartao={cartao} aoCorrigir={aoCorrigir} aoDesistir={() => setRevelado(true)} />
+          <ResponderRevisao key={`resp-${cartao.id}`} cartao={cartao} aoCorrigir={aoCorrigir} aoDesistir={() => setRevelado(true)} />
         ) : (
           <div className="flex flex-col gap-2">
             {resposta && <span className="text-center text-xs text-sec">Sugestão pela sua resposta em destaque. Pode trocar se achar que errou ou acertou.</span>}

@@ -7,6 +7,8 @@ CONTA=8da9fa4b9b400831f74c8f9099550b7d
 KV=055744a92ef44c46baae68c68a206019
 export CLOUDFLARE_API_TOKEN="${CLOUDFLARE_API_TOKEN:-proxy-injected}"
 export CLOUDFLARE_ACCOUNT_ID=$CONTA
+# Marca desta publicação (o app recarrega sozinho quando ela muda).
+export VERSAO_APP="$(date +%s)"
 
 npx opennextjs-cloudflare build
 

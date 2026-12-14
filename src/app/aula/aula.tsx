@@ -46,7 +46,7 @@ export function AulaTela() {
   return (
     <div className="flex min-h-dvh flex-col">
       <main className="flex flex-1 flex-col gap-2.5 px-5 pb-3 pt-5">
-        <Cabecalho voltar={ehHoje ? "/" : "/aulas"} sobretitulo={aula.origem === "lls" ? rotuloAula(aula) : `Aula com ${aula.professor} · ${aula.data.slice(8, 10)}/${aula.data.slice(5, 7)}`} titulo={aula.titulo} />
+        <Cabecalho voltar={ehHoje ? "/" : "/aulas"} sobretitulo={aula.origem === "lls" ? rotuloAula(aula) : `${rotuloAula(aula, db.aulas)} · com ${aula.professor}`} titulo={aula.titulo} />
         <div className="-mt-1 flex justify-end">
           <VelocidadeVoz />
         </div>

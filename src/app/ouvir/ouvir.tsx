@@ -137,7 +137,7 @@ export function Ouvir() {
           <div className="flex gap-1.5 overflow-x-auto pb-0.5 [&>button]:shrink-0 [&>button]:whitespace-nowrap">
             {aulas.slice(0, 4).map((a) => (
               <Chip key={a.id} ativo={a.id === aula?.id} onClick={() => trocar(() => { setAulaId(a.id); setTemaN(null); })}>
-                {rotuloAula(a)}
+                {rotuloAula(a, aulas)}
               </Chip>
             ))}
           </div>
