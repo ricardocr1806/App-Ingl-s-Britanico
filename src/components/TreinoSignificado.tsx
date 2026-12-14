@@ -6,7 +6,7 @@ import type { Avaliacao, ItemFala } from "@/lib/tipos";
 import { falar, useMicrofone, type ResultadoFala } from "@/lib/voz";
 import { conferirSignificado } from "@/lib/texto";
 import { registrarTentativa, somarTempo } from "@/lib/store";
-import { BarraProgresso, BotaoIcone, BotaoMicrofone, BotaoPrimario, BotaoSecundario, BotoesOuvir, Cartao, useCronometro, VelocidadeVoz } from "./ui";
+import { BarraProgresso, BotaoIcone, BotaoMicrofone, BotaoPrimario, BotaoSecundario, BotoesOuvir, Cartao, Pronuncia, useCronometro, VelocidadeVoz } from "./ui";
 import { Icone } from "./Icone";
 
 interface Resposta {
@@ -167,6 +167,7 @@ export function TreinoSignificado({
             <Icone nome="som" tamanho={18} />
           </button>
         </div>
+        <Pronuncia texto={item.pron} />
         <span className="text-[11px] text-sec">{item.rotulo}</span>
       </Cartao>
 
@@ -226,7 +227,6 @@ export function TreinoSignificado({
           <div className="flex flex-col gap-0.5">
             <span className="text-xs text-sec">Significa</span>
             <span className="text-lg font-semibold leading-snug">{item.pt}</span>
-            {item.pron && <span className="text-xs text-sec">{item.pron}</span>}
           </div>
           <BotoesOuvir texto={item.en} />
         </Cartao>

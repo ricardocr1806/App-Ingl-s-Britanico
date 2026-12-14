@@ -7,11 +7,12 @@ import { somarTempo, useDB } from "@/lib/store";
 import { aulaMaisRecente, aulasOrdenadas, rotuloAula } from "@/lib/treino";
 import { falar, falarPt, pararFala, prepararIngles } from "@/lib/voz";
 import { Icone } from "@/components/Icone";
-import { Chip, NavInferior, useCronometro, VelocidadeVoz } from "@/components/ui";
+import { Chip, NavInferior, Pronuncia, useCronometro, VelocidadeVoz } from "@/components/ui";
 
 interface Passo {
   en: string;
   pt: string;
+  pron?: string;
   parte: string;
 }
 
@@ -23,8 +24,8 @@ function roteiro(aula: Aula, temaN: number | null): Passo[] {
   const passos: Passo[] = [];
   for (const t of aula.temas) {
     if (temaN !== null && t.n !== temaN) continue;
-    for (const v of t.vocab ?? []) passos.push({ en: v.en, pt: v.pt, parte: t.titulo });
-    for (const f of t.frases ?? []) passos.push({ en: f.en, pt: f.pt, parte: t.titulo });
+    for (const v of t.vocab ?? []) passos.push({ en: v.en, pt: v.pt, pron: v.pron, parte: t.titulo });
+    for (const f of t.frases ?? []) passos.push({ en: f.en, pt: f.pt, pron: f.pron, parte: t.titulo });
   }
   return passos;
 }
@@ -162,6 +163,7 @@ export function Ouvir() {
               <span className="font-titulo text-[28px] font-bold leading-tight" lang="en-GB">
                 {atual.en}
               </span>
+              <Pronuncia texto={atual.pron} claro />
               <span className={`text-[19px] leading-snug text-sobre-navy transition-opacity ${mostrarPt ? "opacity-100" : "opacity-0"}`}>{atual.pt}</span>
             </>
           ) : (

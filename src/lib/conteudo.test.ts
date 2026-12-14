@@ -88,3 +88,27 @@ describe("revisão por aula", () => {
     expect(fila.every((c) => ids.has(c.id))).toBe(true);
   });
 });
+
+describe("pronúncias", () => {
+  it("todas as frases e palavras das aulas do Diogo têm a forma de falar", () => {
+    const db = criarDBInicial("2026-12-14");
+    for (const a of db.aulas.filter((x) => x.origem === "diogo"))
+      for (const t of a.temas) for (const it of [...(t.vocab ?? []), ...(t.frases ?? [])]) expect(it.pron, it.en).toBeTruthy();
+    const said = db.cartoes.find((c) => c.verso_en === "said");
+    expect(said?.pron).toBe("sed");
+  });
+  it("leva a pronúncia nova para um aparelho antigo sem mexer na revisão", async () => {
+    const { sincronizarAulasFixas } = await import("./conteudo");
+    const db = criarDBInicial("2026-12-14");
+    const antigo = {
+      ...db,
+      aulas: db.aulas.map((a) => ({ ...a, temas: a.temas.map((t) => ({ ...t, frases: t.frases?.map((f) => ({ ...f, pron: undefined })) })) })),
+      cartoes: db.cartoes.map((c) => ({ ...c, pron: undefined, intervalo_dias: 9 })),
+    };
+    const novo = sincronizarAulasFixas(antigo, "2026-12-14");
+    const c = novo.cartoes.find((x) => x.verso_en === "I should have been more patient.")!;
+    expect(c.pron).toBe("ai xúdav bín mó pêixant");
+    expect(c.intervalo_dias).toBe(9);
+    expect(sincronizarAulasFixas(novo, "2026-12-14")).toBe(novo);
+  });
+});

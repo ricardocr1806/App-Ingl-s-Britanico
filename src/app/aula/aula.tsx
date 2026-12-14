@@ -97,7 +97,7 @@ function TemaConteudo({ tema }: { tema: Tema }) {
               <li key={v.en} className="flex items-center gap-2 border-t border-borda-suave py-1.5">
                 <button type="button" onClick={() => falar(v.en)} className="flex min-h-9 min-w-0 flex-1 items-baseline gap-2 text-left" aria-label={`Ouvir ${v.en}`}>
                   <span className="font-semibold" lang="en-GB">{v.en}</span>
-                  {v.pron && <span className="text-xs text-sec">/{v.pron}/</span>}
+                  {v.pron && <span className="text-[13px] font-semibold text-acento">{v.pron}</span>}
                 </button>
                 <span className="text-right text-[13px] text-sec">{v.pt}</span>
               </li>

@@ -188,14 +188,24 @@ export function Chip({ ativo, children, onClick, feito }: { ativo?: boolean; chi
 // --- Frase ------------------------------------------------------------------------
 
 /** Frase-alvo: inglês em cima, português embaixo, pronúncia abaixo. */
+/** Como se fala (escrito do jeito que o Diogo ensina: como um brasileiro leria). */
+export function Pronuncia({ texto, claro = false, className = "" }: { texto?: string; claro?: boolean; className?: string }) {
+  if (!texto) return null;
+  return (
+    <span className={`text-sm ${claro ? "text-sobre-navy" : "text-sec"} ${className}`}>
+      Fala-se: <span className={`font-semibold ${claro ? "text-white" : "text-acento"}`}>{texto}</span>
+    </span>
+  );
+}
+
 export function FraseAlvo({ en, pt, pron, grande = false }: { en: string; pt: string; pron?: string; grande?: boolean }) {
   return (
     <div className="flex flex-col gap-1">
       <span className={`${grande ? "text-lg" : "text-[17px]"} font-semibold leading-snug`} lang="en-GB">
         {en}
       </span>
+      {pron && <Pronuncia texto={pron} />}
       <span className="text-sm text-sec">{pt}</span>
-      {pron && <span className="text-xs text-sec">{pron}</span>}
     </div>
   );
 }

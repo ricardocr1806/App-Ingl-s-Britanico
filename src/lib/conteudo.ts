@@ -68,18 +68,50 @@ export function aulasIniciais(): Aula[] {
 }
 
 /**
- * Coloca no banco do aparelho as aulas fixas que ainda não estão lá (com os cartões),
- * sem mexer no progresso. Devolve o mesmo objeto quando não há nada novo.
+ * Coloca no banco do aparelho as aulas fixas que ainda não estão lá (com os cartões)
+ * e atualiza o conteúdo das que já estão (traduções, pronúncias, exemplos), sem mexer
+ * no progresso nem na revisão espaçada. Devolve o mesmo objeto quando não há nada novo.
  */
 export function sincronizarAulasFixas(db: DB, dia: string): DB {
   const ids = new Set(db.aulas.map((a) => a.id));
   let atual = db;
-  for (const aula of aulasIniciais()) {
+  const fixas = aulasIniciais();
+  for (const aula of fixas) {
     if (ids.has(aula.id)) continue;
     const comAula = { ...atual, aulas: [...atual.aulas, aula] };
     atual = { ...comAula, cartoes: [...comAula.cartoes, ...adicionarCartoesDaAula(comAula, aula, dia)] };
   }
-  return atual;
+
+  // Conteúdo atualizado das aulas que já estavam no aparelho.
+  const porId = new Map(fixas.map((a) => [a.id, a]));
+  let mudouAula = false;
+  const aulas = atual.aulas.map((a) => {
+    const f = porId.get(a.id);
+    if (!f || JSON.stringify(f.temas) === JSON.stringify(a.temas) && f.titulo === a.titulo) return a;
+    mudouAula = true;
+    return { ...a, titulo: f.titulo, temas: f.temas };
+  });
+
+  // Cartões: só o texto (pronúncia, tradução, exemplo); intervalos e acertos ficam.
+  const textos = new Map<string, NovoCartao>();
+  for (const a of fixas) for (const n of cartoesDaAula(a)) if (!textos.has(idCartao(n.verso_en))) textos.set(idCartao(n.verso_en), n);
+  let mudouCartao = false;
+  const cartoes = atual.cartoes.map((c) => {
+    const n = textos.get(c.id);
+    if (!n) return c;
+    const doConteudo = c.origem === "aula" || c.origem === "lls";
+    const novo = {
+      ...c,
+      pron: n.pron ?? c.pron,
+      ...(doConteudo ? { frente_pt: n.frente_pt, exemplo_en: n.exemplo_en ?? c.exemplo_en, exemplo_pt: n.exemplo_pt ?? c.exemplo_pt } : {}),
+    };
+    if (novo.pron === c.pron && novo.frente_pt === c.frente_pt && novo.exemplo_en === c.exemplo_en && novo.exemplo_pt === c.exemplo_pt) return c;
+    mudouCartao = true;
+    return novo;
+  });
+
+  if (!mudouAula && !mudouCartao) return atual;
+  return { ...atual, ...(mudouAula ? { aulas } : {}), ...(mudouCartao ? { cartoes } : {}) };
 }
 
 // --- Cartões ----------------------------------------------------------------

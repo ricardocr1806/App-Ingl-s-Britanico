@@ -7,19 +7,22 @@
   {
    "n": 1,
    "titulo": "Primeira vez, conhecer e resolver",
-   "insight": "The first time I met him = a primeira vez que eu o conheci (sem \"when\"). met = passado de meet (encontrar/conhecer). said (séd) e asked (áskt) são os passados de say e ask. Let's crack on = vamos tocar o terror / mãos à obra; get it sorted = resolver tudo (sorted = resolvido, pronto).",
+   "insight": "The first time I met him = a primeira vez que eu o conheci (sem \"when\"). met = passado de meet (encontrar/conhecer). said (sed) e asked (askt) são os passados de say e ask. Let's crack on = vamos tocar o terror / mãos à obra; get it sorted = resolver tudo (sorted = resolvido, pronto).",
    "vocab": [
     {
      "en": "the first time",
-     "pt": "a primeira vez"
+     "pt": "a primeira vez",
+     "pron": "dhe fâst táim"
     },
     {
      "en": "when",
-     "pt": "quando"
+     "pt": "quando",
+     "pron": "uén"
     },
     {
      "en": "meet",
-     "pt": "encontrar, conhecer"
+     "pt": "encontrar, conhecer",
+     "pron": "mít"
     },
     {
      "en": "met",
@@ -28,21 +31,23 @@
     },
     {
      "en": "say",
-     "pt": "dizer"
+     "pt": "dizer",
+     "pron": "sêi"
     },
     {
      "en": "said",
      "pt": "disse",
-     "pron": "séd"
+     "pron": "sed"
     },
     {
      "en": "ask",
-     "pt": "perguntar"
+     "pt": "perguntar",
+     "pron": "ásk"
     },
     {
      "en": "asked",
      "pt": "perguntei",
-     "pron": "áskt"
+     "pron": "askt"
     },
     {
      "en": "Let's crack on.",
@@ -51,24 +56,28 @@
     },
     {
      "en": "get it sorted",
-     "pt": "resolver tudo"
+     "pt": "resolver tudo",
+     "pron": "guét it sortid"
     },
     {
      "en": "sorted",
      "pt": "resolvido, pronto",
-     "pron": "sórtid"
+     "pron": "sortid"
     },
     {
      "en": "drive",
-     "pt": "levar (de carro), dirigir"
+     "pt": "levar (de carro), dirigir",
+     "pron": "dráiv"
     },
     {
      "en": "like",
-     "pt": "tipo (em explicações e comparações)"
+     "pt": "tipo (em explicações e comparações)",
+     "pron": "láik"
     },
     {
      "en": "how",
-     "pt": "como"
+     "pt": "como",
+     "pron": "ráu"
     },
     {
      "en": "I found out",
@@ -77,30 +86,35 @@
     },
     {
      "en": "this morning",
-     "pt": "essa manhã, hoje de manhã"
+     "pt": "essa manhã, hoje de manhã",
+     "pron": "dhis mónin"
     }
    ],
    "frases": [
     {
      "en": "The first time I met him, he said…",
-     "pt": "A primeira vez que eu o conheci, ele disse…"
+     "pt": "A primeira vez que eu o conheci, ele disse…",
+     "pron": "dhe fâst táim ai mét rim, rí sed"
     },
     {
      "en": "I asked him.",
-     "pt": "Eu perguntei a ele."
+     "pt": "Eu perguntei a ele.",
+     "pron": "ai askt rim"
     },
     {
      "en": "I need to crack on and get it sorted.",
      "pt": "Eu preciso tocar o terror e resolver tudo.",
-     "pron": "ai níd tu krák ón énd guét it sórtid"
+     "pron": "ai níd tu krák ón énd guét it sortid"
     },
     {
      "en": "Can you drive me home?",
-     "pt": "Você pode me levar para casa?"
+     "pt": "Você pode me levar para casa?",
+     "pron": "kén iú dráiv mí rôum?"
     },
     {
      "en": "Like, I found out this morning.",
-     "pt": "Tipo, eu fiquei sabendo hoje de manhã."
+     "pt": "Tipo, eu fiquei sabendo hoje de manhã.",
+     "pron": "láik, ai fáund áut dhis mónin"
     }
    ],
    "completar": {
@@ -140,141 +154,175 @@
    "vocab": [
     {
      "en": "be",
-     "pt": "ser / estar"
+     "pt": "ser / estar",
+     "pron": "bí"
     },
     {
      "en": "have",
-     "pt": "ter"
+     "pt": "ter",
+     "pron": "rév"
     },
     {
      "en": "do",
-     "pt": "fazer"
+     "pt": "fazer",
+     "pron": "dú"
     },
     {
      "en": "go",
-     "pt": "ir"
+     "pt": "ir",
+     "pron": "gôu"
     },
     {
      "en": "come",
-     "pt": "vir"
+     "pt": "vir",
+     "pron": "kâm"
     },
     {
      "en": "speak",
-     "pt": "falar"
+     "pt": "falar",
+     "pron": "spík"
     },
     {
      "en": "say",
-     "pt": "dizer"
+     "pt": "dizer",
+     "pron": "sêi"
     },
     {
      "en": "ask",
-     "pt": "perguntar"
+     "pt": "perguntar",
+     "pron": "ásk"
     },
     {
      "en": "answer",
-     "pt": "responder"
+     "pt": "responder",
+     "pron": "ánsa"
     },
     {
      "en": "feel",
-     "pt": "sentir"
+     "pt": "sentir",
+     "pron": "fíl"
     },
     {
      "en": "know",
-     "pt": "saber"
+     "pt": "saber",
+     "pron": "nôu"
     },
     {
      "en": "see",
-     "pt": "ver"
+     "pt": "ver",
+     "pron": "sí"
     },
     {
      "en": "hear",
-     "pt": "ouvir"
+     "pt": "ouvir",
+     "pron": "ría"
     },
     {
      "en": "understand",
-     "pt": "entender"
+     "pt": "entender",
+     "pron": "ândasténd"
     },
     {
      "en": "think",
-     "pt": "pensar"
+     "pt": "pensar",
+     "pron": "think"
     },
     {
      "en": "manage to",
-     "pt": "conseguir"
+     "pt": "conseguir",
+     "pron": "ménidj tu"
     },
     {
      "en": "try",
-     "pt": "tentar"
+     "pt": "tentar",
+     "pron": "trái"
     },
     {
      "en": "give",
-     "pt": "dar"
+     "pt": "dar",
+     "pron": "guív"
     },
     {
      "en": "take",
-     "pt": "pegar"
+     "pt": "pegar",
+     "pron": "têik"
     },
     {
      "en": "leave",
-     "pt": "deixar"
+     "pt": "deixar",
+     "pron": "lív"
     },
     {
      "en": "arrive",
-     "pt": "chegar"
+     "pt": "chegar",
+     "pron": "aráiv"
     },
     {
      "en": "go out",
-     "pt": "sair"
+     "pt": "sair",
+     "pron": "gôu áut"
     },
     {
      "en": "forget",
-     "pt": "esquecer"
+     "pt": "esquecer",
+     "pron": "faguét"
     },
     {
      "en": "call",
-     "pt": "ligar"
+     "pt": "ligar",
+     "pron": "kól"
     },
     {
      "en": "buy",
-     "pt": "comprar"
+     "pt": "comprar",
+     "pron": "bái"
     },
     {
      "en": "pay",
-     "pt": "pagar"
+     "pt": "pagar",
+     "pron": "pêi"
     },
     {
      "en": "ask for",
-     "pt": "pedir"
+     "pt": "pedir",
+     "pron": "ásk fór"
     },
     {
      "en": "help",
-     "pt": "ajudar"
+     "pt": "ajudar",
+     "pron": "rélp"
     },
     {
      "en": "work",
-     "pt": "trabalhar"
+     "pt": "trabalhar",
+     "pron": "uâk"
     }
    ],
    "frases": [
     {
      "en": "I will say it tomorrow.",
-     "pt": "Eu vou dizer isso amanhã."
+     "pt": "Eu vou dizer isso amanhã.",
+     "pron": "ai uíl sêi it tumórou"
     },
     {
      "en": "I could go.",
-     "pt": "Eu poderia ir."
+     "pt": "Eu poderia ir.",
+     "pron": "ai kúd gôu"
     },
     {
      "en": "I should go.",
-     "pt": "Eu deveria ir."
+     "pt": "Eu deveria ir.",
+     "pron": "ai xúd gôu"
     },
     {
      "en": "I went.",
-     "pt": "Eu fui."
+     "pt": "Eu fui.",
+     "pron": "ai uént"
     },
     {
      "en": "I have to tell her.",
-     "pt": "Eu tenho que contar para ela."
+     "pt": "Eu tenho que contar para ela.",
+     "pron": "ai rév tu tél râ"
     }
    ],
    "pratica": [
@@ -293,7 +341,8 @@
     },
     {
      "en": "have had",
-     "pt": "ter tido"
+     "pt": "ter tido",
+     "pron": "rév réd"
     },
     {
      "en": "have done",
@@ -318,12 +367,12 @@
     {
      "en": "have said",
      "pt": "ter dito",
-     "pron": "rév séd"
+     "pron": "rév sed"
     },
     {
      "en": "have asked",
      "pt": "ter perguntado",
-     "pron": "rév áskt"
+     "pron": "rév askt"
     },
     {
      "en": "have answered",
@@ -332,7 +381,8 @@
     },
     {
      "en": "have felt",
-     "pt": "ter sentido"
+     "pt": "ter sentido",
+     "pron": "rév félt"
     },
     {
      "en": "have known",
@@ -342,16 +392,17 @@
     {
      "en": "have seen",
      "pt": "ter visto",
-     "pron": "rév sín"
+     "pron": "rév sin"
     },
     {
      "en": "have heard",
      "pt": "ter ouvido",
-     "pron": "rév hârd"
+     "pron": "rév râd"
     },
     {
      "en": "have understood",
-     "pt": "ter entendido"
+     "pt": "ter entendido",
+     "pron": "rév ândastúd"
     },
     {
      "en": "have thought",
@@ -360,39 +411,48 @@
     },
     {
      "en": "have managed",
-     "pt": "ter conseguido"
+     "pt": "ter conseguido",
+     "pron": "rév ménidjd"
     },
     {
      "en": "have tried",
-     "pt": "ter tentado"
+     "pt": "ter tentado",
+     "pron": "rév tráid"
     },
     {
      "en": "have given",
-     "pt": "ter dado"
+     "pt": "ter dado",
+     "pron": "rév guívan"
     },
     {
      "en": "have taken",
-     "pt": "ter pegado"
+     "pt": "ter pegado",
+     "pron": "rév têikan"
     },
     {
      "en": "have left",
-     "pt": "ter deixado"
+     "pt": "ter deixado",
+     "pron": "rév léft"
     },
     {
      "en": "have arrived",
-     "pt": "ter chegado"
+     "pt": "ter chegado",
+     "pron": "rév aráivd"
     },
     {
      "en": "have gone out",
-     "pt": "ter saído"
+     "pt": "ter saído",
+     "pron": "rév gón áut"
     },
     {
      "en": "have forgotten",
-     "pt": "ter esquecido"
+     "pt": "ter esquecido",
+     "pron": "rév fagótan"
     },
     {
      "en": "have called",
-     "pt": "ter ligado"
+     "pt": "ter ligado",
+     "pron": "rév kóld"
     },
     {
      "en": "have bought",
@@ -406,73 +466,90 @@
     },
     {
      "en": "have asked for",
-     "pt": "ter pedido"
+     "pt": "ter pedido",
+     "pron": "rév askt fór"
     },
     {
      "en": "have helped",
-     "pt": "ter ajudado"
+     "pt": "ter ajudado",
+     "pron": "rév rélpt"
     },
     {
      "en": "have worked",
-     "pt": "ter trabalhado"
+     "pt": "ter trabalhado",
+     "pron": "rév uâkt"
     },
     {
      "en": "have told",
-     "pt": "ter contado"
+     "pt": "ter contado",
+     "pron": "rév tôuld"
     },
     {
      "en": "tell",
-     "pt": "contar"
+     "pt": "contar",
+     "pron": "tél"
     }
    ],
    "frases": [
     {
      "en": "I have been very tired.",
-     "pt": "Eu tenho estado muito cansado."
+     "pt": "Eu tenho estado muito cansado.",
+     "pron": "ai rév bín véri táiad"
     },
     {
      "en": "Have you seen my keys?",
-     "pt": "Você viu as minhas chaves?"
+     "pt": "Você viu as minhas chaves?",
+     "pron": "rév iú sin mai kíz?"
     },
     {
      "en": "I should have done it yesterday.",
-     "pt": "Eu deveria ter feito isso ontem."
+     "pt": "Eu deveria ter feito isso ontem.",
+     "pron": "ai xúdav dân it iéstadei"
     },
     {
      "en": "Carlos might have done it.",
-     "pt": "Talvez o Carlos tenha feito isso."
+     "pt": "Talvez o Carlos tenha feito isso.",
+     "pron": "kárlos maitav dân it"
     },
     {
      "en": "I could have gone with you.",
-     "pt": "Eu poderia ter ido com você."
+     "pt": "Eu poderia ter ido com você.",
+     "pron": "ai kúdav gón uidh iú"
     },
     {
      "en": "You shouldn't have come now.",
-     "pt": "Você não deveria ter vindo agora."
+     "pt": "Você não deveria ter vindo agora.",
+     "pron": "iú xúdntav kâm náu"
     },
     {
      "en": "You should have called before.",
-     "pt": "Você deveria ter ligado antes."
+     "pt": "Você deveria ter ligado antes.",
+     "pron": "iú xúdav kóld bifór"
     },
     {
      "en": "I should have said that.",
-     "pt": "Eu deveria ter dito isso."
+     "pt": "Eu deveria ter dito isso.",
+     "pron": "ai xúdav sed dhét"
     },
     {
      "en": "I would have said the same thing.",
-     "pt": "Eu teria dito a mesma coisa."
+     "pt": "Eu teria dito a mesma coisa.",
+     "pron": "ai uúdav sed dhe sêim thin"
     },
     {
      "en": "You should have seen it before.",
-     "pt": "Você deveria ter visto isso antes."
+     "pt": "Você deveria ter visto isso antes.",
+     "pron": "iú xúdav sin it bifór"
     },
     {
      "en": "Laura might not have seen the message.",
-     "pt": "Talvez a Laura não tenha visto a mensagem."
+     "pt": "Talvez a Laura não tenha visto a mensagem.",
+     "pron": "lóra mait nót av sin dhe mésidj"
     },
     {
      "en": "I should have told her earlier.",
-     "pt": "Eu deveria ter contado para ela mais cedo."
+     "pt": "Eu deveria ter contado para ela mais cedo.",
+     "pron": "ai xúdav tôuld râ âlia"
     }
    ],
    "completar": {
@@ -522,123 +599,153 @@
    "frases": [
     {
      "en": "I should have been more patient.",
-     "pt": "Eu deveria ter sido mais paciente."
+     "pt": "Eu deveria ter sido mais paciente.",
+     "pron": "ai xúdav bín mó pêixant"
     },
     {
      "en": "He could have been more polite.",
-     "pt": "Ele poderia ter sido mais educado."
+     "pt": "Ele poderia ter sido mais educado.",
+     "pron": "rí kúdav bín mó poláit"
     },
     {
      "en": "It must have been difficult for you.",
-     "pt": "Deve ter sido difícil para você."
+     "pt": "Deve ter sido difícil para você.",
+     "pron": "it mâstav bín dífikalt fór iú"
     },
     {
      "en": "I should have been there.",
-     "pt": "Eu deveria ter estado lá."
+     "pt": "Eu deveria ter estado lá.",
+     "pron": "ai xúdav bín dhéa"
     },
     {
      "en": "She might have been busy.",
-     "pt": "Talvez ela tenha estado ocupada."
+     "pt": "Talvez ela tenha estado ocupada.",
+     "pron": "xí maitav bín bízi"
     },
     {
      "en": "He must have been very tired.",
-     "pt": "Ele deve ter estado muito cansado."
+     "pt": "Ele deve ter estado muito cansado.",
+     "pron": "rí mâstav bín véri táiad"
     },
     {
      "en": "I should have had more patience.",
-     "pt": "Eu deveria ter tido mais paciência."
+     "pt": "Eu deveria ter tido mais paciência.",
+     "pron": "ai xúdav réd mó pêixans"
     },
     {
      "en": "We could have had more time.",
-     "pt": "Poderíamos ter tido mais tempo."
+     "pt": "Poderíamos ter tido mais tempo.",
+     "pron": "uí kúdav réd mó táim"
     },
     {
      "en": "He must have had a hard day.",
-     "pt": "Ele deve ter tido um dia difícil."
+     "pt": "Ele deve ter tido um dia difícil.",
+     "pron": "rí mâstav réd a rád dêi"
     },
     {
      "en": "I should have done it yesterday.",
-     "pt": "Eu deveria ter feito isso ontem."
+     "pt": "Eu deveria ter feito isso ontem.",
+     "pron": "ai xúdav dân it iéstadei"
     },
     {
      "en": "I wouldn't have done that.",
-     "pt": "Eu não teria feito isso."
+     "pt": "Eu não teria feito isso.",
+     "pron": "ai uúdntav dân dhét"
     },
     {
      "en": "Carlos might have done it.",
-     "pt": "Talvez o Carlos tenha feito isso."
+     "pt": "Talvez o Carlos tenha feito isso.",
+     "pron": "kárlos maitav dân it"
     },
     {
      "en": "I should have gone to the gym.",
-     "pt": "Eu deveria ter ido à academia."
+     "pt": "Eu deveria ter ido à academia.",
+     "pron": "ai xúdav gón tu dhe djím"
     },
     {
      "en": "I would have gone with you.",
-     "pt": "Eu teria ido com você."
+     "pt": "Eu teria ido com você.",
+     "pron": "ai uúdav gón uidh iú"
     },
     {
      "en": "Carol must have gone home.",
-     "pt": "A Carol deve ter ido para casa."
+     "pt": "A Carol deve ter ido para casa.",
+     "pron": "kérol mâstav gón rôum"
     },
     {
      "en": "You should have come earlier.",
-     "pt": "Você deveria ter vindo mais cedo."
+     "pt": "Você deveria ter vindo mais cedo.",
+     "pron": "iú xúdav kâm âlia"
     },
     {
      "en": "I could have come yesterday.",
-     "pt": "Eu poderia ter vindo ontem."
+     "pt": "Eu poderia ter vindo ontem.",
+     "pron": "ai kúdav kâm iéstadei"
     },
     {
      "en": "He might have come on his own.",
-     "pt": "Talvez ele tenha vindo sozinho."
+     "pt": "Talvez ele tenha vindo sozinho.",
+     "pron": "rí maitav kâm ón riz ôun"
     },
     {
      "en": "I should have spoken to Laura.",
-     "pt": "Eu deveria ter falado com a Laura."
+     "pt": "Eu deveria ter falado com a Laura.",
+     "pron": "ai xúdav spôukan tu lóra"
     },
     {
      "en": "You could have spoken to me first.",
-     "pt": "Você poderia ter falado comigo primeiro."
+     "pt": "Você poderia ter falado comigo primeiro.",
+     "pron": "iú kúdav spôukan tu mí fâst"
     },
     {
      "en": "Carlos must have spoken to the client.",
-     "pt": "O Carlos deve ter falado com o cliente."
+     "pt": "O Carlos deve ter falado com o cliente.",
+     "pron": "kárlos mâstav spôukan tu dhe kláiant"
     },
     {
      "en": "I shouldn't have said that.",
-     "pt": "Eu não deveria ter dito isso."
+     "pt": "Eu não deveria ter dito isso.",
+     "pron": "ai xúdntav sed dhét"
     },
     {
      "en": "I would have said the same thing.",
-     "pt": "Eu teria dito a mesma coisa."
+     "pt": "Eu teria dito a mesma coisa.",
+     "pron": "ai uúdav sed dhe sêim thin"
     },
     {
      "en": "She can't have said that.",
-     "pt": "Ela não pode ter dito isso."
+     "pt": "Ela não pode ter dito isso.",
+     "pron": "xí kántav sed dhét"
     },
     {
      "en": "I should have asked before.",
-     "pt": "Eu deveria ter perguntado antes."
+     "pt": "Eu deveria ter perguntado antes.",
+     "pron": "ai xúdav askt bifór"
     },
     {
      "en": "You could have asked Carol.",
-     "pt": "Você poderia ter perguntado à Carol."
+     "pt": "Você poderia ter perguntado à Carol.",
+     "pron": "iú kúdav askt kérol"
     },
     {
      "en": "He might not have asked.",
-     "pt": "Talvez ele não tenha perguntado."
+     "pt": "Talvez ele não tenha perguntado.",
+     "pron": "rí mait nót av askt"
     },
     {
      "en": "I should have answered the question.",
-     "pt": "Eu deveria ter respondido à pergunta."
+     "pt": "Eu deveria ter respondido à pergunta.",
+     "pron": "ai xúdav ánsâd dhe kuéstchan"
     },
     {
      "en": "You could have answered earlier.",
-     "pt": "Você poderia ter respondido antes."
+     "pt": "Você poderia ter respondido antes.",
+     "pron": "iú kúdav ánsâd âlia"
     },
     {
      "en": "She might have answered the wrong question.",
-     "pt": "Talvez ela tenha respondido à pergunta errada."
+     "pt": "Talvez ela tenha respondido à pergunta errada.",
+     "pron": "xí maitav ánsâd dhe róng kuéstchan"
     }
    ],
    "pratica": [
@@ -652,123 +759,153 @@
    "frases": [
     {
      "en": "You must have felt scared.",
-     "pt": "Você deve ter sentido medo."
+     "pt": "Você deve ter sentido medo.",
+     "pron": "iú mâstav félt skéd"
     },
     {
      "en": "She might have felt the same way.",
-     "pt": "Talvez ela tenha sentido a mesma coisa."
+     "pt": "Talvez ela tenha sentido a mesma coisa.",
+     "pron": "xí maitav félt dhe sêim uêi"
     },
     {
      "en": "I would have felt better at home.",
-     "pt": "Eu teria me sentido melhor em casa."
+     "pt": "Eu teria me sentido melhor em casa.",
+     "pron": "ai uúdav félt béta ét rôum"
     },
     {
      "en": "I should have known that.",
-     "pt": "Eu deveria ter sabido disso."
+     "pt": "Eu deveria ter sabido disso.",
+     "pron": "ai xúdav nôun dhét"
     },
     {
      "en": "I couldn't have known that.",
-     "pt": "Eu não teria como saber disso."
+     "pt": "Eu não teria como saber disso.",
+     "pron": "ai kúdntav nôun dhét"
     },
     {
      "en": "He must have known the truth.",
-     "pt": "Ele deve ter sabido a verdade."
+     "pt": "Ele deve ter sabido a verdade.",
+     "pron": "rí mâstav nôun dhe trúth"
     },
     {
      "en": "You should have seen his reaction.",
-     "pt": "Você deveria ter visto a reação dele."
+     "pt": "Você deveria ter visto a reação dele.",
+     "pron": "iú xúdav sin riz riékxan"
     },
     {
      "en": "Laura might have seen the message.",
-     "pt": "Talvez a Laura tenha visto a mensagem."
+     "pt": "Talvez a Laura tenha visto a mensagem.",
+     "pron": "lóra maitav sin dhe mésidj"
     },
     {
      "en": "He can't have seen that.",
-     "pt": "Ele não pode ter visto isso."
+     "pt": "Ele não pode ter visto isso.",
+     "pron": "rí kántav sin dhét"
     },
     {
      "en": "I must have misheard.",
-     "pt": "Eu devo ter ouvido errado."
+     "pt": "Eu devo ter ouvido errado.",
+     "pron": "ai mâstav misrâd"
     },
     {
      "en": "He might not have heard you.",
-     "pt": "Talvez ele não tenha ouvido você."
+     "pt": "Talvez ele não tenha ouvido você.",
+     "pron": "rí mait nót av râd iú"
     },
     {
      "en": "You should have heard what he said.",
-     "pt": "Você deveria ter ouvido o que ele disse."
+     "pt": "Você deveria ter ouvido o que ele disse.",
+     "pron": "iú xúdav râd uót rí sed"
     },
     {
      "en": "I must have misunderstood.",
-     "pt": "Eu devo ter entendido errado."
+     "pt": "Eu devo ter entendido errado.",
+     "pron": "ai mâstav misândastúd"
     },
     {
      "en": "She might not have understood the question.",
-     "pt": "Talvez ela não tenha entendido a pergunta."
+     "pt": "Talvez ela não tenha entendido a pergunta.",
+     "pron": "xí mait nót av ândastúd dhe kuéstchan"
     },
     {
      "en": "You should have understood what I meant.",
-     "pt": "Você deveria ter entendido o que eu quis dizer."
+     "pt": "Você deveria ter entendido o que eu quis dizer.",
+     "pron": "iú xúdav ândastúd uót ai mént"
     },
     {
      "en": "I should have thought of that earlier.",
-     "pt": "Eu deveria ter pensado nisso antes."
+     "pt": "Eu deveria ter pensado nisso antes.",
+     "pron": "ai xúdav thót óv dhét âlia"
     },
     {
      "en": "I would never have thought of that.",
-     "pt": "Eu nunca teria pensado nisso."
+     "pt": "Eu nunca teria pensado nisso.",
+     "pron": "ai uúd néva rév thót óv dhét"
     },
     {
      "en": "He might have thought the same thing.",
-     "pt": "Talvez ele tenha pensado a mesma coisa."
+     "pt": "Talvez ele tenha pensado a mesma coisa.",
+     "pron": "rí maitav thót dhe sêim thin"
     },
     {
      "en": "I could have managed to finish the job.",
-     "pt": "Eu poderia ter conseguido terminar o trabalho."
+     "pt": "Eu poderia ter conseguido terminar o trabalho.",
+     "pron": "ai kúdav ménidjd tu fínix dhe djób"
     },
     {
      "en": "He must have managed to sort out the problem.",
-     "pt": "Ele deve ter conseguido resolver o problema."
+     "pt": "Ele deve ter conseguido resolver o problema.",
+     "pron": "rí mâstav ménidjd tu sórt áut dhe próblam"
     },
     {
      "en": "She might not have managed to speak to the client.",
-     "pt": "Talvez ela não tenha conseguido falar com o cliente."
+     "pt": "Talvez ela não tenha conseguido falar com o cliente.",
+     "pron": "xí mait nót av ménidjd tu spík tu dhe kláiant"
     },
     {
      "en": "I should have tried again.",
-     "pt": "Eu deveria ter tentado novamente."
+     "pt": "Eu deveria ter tentado novamente.",
+     "pron": "ai xúdav tráid aguén"
     },
     {
      "en": "You could have tried to speak in English.",
-     "pt": "Você poderia ter tentado falar em inglês."
+     "pt": "Você poderia ter tentado falar em inglês.",
+     "pron": "iú kúdav tráid tu spík in ínglix"
     },
     {
      "en": "He must have tried to call me.",
-     "pt": "Ele deve ter tentado ligar para mim."
+     "pt": "Ele deve ter tentado ligar para mim.",
+     "pron": "rí mâstav tráid tu kól mí"
     },
     {
      "en": "I should have given it more attention.",
-     "pt": "Eu deveria ter dado mais atenção a isso."
+     "pt": "Eu deveria ter dado mais atenção a isso.",
+     "pron": "ai xúdav guívan it mó aténxan"
     },
     {
      "en": "I would have given him another chance.",
-     "pt": "Eu teria dado outra oportunidade a ele."
+     "pt": "Eu teria dado outra oportunidade a ele.",
+     "pron": "ai uúdav guívan rim anâdha tchâns"
     },
     {
      "en": "She might have given the wrong address.",
-     "pt": "Talvez ela tenha dado o endereço errado."
+     "pt": "Talvez ela tenha dado o endereço errado.",
+     "pron": "xí maitav guívan dhe róng adrés"
     },
     {
      "en": "I should have taken a taxi.",
-     "pt": "Eu deveria ter pegado um táxi."
+     "pt": "Eu deveria ter pegado um táxi.",
+     "pron": "ai xúdav têikan a tékssi"
     },
     {
      "en": "You could have caught the next train.",
-     "pt": "Você poderia ter pegado o próximo trem."
+     "pt": "Você poderia ter pegado o próximo trem.",
+     "pron": "iú kúdav kót dhe nékst trêin"
     },
     {
      "en": "He must have taken the wrong key.",
-     "pt": "Ele deve ter pegado a chave errada."
+     "pt": "Ele deve ter pegado a chave errada.",
+     "pron": "rí mâstav têikan dhe róng kí"
     }
    ],
    "pratica": [
@@ -782,123 +919,153 @@
    "frases": [
     {
      "en": "I must have left my phone at home.",
-     "pt": "Eu devo ter deixado meu telefone em casa."
+     "pt": "Eu devo ter deixado meu telefone em casa.",
+     "pron": "ai mâstav léft mai fôun ét rôum"
     },
     {
      "en": "You shouldn't have left the door open.",
-     "pt": "Você não deveria ter deixado a porta aberta."
+     "pt": "Você não deveria ter deixado a porta aberta.",
+     "pron": "iú xúdntav léft dhe dó ôupan"
     },
     {
      "en": "She might have left the keys in the car.",
-     "pt": "Talvez ela tenha deixado as chaves no carro."
+     "pt": "Talvez ela tenha deixado as chaves no carro.",
+     "pron": "xí maitav léft dhe kíz in dhe ká"
     },
     {
      "en": "I should have arrived earlier.",
-     "pt": "Eu deveria ter chegado mais cedo."
+     "pt": "Eu deveria ter chegado mais cedo.",
+     "pron": "ai xúdav aráivd âlia"
     },
     {
      "en": "Beto must have arrived by now.",
-     "pt": "O Beto já deve ter chegado."
+     "pt": "O Beto já deve ter chegado.",
+     "pron": "béto mâstav aráivd bái náu"
     },
     {
      "en": "They might not have arrived yet.",
-     "pt": "Talvez eles ainda não tenham chegado."
+     "pt": "Talvez eles ainda não tenham chegado.",
+     "pron": "dhêi mait nót av aráivd iét"
     },
     {
      "en": "I shouldn't have gone out last night.",
-     "pt": "Eu não deveria ter saído ontem à noite."
+     "pt": "Eu não deveria ter saído ontem à noite.",
+     "pron": "ai xúdntav gón áut lást náit"
     },
     {
      "en": "Carol must have gone out.",
-     "pt": "A Carol deve ter saído."
+     "pt": "A Carol deve ter saído.",
+     "pron": "kérol mâstav gón áut"
     },
     {
      "en": "You could have left earlier.",
-     "pt": "Você poderia ter saído mais cedo."
+     "pt": "Você poderia ter saído mais cedo.",
+     "pron": "iú kúdav léft âlia"
     },
     {
      "en": "I must have forgotten.",
-     "pt": "Eu devo ter esquecido."
+     "pt": "Eu devo ter esquecido.",
+     "pron": "ai mâstav fagótan"
     },
     {
      "en": "Carlos might have forgotten about the meeting.",
-     "pt": "Talvez o Carlos tenha esquecido a reunião."
+     "pt": "Talvez o Carlos tenha esquecido a reunião.",
+     "pron": "kárlos maitav fagótan abáut dhe mítin"
     },
     {
      "en": "She can't have forgotten my birthday.",
-     "pt": "Ela não pode ter esquecido meu aniversário."
+     "pt": "Ela não pode ter esquecido meu aniversário.",
+     "pron": "xí kántav fagótan mai bâthdei"
     },
     {
      "en": "I should have called you.",
-     "pt": "Eu deveria ter ligado para você."
+     "pt": "Eu deveria ter ligado para você.",
+     "pron": "ai xúdav kóld iú"
     },
     {
      "en": "You could have called me.",
-     "pt": "Você poderia ter ligado para mim."
+     "pt": "Você poderia ter ligado para mim.",
+     "pron": "iú kúdav kóld mí"
     },
     {
      "en": "I would have called Vanusa.",
-     "pt": "Eu teria ligado para a Vanusa."
+     "pt": "Eu teria ligado para a Vanusa.",
+     "pron": "ai uúdav kóld vanúza"
     },
     {
      "en": "I shouldn't have bought that.",
-     "pt": "Eu não deveria ter comprado isso."
+     "pt": "Eu não deveria ter comprado isso.",
+     "pron": "ai xúdntav bót dhét"
     },
     {
      "en": "I would have bought the cheapest one.",
-     "pt": "Eu teria comprado o mais barato."
+     "pt": "Eu teria comprado o mais barato.",
+     "pron": "ai uúdav bót dhe tchípist uân"
     },
     {
      "en": "She might have bought it online.",
-     "pt": "Talvez ela tenha comprado pela internet."
+     "pt": "Talvez ela tenha comprado pela internet.",
+     "pron": "xí maitav bót it ónláin"
     },
     {
      "en": "I should have paid earlier.",
-     "pt": "Eu deveria ter pagado antes."
+     "pt": "Eu deveria ter pagado antes.",
+     "pron": "ai xúdav pêid âlia"
     },
     {
      "en": "He must have paid in cash.",
-     "pt": "Ele deve ter pagado em dinheiro."
+     "pt": "Ele deve ter pagado em dinheiro.",
+     "pron": "rí mâstav pêid in kéx"
     },
     {
      "en": "I wouldn't have paid that much.",
-     "pt": "Eu não teria pagado tanto."
+     "pt": "Eu não teria pagado tanto.",
+     "pron": "ai uúdntav pêid dhét mâtch"
     },
     {
      "en": "I should have asked for help.",
-     "pt": "Eu deveria ter pedido ajuda."
+     "pt": "Eu deveria ter pedido ajuda.",
+     "pron": "ai xúdav askt fór rélp"
     },
     {
      "en": "You could have asked for more information.",
-     "pt": "Você poderia ter pedido mais informações."
+     "pt": "Você poderia ter pedido mais informações.",
+     "pron": "iú kúdav askt fór mó infamêixan"
     },
     {
      "en": "She might have ordered the wrong thing.",
-     "pt": "Talvez ela tenha pedido a coisa errada."
+     "pt": "Talvez ela tenha pedido a coisa errada.",
+     "pron": "xí maitav ódâd dhe róng thin"
     },
     {
      "en": "I should have helped you.",
-     "pt": "Eu deveria ter ajudado você."
+     "pt": "Eu deveria ter ajudado você.",
+     "pron": "ai xúdav rélpt iú"
     },
     {
      "en": "I would have helped Carlos.",
-     "pt": "Eu teria ajudado o Carlos."
+     "pt": "Eu teria ajudado o Carlos.",
+     "pron": "ai uúdav rélpt kárlos"
     },
     {
      "en": "You could have helped more.",
-     "pt": "Você poderia ter ajudado mais."
+     "pt": "Você poderia ter ajudado mais.",
+     "pron": "iú kúdav rélpt mó"
     },
     {
      "en": "I shouldn't have worked so much.",
-     "pt": "Eu não deveria ter trabalhado tanto."
+     "pt": "Eu não deveria ter trabalhado tanto.",
+     "pron": "ai xúdntav uâkt sôu mâtch"
     },
     {
      "en": "I could have worked from home.",
-     "pt": "Eu poderia ter trabalhado de casa."
+     "pt": "Eu poderia ter trabalhado de casa.",
+     "pron": "ai kúdav uâkt fróm rôum"
     },
     {
      "en": "He must have worked late.",
-     "pt": "Ele deve ter trabalhado até tarde."
+     "pt": "Ele deve ter trabalhado até tarde.",
+     "pron": "rí mâstav uâkt lêit"
     }
    ],
    "pratica": [
@@ -912,59 +1079,73 @@
    "frases": [
     {
      "en": "The meeting didn't go very well today.",
-     "pt": "A reunião não foi muito bem hoje."
+     "pt": "A reunião não foi muito bem hoje.",
+     "pron": "dhe mítin dídnt gôu véri uél tudêi"
     },
     {
      "en": "Really? What happened?",
-     "pt": "Sério? O que aconteceu?"
+     "pt": "Sério? O que aconteceu?",
+     "pron": "ríali? uót répand?"
     },
     {
      "en": "I should've prepared better.",
-     "pt": "Eu deveria ter me preparado melhor."
+     "pt": "Eu deveria ter me preparado melhor.",
+     "pron": "ai xúdav pripéd béta"
     },
     {
      "en": "You could've asked Laura for help.",
-     "pt": "Você poderia ter pedido ajuda à Laura."
+     "pt": "Você poderia ter pedido ajuda à Laura.",
+     "pron": "iú kúdav askt lóra fór rélp"
     },
     {
      "en": "I know. I should've spoken to her yesterday.",
-     "pt": "Eu sei. Eu deveria ter falado com ela ontem."
+     "pt": "Eu sei. Eu deveria ter falado com ela ontem.",
+     "pron": "ai nôu ai xúdav spôukan tu râ iéstadei"
     },
     {
      "en": "What about the client? Was he happy?",
-     "pt": "E quanto ao cliente? Ele ficou satisfeito?"
+     "pt": "E quanto ao cliente? Ele ficou satisfeito?",
+     "pron": "uót abáut dhe kláiant? uóz rí répi?"
     },
     {
      "en": "Not really. He might've expected more from us.",
-     "pt": "Não muito. Talvez ele tenha esperado mais de nós."
+     "pt": "Não muito. Talvez ele tenha esperado mais de nós.",
+     "pron": "nót ríali rí maitav ikspéktid mó fróm âs"
     },
     {
      "en": "You shouldn't have tried to do everything on your own.",
-     "pt": "Você não deveria ter tentado fazer tudo sozinho."
+     "pt": "Você não deveria ter tentado fazer tudo sozinho.",
+     "pron": "iú xúdntav tráid tu dú évrithin ón ió ôun"
     },
     {
      "en": "You're right. We could've worked on it together.",
-     "pt": "Você tem razão. Poderíamos ter trabalhado nisso juntos."
+     "pt": "Você tem razão. Poderíamos ter trabalhado nisso juntos.",
+     "pron": "ió ráit uí kúdav uâkt ón it tuguédha"
     },
     {
      "en": "I would've helped you.",
-     "pt": "Eu teria ajudado você."
+     "pt": "Eu teria ajudado você.",
+     "pron": "ai uúdav rélpt iú"
     },
     {
      "en": "I know. I should've called you.",
-     "pt": "Eu sei. Eu deveria ter ligado para você."
+     "pt": "Eu sei. Eu deveria ter ligado para você.",
+     "pron": "ai nôu ai xúdav kóld iú"
     },
     {
      "en": "Don't worry. We can learn from this.",
-     "pt": "Não se preocupe. Podemos aprender com isso."
+     "pt": "Não se preocupe. Podemos aprender com isso.",
+     "pron": "dôunt uâri uí kén lân fróm dhis"
     },
     {
      "en": "Absolutely. We could've done things differently.",
-     "pt": "Com certeza. Poderíamos ter feito as coisas de maneira diferente."
+     "pt": "Com certeza. Poderíamos ter feito as coisas de maneira diferente.",
+     "pron": "ábsolútli uí kúdav dân thinz dífrantli"
     },
     {
      "en": "Let's talk to Laura tomorrow.",
-     "pt": "Vamos conversar com a Laura amanhã."
+     "pt": "Vamos conversar com a Laura amanhã.",
+     "pron": "léts tók tu lóra tumórou"
     }
    ],
    "pratica": [
@@ -978,59 +1159,73 @@
    "frases": [
     {
      "en": "Ricardo, have you seen my keys?",
-     "pt": "Ricardo, você viu minhas chaves?"
+     "pt": "Ricardo, você viu minhas chaves?",
+     "pron": "rikárdo, rév iú sin mai kíz?"
     },
     {
      "en": "No. You might've left them in the car.",
-     "pt": "Não. Talvez você tenha deixado as chaves no carro."
+     "pt": "Não. Talvez você tenha deixado as chaves no carro.",
+     "pron": "nôu iú maitav léft dhém in dhe ká"
     },
     {
      "en": "I've already looked there.",
-     "pt": "Já procurei lá."
+     "pt": "Já procurei lá.",
+     "pron": "áiv ólrédi lúkt dhéa"
     },
     {
      "en": "You might've put them in your bag.",
-     "pt": "Talvez você tenha colocado as chaves na sua bolsa."
+     "pt": "Talvez você tenha colocado as chaves na sua bolsa.",
+     "pron": "iú maitav pút dhém in ió bég"
     },
     {
      "en": "No, they're not there either.",
-     "pt": "Não, também não estão lá."
+     "pt": "Não, também não estão lá.",
+     "pron": "nôu, dhéa nót dhéa áidha"
     },
     {
      "en": "You must've left them somewhere in the house.",
-     "pt": "Você deve ter deixado as chaves em algum lugar da casa."
+     "pt": "Você deve ter deixado as chaves em algum lugar da casa.",
+     "pron": "iú mâstav léft dhém sâmuéa in dhe ráus"
     },
     {
      "en": "I should've put them on the table.",
-     "pt": "Eu deveria ter colocado as chaves na mesa."
+     "pt": "Eu deveria ter colocado as chaves na mesa.",
+     "pron": "ai xúdav pút dhém ón dhe têibal"
     },
     {
      "en": "Maybe you left them at work.",
-     "pt": "Talvez você tenha deixado no trabalho."
+     "pt": "Talvez você tenha deixado no trabalho.",
+     "pron": "mêibi iú léft dhém ét uâk"
     },
     {
      "en": "I can't have left them there. I drove home.",
-     "pt": "Não posso ter deixado lá. Eu vim dirigindo para casa."
+     "pt": "Não posso ter deixado lá. Eu vim dirigindo para casa.",
+     "pron": "ai kántav léft dhém dhéa ai drôuv rôum"
     },
     {
      "en": "That's true. You must've had them when you got home.",
-     "pt": "É verdade. Você deve ter estado com elas quando chegou em casa."
+     "pt": "É verdade. Você deve ter estado com elas quando chegou em casa.",
+     "pron": "dhéts trú iú mâstav réd dhém uén iú gót rôum"
     },
     {
      "en": "Wait! They're in my jacket.",
-     "pt": "Espera! Estão na minha jaqueta."
+     "pt": "Espera! Estão na minha jaqueta.",
+     "pron": "uêit! dhéa in mai djékit"
     },
     {
      "en": "You must've forgotten about them.",
-     "pt": "Você deve ter esquecido delas."
+     "pt": "Você deve ter esquecido delas.",
+     "pron": "iú mâstav fagótan abáut dhém"
     },
     {
      "en": "I should've checked my jacket first.",
-     "pt": "Eu deveria ter verificado minha jaqueta primeiro."
+     "pt": "Eu deveria ter verificado minha jaqueta primeiro.",
+     "pron": "ai xúdav tchékt mai djékit fâst"
     },
     {
      "en": "We could've saved a lot of time!",
-     "pt": "Poderíamos ter economizado bastante tempo!"
+     "pt": "Poderíamos ter economizado bastante tempo!",
+     "pron": "uí kúdav sêivd a lót óv táim!"
     }
    ],
    "pratica": [
@@ -1044,59 +1239,73 @@
    "frases": [
     {
      "en": "Ricardo, how's your English going?",
-     "pt": "Ricardo, como está indo o seu inglês?"
+     "pt": "Ricardo, como está indo o seu inglês?",
+     "pron": "rikárdo, ráuz ió ínglix gôuin?"
     },
     {
      "en": "It's getting better, but I should've started earlier.",
-     "pt": "Está melhorando, mas eu deveria ter começado mais cedo."
+     "pt": "Está melhorando, mas eu deveria ter começado mais cedo.",
+     "pron": "its guétin béta, bât ai xúdav státid âlia"
     },
     {
      "en": "Why didn't you start before?",
-     "pt": "Por que você não começou antes?"
+     "pt": "Por que você não começou antes?",
+     "pron": "uái dídnt iú stát bifór?"
     },
     {
      "en": "I was always busy. I should've made more time for it.",
-     "pt": "Eu estava sempre ocupado. Deveria ter reservado mais tempo para isso."
+     "pt": "Eu estava sempre ocupado. Deveria ter reservado mais tempo para isso.",
+     "pron": "ai uóz ól-ueiz bízi ai xúdav mêid mó táim fór it"
     },
     {
      "en": "You could've practised a little every day.",
-     "pt": "Você poderia ter praticado um pouco todos os dias."
+     "pt": "Você poderia ter praticado um pouco todos os dias.",
+     "pron": "iú kúdav préktist a lítal évri dêi"
     },
     {
      "en": "Exactly. I shouldn't have waited so long.",
-     "pt": "Exatamente. Eu não deveria ter esperado tanto tempo."
+     "pt": "Exatamente. Eu não deveria ter esperado tanto tempo.",
+     "pron": "igzéktli ai xúdntav uêitid sôu lóng"
     },
     {
      "en": "You might've been too focused on work.",
-     "pt": "Talvez você tenha estado muito focado no trabalho."
+     "pt": "Talvez você tenha estado muito focado no trabalho.",
+     "pron": "iú maitav bín tú fôukast ón uâk"
     },
     {
      "en": "That's true. I could've organised my time better.",
-     "pt": "É verdade. Eu poderia ter organizado melhor o meu tempo."
+     "pt": "É verdade. Eu poderia ter organizado melhor o meu tempo.",
+     "pron": "dhéts trú ai kúdav óganáizd mai táim béta"
     },
     {
      "en": "You could've asked someone for help.",
-     "pt": "Você poderia ter pedido ajuda a alguém."
+     "pt": "Você poderia ter pedido ajuda a alguém.",
+     "pron": "iú kúdav askt sâmuân fór rélp"
     },
     {
      "en": "I know. I should've spoken to a mentor.",
-     "pt": "Eu sei. Eu deveria ter conversado com um mentor."
+     "pt": "Eu sei. Eu deveria ter conversado com um mentor.",
+     "pron": "ai nôu ai xúdav spôukan tu a méntó"
     },
     {
      "en": "You might not have known where to start.",
-     "pt": "Talvez você não soubesse por onde começar."
+     "pt": "Talvez você não soubesse por onde começar.",
+     "pron": "iú mait nót av nôun uéa tu stát"
     },
     {
      "en": "Exactly. With some help, I would've made more progress.",
-     "pt": "Exatamente. Com alguma ajuda, eu teria progredido mais."
+     "pt": "Exatamente. Com alguma ajuda, eu teria progredido mais.",
+     "pron": "igzéktli uidh sâm rélp, ai uúdav mêid mó prôugres"
     },
     {
      "en": "Well, you're doing something about it now.",
-     "pt": "Bom, agora você está fazendo alguma coisa a respeito."
+     "pt": "Bom, agora você está fazendo alguma coisa a respeito.",
+     "pron": "uél, ió dúin sâmthin abáut it náu"
     },
     {
      "en": "Yes, and I'm happy I finally started.",
-     "pt": "Sim, e estou feliz por finalmente ter começado."
+     "pt": "Sim, e estou feliz por finalmente ter começado.",
+     "pron": "iés, énd áim répi ai fáinali státid"
     }
    ],
    "pratica": [

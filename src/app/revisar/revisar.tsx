@@ -9,7 +9,7 @@ import { avaliar } from "@/lib/ia-cliente";
 import { falar, useMicrofone, type ResultadoFala } from "@/lib/voz";
 import { conferirSignificado, partesDestacadas } from "@/lib/texto";
 import { Icone } from "@/components/Icone";
-import { BarraProgresso, BotaoMicrofone, BotaoPrimario, BotaoSecundario, BotoesOuvir, Chip, NavInferior, tituloNota, useCronometro, VelocidadeVoz } from "@/components/ui";
+import { BarraProgresso, BotaoMicrofone, BotaoPrimario, BotaoSecundario, BotoesOuvir, Chip, NavInferior, Pronuncia, tituloNota, useCronometro, VelocidadeVoz } from "@/components/ui";
 
 export function Revisar() {
   const db = useDB();
@@ -313,7 +313,7 @@ function CartaoRevisao({ cartao, revelado, resposta }: { cartao: TCartao; revela
           </button>
         )}
       </div>
-      {significado && cartao.pron && <span className="-mt-2 text-sm text-sec">/{cartao.pron}/</span>}
+      {significado && <Pronuncia texto={cartao.pron} className="-mt-2" />}
       {revelado && resposta && <ResultadoResposta av={resposta.av} disse={resposta.disse} />}
       {revelado && (
         <div className="aparecer flex flex-col gap-3.5 border-t border-borda-suave pt-3.5">
@@ -321,7 +321,7 @@ function CartaoRevisao({ cartao, revelado, resposta }: { cartao: TCartao; revela
             <span className={`font-titulo font-bold text-acento ${verso.length < 24 ? "text-[30px]" : "text-[22px]"} leading-tight`} lang={significado ? "pt-BR" : "en-GB"}>
               {verso}
             </span>
-            {!significado && cartao.pron && <span className="text-sm text-sec">/{cartao.pron}/</span>}
+            {!significado && cartao.pron && <Pronuncia texto={cartao.pron} className="basis-full" />}
           </div>
           {cartao.exemplo_en && (
             <div className="flex flex-col gap-1 rounded-[14px] bg-fundo px-3.5 py-3">
