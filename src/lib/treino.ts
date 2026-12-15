@@ -50,7 +50,11 @@ export function idsCartoesDaAula(aula: Aula): Set<string> {
  * novos e os menos firmes. Teto de 20 por rodada.
  */
 export function filaDaAula(cartoes: Cartao[], aula: Aula, dia: string): Cartao[] {
-  const ids = idsCartoesDaAula(aula);
+  return filaDeIds(cartoes, idsCartoesDaAula(aula), dia);
+}
+
+/** Revisão de um conjunto (aula, assunto, tipo): vencidos e difíceis primeiro, depois novos. Teto de 20. */
+export function filaDeIds(cartoes: Cartao[], ids: Set<string>, dia: string): Cartao[] {
   const daAula = cartoes.filter((c) => ids.has(c.id));
   const peso = (c: Cartao) =>
     c.estado === "dificil" ? 0 : c.estado !== "novo" && c.proxima_revisao <= dia ? 1 : c.estado === "novo" ? 2 : c.estado === "aprendendo" ? 3 : 4;
@@ -219,13 +223,18 @@ export function treinoDeHoje(db: DB, dia: string): PassoTreino[] {
       href: pt ? `/aula?id=${encodeURIComponent(pt.aula.id)}&tema=${pt.tema.n}&hoje=1` : "/aulas",
       feito: !!d.aula || !pt,
     },
-    {
-      chave: "construir",
-      titulo: "Construir",
-      detalhe: "Entenda 5 frases da aula",
-      href: "/construir?hoje=1",
-      feito: !!d.construir,
-    },
+    (() => {
+      // Praticar: a trilha crescente (entender → repetir → falar) da aula mais recente.
+      const aula = aulaMaisRecente(db);
+      const nome = aula ? rotuloAula(aula, db.aulas).split(" · ")[0] : "";
+      return {
+        chave: "construir" as const,
+        titulo: "Praticar com correção",
+        detalhe: aula ? `${nome} · entender, repetir e falar` : "Entender, repetir e falar",
+        href: aula ? `/praticar?aula=${encodeURIComponent(aula.id)}&hoje=1` : "/construir?hoje=1",
+        feito: !!d.construir,
+      };
+    })(),
     {
       chave: "conversar",
       titulo: "Conversar",

@@ -8,14 +8,14 @@ import { partesDestacadas } from "@/lib/texto";
 
 // --- Estrutura ----------------------------------------------------------------
 
-export type Aba = "hoje" | "aulas" | "revisar" | "ouvir" | "falar";
+export type Aba = "hoje" | "aulas" | "estudar" | "revisar" | "ouvir";
 
 const ABAS: { chave: Aba; href: string; rotulo: string; icone: NomeIcone }[] = [
   { chave: "hoje", href: "/", rotulo: "Hoje", icone: "casa" },
   { chave: "aulas", href: "/aulas", rotulo: "Aulas", icone: "livro" },
+  { chave: "estudar", href: "/estudar", rotulo: "Assuntos", icone: "camadas" },
   { chave: "revisar", href: "/revisar", rotulo: "Revisar", icone: "revisar" },
   { chave: "ouvir", href: "/ouvir", rotulo: "Ouvir", icone: "fone" },
-  { chave: "falar", href: "/falar", rotulo: "Falar", icone: "mic" },
 ];
 
 export function NavInferior({ ativa }: { ativa: Aba }) {
@@ -50,6 +50,15 @@ export function Tela({ children, aba, className = "" }: { children: ReactNode; a
       </main>
       {aba && <NavInferior ativa={aba} />}
     </div>
+  );
+}
+
+/** Barra fina de progresso (0 a 1). */
+export function BarraFina({ fracao, clara = false }: { fracao: number; clara?: boolean }) {
+  return (
+    <span className={`mt-0.5 block h-1.5 rounded-full ${clara ? "bg-navy-medio" : "bg-borda-suave"}`}>
+      <span className={`block h-1.5 rounded-full ${clara ? "bg-white" : "bg-tinta"}`} style={{ width: `${Math.round(fracao * 100)}%` }} />
+    </span>
   );
 }
 

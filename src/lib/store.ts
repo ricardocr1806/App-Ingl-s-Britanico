@@ -158,6 +158,11 @@ export function registrarTentativa(
       if (tipo === "interagir" && !progresso.interagirFeitas.includes(item.id))
         progresso = { ...progresso, interagirFeitas: [...progresso.interagirFeitas, item.id] };
     }
+    if (tipo === "entender" || tipo === "repetir" || tipo === "falar") {
+      const dominio = { ...(progresso.dominio ?? {}) };
+      dominio[item.id] = { ...dominio[item.id], [tipo]: av.correta ? av.nota : Math.min(av.nota, 5) };
+      progresso = { ...progresso, dominio };
+    }
     let cartoes = db.cartoes;
     if (!av.correta && tipo !== "revisao") {
       const id = idCartao(item.en);

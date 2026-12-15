@@ -29,6 +29,7 @@ export interface Completar {
 export interface Tema {
   n: number;
   titulo: string;
+  assunto?: string; // id de ASSUNTOS (catalogo.ts): "modais", "verbos"…
   insight: string;
   vocab?: VocabItem[];
   frases?: FraseSimples[];
@@ -97,7 +98,10 @@ export interface Cartao {
   introduzido_em?: string; // dia em que saiu de "novo"
 }
 
-export type TipoTentativa = "construir" | "interagir" | "conversar" | "revisao";
+export type TipoTentativa = "construir" | "interagir" | "conversar" | "revisao" | "entender" | "repetir" | "falar";
+
+/** Etapas da trilha crescente: entender (EN → PT), repetir (ouvir e falar em inglês), falar (PT → EN). */
+export type Etapa = "entender" | "repetir" | "falar";
 
 export interface Tentativa {
   id: string;
@@ -126,6 +130,8 @@ export interface Progresso {
   interagirFeitas: string[];
   dialogosFeitos: string[]; // `b1-d0`
   aulasAbertas: string[];
+  /** Última nota de cada frase/palavra (id = idCartao do inglês) em cada etapa da trilha. */
+  dominio?: Record<string, Partial<Record<Etapa, number>>>;
 }
 
 export interface DB {

@@ -6,7 +6,9 @@ import { dataPorExtenso, hoje, saudacao } from "@/lib/datas";
 import { blocoAtual, expressaoDoDia, progressoBloco, sequenciaDias, treinoDeHoje, type PassoTreino } from "@/lib/treino";
 import { nomeBloco } from "@/lib/conteudo";
 import { Icone, type NomeIcone } from "@/components/Icone";
-import { BotoesOuvir, Tela } from "@/components/ui";
+import { BarraFina, BotoesOuvir, Tela } from "@/components/ui";
+import { aulasEmOrdem, catalogo, filtrar, fracaoTrilha, progressoTrilha } from "@/lib/catalogo";
+import { rotuloAula } from "@/lib/treino";
 
 const ICONES: Record<PassoTreino["chave"], NomeIcone> = {
   revisar: "revisar",
@@ -28,6 +30,8 @@ export function Hoje() {
   const prog = progressoBloco(db, bloco);
   const expr = expressaoDoDia(db, agora);
   const minutos = Math.round((db.dias[dia]?.segundos ?? 0) / 60);
+  const itens = catalogo(db);
+  const minhasAulas = aulasEmOrdem(db.aulas).filter((a) => a.origem !== "lls");
 
   return (
     <Tela aba="hoje">
@@ -77,6 +81,29 @@ export function Hoje() {
               <span className={`shrink-0 text-xs ${atual ? "font-semibold text-acento" : p.feito ? "text-ok" : "text-sec"}`}>
                 {p.feito ? "Feito" : atual ? "Agora" : "5 min"}
               </span>
+            </Link>
+          );
+        })}
+      </section>
+
+      <section className="flex flex-col gap-1 rounded-[20px] bg-superficie p-[18px]">
+        <div className="flex items-baseline justify-between pb-1.5">
+          <h2 className="font-titulo text-lg font-bold">Minhas aulas</h2>
+          <Link href="/aulas" className="text-xs font-semibold text-sec">
+            Ver todas
+          </Link>
+        </div>
+        {minhasAulas.map((a) => {
+          const fr = fracaoTrilha(progressoTrilha(db, filtrar(itens, { aula: a.id })));
+          return (
+            <Link key={a.id} href={`/aula?id=${encodeURIComponent(a.id)}&ver=praticar`} className="flex flex-col gap-1 border-t border-borda-suave py-2.5">
+              <span className="flex items-baseline justify-between gap-2">
+                <span className="min-w-0 truncate text-[15px] font-semibold">
+                  <span className="text-acento">{rotuloAula(a, db.aulas).split(" · ")[0]}</span> · {a.titulo}
+                </span>
+                <span className="shrink-0 text-xs text-sec">{Math.round(fr * 100)}%</span>
+              </span>
+              <BarraFina fracao={fr} />
             </Link>
           );
         })}

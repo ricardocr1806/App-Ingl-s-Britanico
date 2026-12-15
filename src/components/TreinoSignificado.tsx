@@ -2,7 +2,7 @@
 // Construir: a frase aparece em inglês (e é lida com a voz britânica);
 // o aluno diz ou escreve o que ela quer dizer em português.
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Avaliacao, ItemFala } from "@/lib/tipos";
+import type { Avaliacao, ItemFala, TipoTentativa } from "@/lib/tipos";
 import { falar, useMicrofone, type ResultadoFala } from "@/lib/voz";
 import { conferirSignificado } from "@/lib/texto";
 import { registrarTentativa, somarTempo } from "@/lib/store";
@@ -21,12 +21,14 @@ export function TreinoSignificado({
   titulo = "Construir",
   aoConcluir,
   proximo,
+  tipoRegistro = "construir",
 }: {
   itens: ItemFala[];
   voltar: string;
   titulo?: string;
   aoConcluir?: () => void;
   proximo?: { href: string; rotulo: string };
+  tipoRegistro?: TipoTentativa;
 }) {
   const [i, setI] = useState(0);
   const [resposta, setResposta] = useState<Resposta | null>(null);
@@ -69,7 +71,7 @@ export function TreinoSignificado({
       aceitavel_tambem: [],
       fonte: "local",
     };
-    registrarTentativa("construir", item, resposta?.texto ?? "", av);
+    registrarTentativa(tipoRegistro, item, resposta?.texto ?? "", av);
     setAcertos((a) => ({ ...a, [item.id]: acertou }));
     setResposta(null);
     setTexto("");

@@ -46,7 +46,7 @@ function aulasLLS(): Aula[] {
   return alunoJson.outras_aulas.map((o) => {
     const num = o.aula.slice(0, 2);
     const e = extras[num];
-    const tema: Tema = { n: 1, titulo: e.titulo, insight: e.insight, frases: o.frases };
+    const tema: Tema = { n: 1, titulo: e.titulo, assunto: num === "05" ? "rotina" : "tempo", insight: e.insight, frases: o.frases };
     return {
       id: e.id,
       professor: "LLS",

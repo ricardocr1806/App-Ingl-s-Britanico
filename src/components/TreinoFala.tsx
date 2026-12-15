@@ -1,8 +1,9 @@
 "use client";
-// Sessão de fala: Construir (PT → EN) e Interagir (pergunta em EN → resposta).
+// Sessão de fala com correção: Falar (PT → EN), Repetir (ouve em inglês e repete)
+// e Interagir (pergunta em EN → resposta).
 // Uma frase por vez; a frase-alvo fica visível depois da correção.
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Avaliacao, ItemFala } from "@/lib/tipos";
+import type { Avaliacao, ItemFala, TipoTentativa } from "@/lib/tipos";
 import { avaliar } from "@/lib/ia-cliente";
 import { falar, useMicrofone, type ResultadoFala } from "@/lib/voz";
 import { registrarTentativa, somarTempo } from "@/lib/store";
@@ -16,6 +17,7 @@ import {
   BotoesOuvir,
   Cartao,
   DigitarFrase,
+  Pronuncia,
   FeedbackFala,
   FraseAlvo,
   useCronometro,
@@ -23,7 +25,7 @@ import {
 } from "./ui";
 import { Icone } from "./Icone";
 
-type Modo = "construir" | "interagir";
+type Modo = "construir" | "repetir" | "interagir";
 
 interface Resultado {
   item: ItemFala;
@@ -38,6 +40,7 @@ export function TreinoFala({
   titulo,
   aoConcluir,
   proximo,
+  tipoRegistro,
 }: {
   modo: Modo;
   itens: ItemFala[];
@@ -45,6 +48,8 @@ export function TreinoFala({
   titulo?: string;
   aoConcluir?: () => void;
   proximo?: { href: string; rotulo: string };
+  /** Como a tentativa fica registrada (padrão: o próprio modo). */
+  tipoRegistro?: TipoTentativa;
 }) {
   const [i, setI] = useState(0);
   const [av, setAv] = useState<Avaliacao | null>(null);
@@ -59,13 +64,15 @@ export function TreinoFala({
 
   const item = itens[i];
 
-  // Interagir: a pergunta é lida em voz alta ao aparecer.
+  // Interagir: a pergunta é lida ao aparecer. Repetir: a frase é lida ao aparecer.
   useEffect(() => {
-    if (modo === "interagir" && item?.pergunta_en && !fim) {
-      const t = setTimeout(() => falar(item.pergunta_en!), 300);
+    const texto = modo === "interagir" ? item?.pergunta_en : modo === "repetir" ? item?.en : undefined;
+    if (texto && !fim) {
+      const t = setTimeout(() => falar(texto), 300);
       return () => clearTimeout(t);
     }
   }, [modo, item, fim]);
+  const registro: TipoTentativa = tipoRegistro ?? (modo === "repetir" ? "repetir" : modo);
 
   const corrigir = useCallback(
     async (r: ResultadoFala) => {
@@ -78,11 +85,11 @@ export function TreinoFala({
         transcricao: r.texto,
         alternativas: r.alternativas,
         pergunta_en: item.pergunta_en,
-        tipo: modo,
+        tipo: modo === "interagir" ? "interagir" : "construir",
       });
       setCorrigindo(false);
       setAv(resultado);
-      registrarTentativa(modo, item, r.texto, resultado);
+      registrarTentativa(registro, item, r.texto, resultado);
       setResultados((rs) => {
         const outros = rs.filter((x) => x.item.id !== item.id);
         const anterior = rs.find((x) => x.item.id === item.id);
@@ -90,7 +97,7 @@ export function TreinoFala({
         return [...outros, melhor ? { item, nota: resultado.nota, correta: resultado.correta } : anterior];
       });
     },
-    [item, modo],
+    [item, modo, registro],
   );
 
   const mic = useMicrofone(corrigir);
@@ -115,7 +122,7 @@ export function TreinoFala({
     } else setI(i + 1);
   }
 
-  const nome = modo === "construir" ? "Construir" : "Interagir";
+  const nome = modo === "construir" ? "Falar" : modo === "repetir" ? "Repetir" : "Interagir";
 
   if (!itens.length) {
     return (
@@ -179,7 +186,7 @@ export function TreinoFala({
   }
 
   const rotuloMic =
-    corrigindo ? "Corrigindo…" : mic.estado === "ouvindo" ? "Ouvindo… toque para terminar" : av ? "Toque para tentar de novo" : "Toque e fale a frase";
+    corrigindo ? "Corrigindo…" : mic.estado === "ouvindo" ? "Ouvindo… toque para terminar" : av ? "Toque para tentar de novo" : modo === "repetir" ? "Toque e repita a frase" : "Toque e fale a frase";
   const palavrasDica = item.en.split(" ");
   const textoDica = `Começa com: ${palavrasDica.slice(0, Math.min(2, palavrasDica.length - 1) || 1).join(" ")} … (${palavrasDica.length} palavras)`;
 
@@ -201,7 +208,23 @@ export function TreinoFala({
         <VelocidadeVoz />
       </div>
 
-      {modo === "construir" ? (
+      {modo === "repetir" ? (
+        <Cartao className="gap-2.5 p-[18px]">
+          <span className="rotulo-caps text-sec">Ouça e repita</span>
+          <div className="flex items-start gap-3">
+            <h1 className="flex-1 font-titulo text-[22px] font-semibold leading-snug" lang="en-GB">
+              {item.en}
+            </h1>
+            <button type="button" onClick={() => falar(item.en)} aria-label="Ouvir a frase" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-borda">
+              <Icone nome="som" tamanho={18} />
+            </button>
+          </div>
+          <Pronuncia texto={item.pron} />
+          <span className="text-sm text-sec">{item.pt}</span>
+          {!av && <BotoesOuvir texto={item.en} />}
+          <span className="text-[11px] text-sec">{item.rotulo}</span>
+        </Cartao>
+      ) : modo === "construir" ? (
         <Cartao className="gap-2.5 p-[18px]">
           <span className="rotulo-caps text-sec">Como fica em inglês?</span>
           <h1 className="font-titulo text-[22px] font-semibold leading-snug">{item.pt}</h1>

@@ -2,9 +2,10 @@
 // Revisão falada (para ouvir no carro): inglês → significado em português → próxima.
 // Direto, sem explicações. O áudio das próximas frases é baixado antes, para não cortar.
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Aula } from "@/lib/tipos";
+import { useSearchParams } from "next/navigation";
 import { somarTempo, useDB } from "@/lib/store";
-import { aulaMaisRecente, aulasOrdenadas, rotuloAula } from "@/lib/treino";
+import { aulaMaisRecente, rotuloAula } from "@/lib/treino";
+import { ASSUNTOS, aulasEmOrdem, catalogo, filtrar, filtroDeParams, TIPOS, type TipoItem } from "@/lib/catalogo";
 import { falar, falarPt, pararFala, prepararIngles } from "@/lib/voz";
 import { Icone } from "@/components/Icone";
 import { Chip, NavInferior, Pronuncia, useCronometro, VelocidadeVoz } from "@/components/ui";
@@ -20,27 +21,33 @@ const PAUSA_EN_PT = 350; // entre o inglês e o português
 const PAUSA_PROXIMA = 650; // antes da próxima frase
 const ADIANTAR = 4; // quantas frases baixar antes
 
-function roteiro(aula: Aula, temaN: number | null): Passo[] {
-  const passos: Passo[] = [];
-  for (const t of aula.temas) {
-    if (temaN !== null && t.n !== temaN) continue;
-    for (const v of t.vocab ?? []) passos.push({ en: v.en, pt: v.pt, pron: v.pron, parte: t.titulo });
-    for (const f of t.frases ?? []) passos.push({ en: f.en, pt: f.pt, pron: f.pron, parte: t.titulo });
-  }
-  return passos;
-}
-
 function esperar(ms: number) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
 export function Ouvir() {
   const db = useDB();
-  const aulas = aulasOrdenadas(db);
-  const [aulaId, setAulaId] = useState(() => aulaMaisRecente(db)?.id ?? aulas[0]?.id);
+  const params = useSearchParams();
+  const aulas = aulasEmOrdem(db.aulas);
+  // O filtro pode vir da trilha (aula, parte, assunto, tipo).
+  const [inicio] = useState(() => filtroDeParams(params));
+  const [modo, setModo] = useState<"aula" | "assunto">(inicio.assunto || (inicio.tipo && !inicio.aula) ? "assunto" : "aula");
+  const [aulaId, setAulaId] = useState(() => inicio.aula ?? aulaMaisRecente(db)?.id ?? aulas[0]?.id);
   const aula = aulas.find((a) => a.id === aulaId) ?? aulas[0];
-  const [temaN, setTemaN] = useState<number | null>(null);
-  const passos = useMemo(() => (aula ? roteiro(aula, temaN) : []), [aula, temaN]);
+  const [temaN, setTemaN] = useState<number | null>(inicio.tema ?? null);
+  const [assunto, setAssunto] = useState(inicio.assunto ?? ASSUNTOS[0].id);
+  const [tipo, setTipo] = useState<TipoItem | undefined>(inicio.tipo);
+  const todos = useMemo(() => catalogo(db), [db]);
+  const passos: Passo[] = useMemo(
+    () =>
+      filtrar(todos, modo === "aula" ? { aula: aula?.id, tema: temaN ?? undefined, tipo } : { assunto, tipo }).map((it) => ({
+        en: it.en,
+        pt: it.pt,
+        pron: it.pron,
+        parte: it.rotulo,
+      })),
+    [todos, modo, aula, temaN, assunto, tipo],
+  );
 
   const [i, setI] = useState(0);
   const [tocando, setTocando] = useState(false);
@@ -134,16 +141,41 @@ export function Ouvir() {
           <VelocidadeVoz />
         </div>
 
-        {aulas.length > 1 && (
-          <div className="flex gap-1.5 overflow-x-auto pb-0.5 [&>button]:shrink-0 [&>button]:whitespace-nowrap">
-            {aulas.slice(0, 4).map((a) => (
+        <div className="grid grid-cols-2 gap-1 rounded-2xl bg-trilho p-1" role="tablist">
+          {(["aula", "assunto"] as const).map((m) => (
+            <button
+              key={m}
+              type="button"
+              role="tab"
+              aria-selected={modo === m}
+              onClick={() => trocar(() => setModo(m))}
+              className={`h-10 rounded-xl text-sm font-semibold ${modo === m ? "bg-superficie text-tinta shadow-sm" : "text-sec"}`}
+            >
+              {m === "aula" ? "Por aula" : "Por assunto"}
+            </button>
+          ))}
+        </div>
+
+        {modo === "assunto" && (
+          <div className="-mx-5 flex gap-1.5 overflow-x-auto px-5 pb-0.5 [&>button]:shrink-0 [&>button]:whitespace-nowrap">
+            {ASSUNTOS.filter((a) => filtrar(todos, { assunto: a.id }).length).map((a) => (
+              <Chip key={a.id} ativo={a.id === assunto} onClick={() => trocar(() => setAssunto(a.id))}>
+                {a.nome}
+              </Chip>
+            ))}
+          </div>
+        )}
+
+        {modo === "aula" && aulas.length > 1 && (
+          <div className="-mx-5 flex gap-1.5 overflow-x-auto px-5 pb-0.5 [&>button]:shrink-0 [&>button]:whitespace-nowrap">
+            {aulas.map((a) => (
               <Chip key={a.id} ativo={a.id === aula?.id} onClick={() => trocar(() => { setAulaId(a.id); setTemaN(null); })}>
                 {rotuloAula(a, aulas)}
               </Chip>
             ))}
           </div>
         )}
-        {aula && aula.temas.length > 1 && (
+        {modo === "aula" && aula && aula.temas.length > 1 && (
           <div className="flex flex-wrap gap-1.5">
             <Chip ativo={temaN === null} onClick={() => trocar(() => setTemaN(null))}>
               Aula inteira
@@ -156,6 +188,17 @@ export function Ouvir() {
           </div>
         )}
 
+        <div className="flex flex-wrap gap-1.5">
+          <Chip ativo={!tipo} onClick={() => trocar(() => setTipo(undefined))}>
+            Tudo
+          </Chip>
+          {TIPOS.map((t) => (
+            <Chip key={t.id} ativo={tipo === t.id} onClick={() => trocar(() => setTipo(t.id))}>
+              Só {t.plural.toLowerCase()}
+            </Chip>
+          ))}
+        </div>
+
         <section className="flex min-h-[220px] flex-col justify-center gap-3 rounded-3xl bg-tinta px-6 py-7 text-white">
           {atual ? (
             <>
@@ -167,7 +210,7 @@ export function Ouvir() {
               <span className={`text-[19px] leading-snug text-sobre-navy transition-opacity ${mostrarPt ? "opacity-100" : "opacity-0"}`}>{atual.pt}</span>
             </>
           ) : (
-            <span className="text-sobre-navy">Nenhuma aula para revisar ainda.</span>
+            <span className="text-sobre-navy">Nada para ouvir com essa escolha. Troque o tipo ou a aula.</span>
           )}
           <span className="text-xs text-sobre-navy">
             {passos.length ? i + 1 : 0} de {passos.length}

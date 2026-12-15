@@ -15,7 +15,7 @@ export function Falar() {
   const prog = progressoBloco(db, bloco);
 
   return (
-    <Tela aba="falar">
+    <Tela aba="aulas">
       <div className="flex flex-col gap-1">
         <span className="text-[13px] text-sec">Método CIC · Construir, Interagir, Conversar</span>
         <h1 className="font-titulo text-[26px] font-bold">Falar</h1>

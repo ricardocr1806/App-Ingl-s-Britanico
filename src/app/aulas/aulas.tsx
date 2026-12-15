@@ -4,10 +4,12 @@ import { useRef, useState } from "react";
 import { exportarBackup, importarBackup, recomecar, useDB } from "@/lib/store";
 import { BLOCOS } from "@/lib/conteudo";
 import { hoje } from "@/lib/datas";
-import { aulasOrdenadas, blocoAtual, chaveTema, rotuloAula } from "@/lib/treino";
+import { blocoAtual, chaveTema, rotuloAula } from "@/lib/treino";
+import { aulasEmOrdem, catalogo, filtrar, fracaoTrilha, progressoTrilha } from "@/lib/catalogo";
 import { nomeBloco } from "@/lib/conteudo";
 import { Icone } from "@/components/Icone";
-import { Tela } from "@/components/ui";
+import { BarraFina, Tela } from "@/components/ui";
+import type { Aula } from "@/lib/tipos";
 
 function curto(en: string) {
   return en.length <= 22;
@@ -15,7 +17,10 @@ function curto(en: string) {
 
 export function Aulas() {
   const db = useDB();
-  const aulas = aulasOrdenadas(db);
+  const aulas = aulasEmOrdem(db.aulas);
+  const itens = catalogo(db);
+  const doProfessor = aulas.filter((a) => a.origem !== "lls");
+  const lls = aulas.filter((a) => a.origem === "lls");
   const bloco = blocoAtual(db);
   const dificeis = db.cartoes.filter((c) => c.estado === "dificil" && curto(c.verso_en) && c.origem !== "erro");
   const fixadas = db.cartoes.filter((c) => c.estado === "fixado" && curto(c.verso_en));
@@ -27,38 +32,24 @@ export function Aulas() {
 
   return (
     <Tela aba="aulas">
-      <h1 className="font-titulo text-[26px] font-bold">Minhas aulas</h1>
+      <div className="flex flex-col gap-1">
+        <span className="text-[13px] text-sec">Aula por aula, na ordem em que você estudou</span>
+        <h1 className="font-titulo text-[26px] font-bold">Minhas aulas</h1>
+      </div>
 
-      <Link href="/aulas/nova" className="flex items-center gap-3.5 rounded-[20px] border-2 border-dashed border-tracejado bg-superficie p-4 text-left">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-acento text-white">
-          <Icone nome="mais" tamanho={24} />
-        </span>
-        <span className="flex flex-col gap-[3px]">
-          <span className="text-base font-semibold">Adicionar aula</span>
-          <span className="text-[13px] leading-snug text-sec">Foto, PDF ou print da aula. Vira frases, cartões de revisão e diálogo.</span>
-        </span>
-      </Link>
 
+      <h2 className="px-1 pt-1 text-xs font-semibold uppercase tracking-wide text-sec">Aulas com o Diogo</h2>
       <div className="flex flex-col gap-2">
-        {aulas.map((a) => {
-          const temas = a.temas.length;
-          const estudados = a.temas.filter((t) => db.progresso.temasEstudados.includes(chaveTema(a.id, t.n))).length;
-          const nova = !db.progresso.aulasAbertas.includes(a.id);
-          const detalhe =
-            a.origem === "lls"
-              ? (a.temas[0]?.frases ?? []).slice(0, 2).map((f) => f.en.replace(/[.,]$/, "")).join(" · ")
-              : `${temas} ${temas === 1 ? "tema" : "temas"}${estudados ? ` · ${estudados} estudados` : ""}`;
-          return (
-            <Link key={a.id} href={`/aula?id=${encodeURIComponent(a.id)}`} className="flex items-center gap-3 rounded-2xl bg-superficie px-3.5 py-3">
-              <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
-                <span className="text-xs text-sec">{a.origem === "lls" ? "LLS English Academy" : rotuloAula(a, aulas)}</span>
-                <span className="text-[15px] font-semibold">{a.titulo}</span>
-                <span className="truncate text-xs text-sec">{detalhe}</span>
-              </span>
-              {nova && <span className="shrink-0 rounded-full bg-acento-suave px-2 py-1 text-[11px] font-semibold text-acento-escuro">Nova</span>}
-            </Link>
-          );
-        })}
+        {doProfessor.map((a) => (
+          <LinhaAula key={a.id} aula={a} rotulo={rotuloAula(a, db.aulas)} fracao={fracaoTrilha(progressoTrilha(db, filtrar(itens, { aula: a.id })))} estudados={a.temas.filter((t) => db.progresso.temasEstudados.includes(chaveTema(a.id, t.n))).length} nova={!db.progresso.aulasAbertas.includes(a.id)} />
+        ))}
+      </div>
+
+      <h2 className="px-1 pt-1 text-xs font-semibold uppercase tracking-wide text-sec">Outras aulas</h2>
+      <div className="flex flex-col gap-2">
+        {lls.map((a) => (
+          <LinhaAula key={a.id} aula={a} rotulo="LLS English Academy" fracao={fracaoTrilha(progressoTrilha(db, filtrar(itens, { aula: a.id })))} nova={!db.progresso.aulasAbertas.includes(a.id)} />
+        ))}
         <Link href="/falar" className="flex items-center gap-3 rounded-2xl bg-superficie px-3.5 py-3">
           <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
             <span className="text-xs text-sec">Mentoria Diogo · Método CIC</span>
@@ -71,6 +62,16 @@ export function Aulas() {
         </Link>
       </div>
 
+      <Link href="/aulas/nova" className="flex items-center gap-3.5 rounded-[20px] border-2 border-dashed border-tracejado bg-superficie p-4 text-left">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-acento text-white">
+          <Icone nome="mais" tamanho={24} />
+        </span>
+        <span className="flex flex-col gap-[3px]">
+          <span className="text-base font-semibold">Adicionar aula</span>
+          <span className="text-[13px] leading-snug text-sec">Foto, PDF ou print da aula. Vira frases, cartões de revisão e diálogo.</span>
+        </span>
+      </Link>
+
       <section className="flex flex-col gap-2.5 rounded-[20px] bg-tinta p-4 text-white">
         <span className="rotulo-caps text-sobre-navy">Meu vocabulário</span>
         <Grupo titulo="Ainda difíceis" itens={dificeis.map((c) => c.verso_en)} cor="bg-acento" vazio="Nenhuma no momento." />
@@ -82,6 +83,31 @@ export function Aulas() {
 
       <Backup />
     </Tela>
+  );
+}
+
+function LinhaAula({ aula, rotulo, fracao, estudados, nova }: { aula: Aula; rotulo: string; fracao: number; estudados?: number; nova: boolean }) {
+  const temas = aula.temas.length;
+  return (
+    <Link href={`/aula?id=${encodeURIComponent(aula.id)}`} className="flex items-center gap-3 rounded-2xl bg-superficie px-3.5 py-3">
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className="flex items-baseline justify-between gap-2">
+          <span className="text-xs font-semibold text-acento">{rotulo}</span>
+          <span className="shrink-0 text-xs text-sec">{Math.round(fracao * 100)}%</span>
+        </span>
+        <span className="text-[15px] font-semibold leading-snug">{aula.titulo}</span>
+        <span className="truncate text-xs text-sec">
+          {temas} {temas === 1 ? "parte" : "partes"}
+          {estudados ? ` · ${estudados} estudadas` : ""}
+        </span>
+        <BarraFina fracao={fracao} />
+      </span>
+      {nova ? (
+        <span className="shrink-0 rounded-full bg-acento-suave px-2 py-1 text-[11px] font-semibold text-acento-escuro">Nova</span>
+      ) : (
+        <Icone nome="avancar" tamanho={18} className="shrink-0 text-sec" />
+      )}
+    </Link>
   );
 }
 
