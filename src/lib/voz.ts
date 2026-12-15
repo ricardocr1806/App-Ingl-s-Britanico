@@ -85,11 +85,20 @@ async function respiroSeTrocar(tipo: "aparelho" | "audio") {
   }
 }
 
+// Cada pararFala() troca a geração: uma fala que ainda estava baixando ou esperando
+// não começa depois. E nada toca enquanto o microfone está ouvindo (no iPhone, um
+// áudio que começa a tocar deixa o reconhecimento de fala "surdo").
+let geracao = 0;
+let micAtivo = false;
+
 async function dizer(texto: string, idioma: "en" | "pt", taxa: number): Promise<void> {
+  if (micAtivo) return;
+  const g = geracao;
   encerrarAnterior?.();
   audio?.pause();
   if (!ttsDisponivel()) return;
   await respiroSeTrocar("aparelho");
+  if (g !== geracao || micAtivo) return;
   await new Promise<void>((resolve) => {
     const s = window.speechSynthesis;
     if (s.speaking || s.pending) s.cancel();
@@ -207,10 +216,13 @@ function tocarAudio(src: string, ritmo: number): Promise<boolean> {
  */
 export async function falar(texto: string, devagar = false): Promise<void> {
   const v: Velocidade = devagar ? "bem-devagar" : velocidadeAtual();
+  if (micAtivo) return;
+  const g = geracao;
   if (typeof window !== "undefined" && Date.now() - vozServidorFalhou > 60000) {
     if (ttsDisponivel() && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) window.speechSynthesis.cancel();
     const pronto = prontos.has(texto) ? await prontos.get(texto) : null;
     await respiroSeTrocar("audio");
+    if (g !== geracao || micAtivo) return;
     const ok = await tocarAudio(pronto ?? urlVoz(texto), RITMO_AUDIO[v]);
     if (ok) return;
     vozServidorFalhou = Date.now();
@@ -224,9 +236,19 @@ export function falarPt(texto: string): Promise<void> {
 }
 
 export function pararFala() {
+  geracao++;
   encerrarAnterior?.();
   audio?.pause();
   if (ttsDisponivel()) window.speechSynthesis.cancel();
+}
+
+/** Antes de ouvir: para toda fala e solta o áudio, para o iPhone liberar o microfone. */
+function liberarParaMicrofone() {
+  pararFala();
+  if (audio) {
+    audio.removeAttribute("src");
+    audio.load();
+  }
 }
 
 // --- Reconhecimento de fala -------------------------------------------------
@@ -287,12 +309,21 @@ export function useMicrofone(aoTerminar: (r: ResultadoFala) => void, idioma: "en
   const rec = useRef<Reconhecedor | null>(null);
   const finais = useRef<string[]>([]);
   const alternativas = useRef<string[]>([]);
+  const interino = useRef("");
+  const vigia = useRef<ReturnType<typeof setTimeout> | null>(null);
   const callback = useRef(aoTerminar);
   useEffect(() => {
     callback.current = aoTerminar;
   }, [aoTerminar]);
 
-  useEffect(() => () => rec.current?.abort(), []);
+  useEffect(
+    () => () => {
+      rec.current?.abort();
+      micAtivo = false;
+      if (vigia.current) clearTimeout(vigia.current);
+    },
+    [],
+  );
 
   const iniciar = useCallback(() => {
     const C = construtor();
@@ -300,41 +331,60 @@ export function useMicrofone(aoTerminar: (r: ResultadoFala) => void, idioma: "en
       setErro("Este navegador não reconhece fala. Use o Chrome ou o Safari, ou digite a frase.");
       return;
     }
-    pararFala();
+    liberarParaMicrofone();
+    micAtivo = true;
     setErro(null);
     setParcial("");
     finais.current = [];
     alternativas.current = [];
+    interino.current = "";
     const r = new C();
     r.lang = idioma;
     r.interimResults = true;
     r.maxAlternatives = 3;
     r.continuous = false; // termina sozinho após uma pausa (mais estável no Android)
+    // Se nada for reconhecido em 9 s, encerra (em vez de ficar "Ouvindo…" para sempre).
+    const armarVigia = (ms: number) => {
+      if (vigia.current) clearTimeout(vigia.current);
+      vigia.current = setTimeout(() => {
+        if (rec.current === r) r.stop();
+      }, ms);
+    };
+    armarVigia(9000);
     r.onresult = (e) => {
-      let interino = "";
+      let parte = "";
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const res = e.results[i];
         if (res.isFinal) {
           finais.current.push(res[0].transcript.trim());
           for (let k = 1; k < res.length; k++) alternativas.current.push(res[k].transcript.trim());
-        } else interino += res[0].transcript;
+        } else parte += res[0].transcript;
       }
-      setParcial([...finais.current, interino.trim()].filter(Boolean).join(" "));
+      interino.current = parte.trim();
+      setParcial([...finais.current, interino.current].filter(Boolean).join(" "));
+      armarVigia(4000); // já ouviu algo: termina 4 s depois da última palavra
     };
     r.onerror = (e) => {
       if (e.error !== "aborted") setErro(ERROS[e.error] ?? "Não consegui ouvir. Tente de novo.");
     };
     r.onend = () => {
-      rec.current = null;
-      const texto = finais.current.join(" ").trim();
+      if (vigia.current) clearTimeout(vigia.current);
+      micAtivo = false;
+      if (rec.current === r) rec.current = null;
+      // O Safari às vezes termina sem marcar a frase como final: usa o que ouviu.
+      const texto = (finais.current.join(" ") || interino.current).trim();
       setEstado("parado");
       if (texto) callback.current({ texto, alternativas: alternativas.current });
+      else setErro((e) => e ?? "Não ouvi nada. Toque no microfone e fale de novo.");
     };
     rec.current = r;
     try {
       r.start();
       setEstado("ouvindo");
     } catch {
+      micAtivo = false;
+      rec.current = null;
+      if (vigia.current) clearTimeout(vigia.current);
       setErro("Não consegui abrir o microfone.");
     }
   }, [idioma]);
